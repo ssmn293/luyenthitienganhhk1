@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện thi học kì 8</title>
+  <!-- Tải Tailwind CSS để xây dựng giao diện sáng sủa, hiện đại và tương thích đa thiết bị -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tải font Inter hỗ trợ tiếng Việt rõ nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Thiết lập font chữ mặc định và nền sáng sạch sẽ */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Thanh cuộn mảnh cho danh sách chọn nhanh câu hỏi */
+    .thin-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* Hiệu ứng mượt mà khi chuyển trạng thái */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.2s ease-out forwards;
+    }
+
+    /* Tối ưu giao diện khi bấm In / Lưu PDF bảng tóm tắt kết quả */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header,
+      footer,
+      #toastBanner,
+      #quizScreen,
+      .no-print {
+        display: none !important;
+      }
+      #resultScreen {
+        display: block !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .shadow-sm,
+      .shadow-xs,
+      .shadow-lg {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- THANH ĐIỀU HƯỚNG GỌN NHẸ -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+          8
+        </div>
+        <span class="text-base sm:text-lg font-bold text-slate-900 truncate">
+          Luyện thi học kì 8
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200">
+          80 câu • HK1
+        </span>
+        <button
+          type="button"
+          onclick="restartExam()"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+        >
+          Làm lại từ đầu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VÙNG THÔNG BÁO NỘI BỘ (THAY THẾ HOÀN TOÀN ALERT/CONFIRM) -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-slate-900 text-white text-sm px-4 py-3.5 rounded-xl shadow-lg border border-slate-700 flex items-center justify-between gap-3 animate-fade-in no-print">
+    <span id="toastMessage">Thông báo</span>
+    <button type="button" onclick="hideToast()" class="text-slate-300 hover:text-white font-bold px-1.5 cursor-pointer" aria-label="Đóng thông báo">✕</button>
+  </div>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== MÀN HÌNH LÀM BÀI NGAY LẬP TỨC (80 CÂU) ==================== -->
+    <section id="quizScreen" class="animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 flex-1">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-blue-700">Luyện thi học kì 8 — Toàn bộ 80 câu</span>
+              <span id="progressText" class="font-semibold text-slate-700">Đã làm: 0 / 80 câu (Còn 80 câu)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              id="btnSubmitQuiz"
+              onclick="submitQuiz()"
+              class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm shadow-xs transition cursor-pointer"
+            >
+              Nộp bài
+            </button>
+          </div>
+        </div>
+
+        <!-- Cảnh báo khi bấm Nộp bài nhưng chưa làm đủ 80/80 câu -->
+        <div id="incompleteWarningBox" class="hidden mt-3.5 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2">
+          <span id="incompleteWarningText" class="font-semibold"></span>
+          <button
+            type="button"
+            onclick="jumpToFirstUnanswered()"
+            class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
+          >
+            Tới câu chưa làm đầu tiên
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-5" id="questionsContainer"></div>
+
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900">Danh sách 80 câu hỏi</h2>
+            <span id="navRemainingBadge" class="text-xs font-semibold text-amber-700">Còn 80 câu</span>
+          </div>
+
+          <div id="questionNavigator" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5 max-h-80 overflow-y-auto thin-scrollbar p-0.5"></div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span> Đã làm
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm
+            </span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH TỔNG KẾT CÂU SAI, CÂU ĐÚNG & GIẢI THÍCH ==================== -->
+    <section id="resultScreen" class="hidden animate-fade-in space-y-6">
+      <!-- 1. KHỐI ĐIỂM SỐ & TÓM TẮT DỄ CHỤP MÀN HÌNH -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm print-break-inside-avoid">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+              Trang tổng kết bài làm • Dễ chụp màn hình gửi giáo viên
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Tổng kết — Luyện thi học kì 8
+            </h2>
+            <p id="resultMetaInfo" class="mt-1 text-xs sm:text-sm text-slate-500"></p>
+            <p id="resultEncouragement" class="mt-2 text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-blue-50 border border-blue-100 text-center min-w-[96px]">
+              <div id="scoreOutOf10" class="text-2xl sm:text-3xl font-extrabold text-blue-700">0.0</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-blue-800/80 mt-0.5">Điểm (thang 10)</div>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-center min-w-[96px]">
+              <div id="correctCountText" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0/80</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-emerald-800/80 mt-0.5">Câu đúng</div>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-rose-50 border border-rose-100 text-center min-w-[96px]">
+              <div id="wrongCountText" class="text-2xl sm:text-3xl font-extrabold text-rose-700">0</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-rose-800/80 mt-0.5">Câu sai</div>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-amber-50 border border-amber-100 text-center min-w-[96px]">
+              <div id="accuracyPercentText" class="text-2xl sm:text-3xl font-extrabold text-amber-700">0%</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-amber-800/80 mt-0.5">Tỷ lệ đúng</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="copySummaryToClipboard()"
+              class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer"
+            >
+              Sao chép kết quả đúng / sai
+            </button>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer"
+            >
+              In / Lưu PDF
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="restartExam()"
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer"
+          >
+            Làm lại từ đầu (80 câu)
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. DANH SÁCH TỔNG KẾT TỪNG CÂU SAI -->
+      <div class="bg-white rounded-2xl border-2 border-rose-200 p-5 sm:p-6 shadow-xs print-break-inside-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-rose-900">
+            Danh sách các câu SAI (<span id="wrongSummaryBadgeCount">0</span> câu)
+          </h3>
+          <span class="text-xs font-semibold text-rose-700">Chọn sai • Đáp án đúng • Dịch nghĩa &amp; giải thích</span>
+        </div>
+        <div id="wrongSummaryList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 3. DANH SÁCH TỔNG KẾT TỪNG CÂU ĐÚNG -->
+      <div class="bg-white rounded-2xl border-2 border-emerald-200 p-5 sm:p-6 shadow-xs print-break-inside-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-emerald-900">
+            Danh sách các câu ĐÚNG (<span id="correctSummaryBadgeCount">0</span> câu)
+          </h3>
+          <span class="text-xs font-semibold text-emerald-700">Đáp án đúng • Dịch nghĩa câu &amp; cụm từ</span>
+        </div>
+        <div id="correctSummaryList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- 4. CHỮA BÀI CHI TIẾT ĐẦY ĐỦ 80 CÂU -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="text-sm font-bold text-slate-800">Chữa bài chi tiết đầy đủ 80 câu:</span>
+          <div class="flex flex-wrap items-center gap-2" id="reviewFilterButtons">
+            <button
+              type="button"
+              data-filter="all"
+              onclick="setReviewFilter('all')"
+              class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition cursor-pointer"
+            >
+              Tất cả (<span id="countFilterAll">80</span>)
+            </button>
+            <button
+              type="button"
+              data-filter="wrong"
+              onclick="setReviewFilter('wrong')"
+              class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition cursor-pointer"
+            >
+              Chỉ xem câu sai (<span id="countFilterWrong">0</span>)
+            </button>
+            <button
+              type="button"
+              data-filter="correct"
+              onclick="setReviewFilter('correct')"
+              class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer"
+            >
+              Chỉ xem câu đúng (<span id="countFilterCorrect">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="reviewContainer" class="space-y-5"></div>
+    </section>
+
+  </main>
+
+  <!-- CHÂN TRANG -->
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 sm:px-6 text-center text-xs text-slate-500">
+    Luyện thi học kì 8 • 80 câu hỏi sát đề cương Units 1–5 (TH &amp; THCS Chu Văn An)
+  </footer>
+
+  <script>
+    /**
+     * 5 nhóm dạng bài để thống kê sau khi nộp
+     */
+    const SKILL_GROUPS = [
+      { id: 'phonetics_stress', name: 'Trọng âm & Ngữ âm', shortName: 'Trọng âm & Ngữ âm' },
+      { id: 'grammar_transform', name: 'Ngữ pháp & Viết lại câu', shortName: 'Ngữ pháp & Viết lại' },
+      { id: 'vocab_comm', name: 'Từ vựng & Giao tiếp', shortName: 'Từ vựng & Giao tiếp' },
+      { id: 'reading_cloze', name: 'Đọc hiểu & Điền từ', shortName: 'Đọc hiểu & Điền từ' },
+      { id: 'order_signs', name: 'Sắp xếp câu & Biển báo', shortName: 'Sắp xếp & Biển báo' }
+    ];
+
+    /**
+     * Ngân hàng 80 câu hỏi sát đề cương HK1 lớp 8 (Units 1–5) trường TH & THCS Chu Văn An
+     * và bài luyện của học viên.
+     */
+    const QUESTION_BANK = [
+      // ==================== 1..12: TRỌNG ÂM & NGỮ ÂM (12 CÂU) ====================
+      {
+        id: 1,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '1. Choose the word that differs from the other three in the position of primary stress.',
+        passage: null,
+        options: { A: 'staircase', B: 'account', C: 'costume', D: 'lifestyle' },
+        correct: 'B',
+        sentenceTranslation: 'Chọn từ có vị trí trọng âm chính khác với ba từ còn lại.',
+        phraseTranslations: [
+          'account /əˈkaʊnt/ = tài khoản; giải trình (nhấn âm 2)',
+          'staircase /ˈsteəkeɪs/ = cầu thang bộ (nhấn âm 1)',
+          'costume /ˈkɒstjuːm/ = trang phục truyền thống (nhấn âm 1)',
+          'lifestyle /ˈlaɪfstaɪl/ = lối sống (nhấn âm 1)'
+        ],
+        explanation: 'Câu này xuất hiện trực tiếp trong bài luyện của học viên. B (account) nhấn âm 2, còn A, C, D đều nhấn âm 1.'
+      },
+      {
+        id: 2,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '2. Choose the word that differs from the other three in the position of primary stress.',
+        passage: null,
+        options: { A: 'offering', B: 'holiday', C: 'decorate', D: 'contestant' },
+        correct: 'D',
+        sentenceTranslation: 'Chọn từ có vị trí trọng âm chính khác với ba từ còn lại.',
+        phraseTranslations: [
+          'contestant /kənˈtestənt/ = thí sinh, người dự thi (nhấn âm 2)',
+          'offering /ˈɒfərɪŋ/ = đồ lễ, lễ vật (nhấn âm 1)',
+          'holiday /ˈhɒlədeɪ/ = kỳ nghỉ, ngày lễ (nhấn âm 1)',
+          'decorate /ˈdekəreɪt/ = trang trí (nhấn âm 1)'
+        ],
+        explanation: 'D (contestant) nhấn âm 2 (/kənˈtestənt/), trong khi offering, holiday và decorate đều nhấn âm 1.'
+      },
+      {
+        id: 3,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '3. Choose the word whose underlined part differs from the other three in pronunciation.',
+        passage: null,
+        options: { A: 'c[oo]k', B: 'b[oo]k', C: 'sch[oo]l', D: 'p[u]sh' },
+        correct: 'C',
+        sentenceTranslation: 'Chọn từ có phần gạch chân được phát âm khác với ba từ còn lại.',
+        phraseTranslations: [
+          'school /skuːl/ = trường học (âm /uː/ dài)',
+          'cook /kʊk/ = nấu ăn / đầu bếp (âm /ʊ/ ngắn)',
+          'book /bʊk/ = quyển sách (âm /ʊ/ ngắn)',
+          'push /pʊʃ/ = đẩy (âm /ʊ/ ngắn)'
+        ],
+        explanation: 'Theo đề cương Unit 1 (/ʊ/ và /uː/), C (school) phát âm /uː/ dài, còn cook, book, push đều phát âm /ʊ/ ngắn.'
+      },
+      {
+        id: 4,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '4. Choose the word whose underlined part differs from the other three in pronunciation.',
+        passage: null,
+        options: { A: 'gr[ou]p', B: 'm[o]ve', C: 's[ou]p', D: 'w[o]man' },
+        correct: 'D',
+        sentenceTranslation: 'Chọn từ có phần gạch chân được phát âm khác với ba từ còn lại.',
+        phraseTranslations: [
+          'woman /ˈwʊmən/ = người phụ nữ (âm /ʊ/ ngắn)',
+          'group /ɡruːp/ = nhóm (âm /uː/ dài)',
+          'move /muːv/ = di chuyển, chuyển chỗ (âm /uː/ dài)',
+          'soup /suːp/ = món súp, canh (âm /uː/ dài)'
+        ],
+        explanation: 'Trong danh sách từ của đề cương Unit 1, woman đọc là /ˈwʊmən/ (âm /ʊ/), còn group, move, soup đọc là /uː/.'
+      },
+      {
+        id: 5,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '5. Choose the word whose underlined part differs from the other three in pronunciation.',
+        passage: null,
+        options: { A: 'g[a]rden', B: 'h[o]spitable', C: 'v[i]llage', D: 'pictur[e]sque' },
+        correct: 'C',
+        sentenceTranslation: 'Chọn từ có phần gạch chân được phát âm khác với ba từ còn lại.',
+        phraseTranslations: [
+          'village /ˈvɪlɪdʒ/ = ngôi làng (âm /ɪ/ ngắn)',
+          'garden /ˈɡɑːdn/ = khu vườn (âm /ə/)',
+          'hospitable /hɒsˈpɪtəbl/ = hiếu khách, mến khách (âm /ə/)',
+          'picturesque /ˌpɪktʃəˈresk/ = đẹp như tranh vẽ (âm /ə/)'
+        ],
+        explanation: 'Theo đề cương Unit 2 (/ə/ và /ɪ/), C (village) có nguyên âm /ɪ/, các từ còn lại có âm /ə/.'
+      },
+      {
+        id: 6,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '6. Choose the word whose underlined part differs from the other three in pronunciation.',
+        passage: null,
+        options: { A: 't[our]', B: 's[ure]', C: 'b[oy]', D: 'mat[ure]' },
+        correct: 'C',
+        sentenceTranslation: 'Chọn từ có phần gạch chân được phát âm khác với ba từ còn lại.',
+        phraseTranslations: [
+          'boy /bɔɪ/ = cậu bé (nguyên âm đôi /ɔɪ/)',
+          'tour /tʊə(r)/ = chuyến tham quan (/ʊə/)',
+          'sure /ʃʊə(r)/ = chắc chắn (/ʊə/)',
+          'mature /məˈtʃʊə(r)/ = trưởng thành (/ʊə/)'
+        ],
+        explanation: 'Theo đề cương Unit 3 (/ʊə/ và /ɔɪ/), C (boy) có âm /ɔɪ/, còn tour, sure, mature có âm /ʊə/.'
+      },
+      {
+        id: 7,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '7. Choose the word whose underlined part differs from the other three in pronunciation.',
+        passage: null,
+        options: { A: '[c]ulture', B: '[c]ommunal', C: '[g]ather', D: '[k]itchen' },
+        correct: 'C',
+        sentenceTranslation: 'Chọn từ có phần gạch chân được phát âm khác với ba từ còn lại.',
+        phraseTranslations: [
+          'gather /ˈɡæðə(r)/ = tụ họp, quây quần (phụ âm /g/)',
+          'culture /ˈkʌltʃə(r)/ = văn hóa (phụ âm /k/)',
+          'communal /ˈkɒmjənl/ = thuộc về cộng đồng (phụ âm /k/)',
+          'kitchen /ˈkɪtʃɪn/ = nhà bếp (phụ âm /k/)'
+        ],
+        explanation: 'Theo đề cương Unit 4 (/k/ và /g/), C (gather) đọc là /g/, còn culture, communal, kitchen đọc là /k/.'
+      },
+      {
+        id: 8,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '8. Choose the word whose underlined part differs from the other three in pronunciation.',
+        passage: null,
+        options: { A: 'a[n]gle', B: 'u[n]ion', C: 'thi[n]king', D: 'si[n]ger' },
+        correct: 'B',
+        sentenceTranslation: 'Chọn từ có phần gạch chân được phát âm khác với ba từ còn lại.',
+        phraseTranslations: [
+          'union /ˈjuːnjən/ = sự liên kết, hiệp hội (âm /n/)',
+          'angle /ˈæŋɡl/ = góc (âm /ŋ/)',
+          'thinking /ˈθɪŋkɪŋ/ = suy nghĩ (âm /ŋ/)',
+          'singer /ˈsɪŋə(r)/ = ca sĩ (âm /ŋ/)'
+        ],
+        explanation: 'Trong bài luyện của học viên, B (union) có chữ "n" đọc là /n/, còn angle, thinking, singer đọc là /ŋ/.'
+      },
+      {
+        id: 9,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '9. Choose the word whose underlined part differs from the other three in pronunciation.',
+        passage: null,
+        options: { A: '[ch]emistry', B: '[ch]aotic', C: '[ch]ildren', D: 's[ch]ool' },
+        correct: 'C',
+        sentenceTranslation: 'Chọn từ có phần gạch chân được phát âm khác với ba từ còn lại.',
+        phraseTranslations: [
+          'children /ˈtʃɪldrən/ = trẻ em (âm /tʃ/)',
+          'chemistry /ˈkemɪstri/ = môn hóa học (âm /k/)',
+          'chaotic /keɪˈɒtɪk/ = hỗn loạn (âm /k/)',
+          'school /skuːl/ = trường học (âm /k/)'
+        ],
+        explanation: 'C (children) phát âm là /tʃ/, còn chemistry, chaotic và school phát âm là /k/.'
+      },
+      {
+        id: 10,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '10. Choose the word whose underlined part differs from the other three in pronunciation.',
+        passage: null,
+        options: { A: 'o[ff]ering', B: 'lo[n]gevity', C: 'g[a]thering', D: 'th[i]nk' },
+        correct: 'B',
+        sentenceTranslation: 'Chọn từ có phần gạch chân được phát âm khác với ba từ còn lại.',
+        phraseTranslations: [
+          'longevity /lɒnˈdʒevəti/ = sự trường thọ, sống lâu (âm "n" đọc là /n/ trước /dʒ/)',
+          'offering /ˈɒfərɪŋ/ = lễ vật',
+          'gathering /ˈɡæðərɪŋ/ = buổi tụ họp',
+          'think /θɪŋk/ = nghĩ (âm /ŋ/ trước /k/)'
+        ],
+        explanation: 'Theo đề cương Unit 5 (/n/ và /ŋ/), "longevity" có chữ "n" đứng trước /dʒ/ nên đọc là /n/, còn "think" có /ŋk/ đọc là /ŋ/.'
+      },
+      {
+        id: 11,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '11. Choose the word that differs from the other three in the position of primary stress.',
+        passage: null,
+        options: { A: 'tradition', B: 'ceremony', C: 'ancestors', D: 'lantern' },
+        correct: 'A',
+        sentenceTranslation: 'Chọn từ có vị trí trọng âm chính khác với ba từ còn lại.',
+        phraseTranslations: [
+          'tradition /trəˈdɪʃn/ = truyền thống (nhấn âm 2)',
+          'ceremony /ˈserəməni/ = buổi lễ (nhấn âm 1)',
+          'ancestors /ˈænsestəz/ = tổ tiên (nhấn âm 1)',
+          'lantern /ˈlæntən/ = chiếc đèn lồng (nhấn âm 1)'
+        ],
+        explanation: 'A (tradition) nhấn âm 2, còn B, C, D đều nhấn âm 1.'
+      },
+      {
+        id: 12,
+        section: 'Trọng âm & Ngữ âm',
+        questionText: '12. Choose the word that differs from the other three in the position of primary stress.',
+        passage: null,
+        options: { A: 'harvest', B: 'plough', C: 'collect', D: 'cottage' },
+        correct: 'C',
+        sentenceTranslation: 'Chọn từ có vị trí trọng âm chính khác với ba từ còn lại.',
+        phraseTranslations: [
+          'collect /kəˈlekt/ = thu thập, gặt hái (nhấn âm 2)',
+          'harvest /ˈhɑːvɪst/ = vụ mùa, gặt hái (nhấn âm 1)',
+          'plough /plaʊ/ = cày (ruộng)',
+          'cottage /ˈkɒtɪdʒ/ = ngôi nhà tranh, nhà nhỏ ở quê (nhấn âm 1)'
+        ],
+        explanation: 'C (collect) là động từ 2 âm tiết nhấn âm 2 (/kəˈlekt/), còn harvest và cottage nhấn âm 1.'
+      },
+
+      // ==================== 13..38: NGỮ PHÁP & VIẾT LẠI CÂU (26 CÂU) ====================
+      {
+        id: 13,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '13. Choose the sentence that is closest in meaning to: "Share with us what you think, or you will feel stressed."',
+        passage: null,
+        options: {
+          A: 'Unless you share with us what you think, you will feel stressed.',
+          B: 'If you shared with us what you think, you will feel stressed.',
+          C: "Unless you don't share with us what you think, you won't feel stressed.",
+          D: "If you don't share with us what you think, you will feel stressed."
+        },
+        correct: 'D',
+        sentenceTranslation: 'Hãy chia sẻ với chúng tôi những gì bạn nghĩ, nếu không bạn sẽ cảm thấy căng thẳng. -> Nếu bạn không chia sẻ với chúng tôi những gì bạn nghĩ, bạn sẽ cảm thấy căng thẳng.',
+        phraseTranslations: [
+          'feel stressed = cảm thấy căng thẳng',
+          'If + S + don\'t/doesn\'t + V = nếu ai đó không làm gì',
+          'Unless + S + V = trừ khi ai đó làm gì (không đi với phủ định)'
+        ],
+        explanation: 'Câu mệnh lệnh + "or" tương đương câu điều kiện loại 1 phủ định: "If you don\'t share..., you will feel stressed." (D). Học viên ở bài gốc dễ nhầm sang B (sai thì) hoặc A (sai nghĩa).'
+      },
+      {
+        id: 14,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '14. Choose the sentence that is closest in meaning to: "Mark is fond of Vietnamese folk songs; consequently, he goes to many festivals to enjoy them."',
+        passage: null,
+        options: {
+          A: 'Mark is fond of Vietnamese folk songs; as a result, he goes to many festivals to enjoy them.',
+          B: 'Mark is fond of Vietnamese folk songs in order to he goes to many festivals to enjoy them.',
+          C: 'Mark is fond of Vietnamese folk songs so as he goes to many festivals to enjoy them.',
+          D: 'Mark is fond of Vietnamese folk songs; however, he goes to many festivals to enjoy them.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Mark thích dân ca Việt Nam; do đó, anh ấy đi nhiều lễ hội để thưởng thức chúng.',
+        phraseTranslations: [
+          'be fond of + V-ing/N = thích, yêu thích điều gì',
+          'Vietnamese folk songs = dân ca Việt Nam',
+          'consequently / as a result = do đó, kết quả là',
+          'however = tuy nhiên (chỉ sự tương phản)'
+        ],
+        explanation: '"Consequently" chỉ kết quả nên đồng nghĩa với "as a result" (A). Nhiều học sinh nhầm sang D ("however") vì chỉ nhìn từ nối mà không xét quan hệ nguyên nhân - kết quả.'
+      },
+      {
+        id: 15,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '15. My younger sister enjoys __________ paper flowers and making models in her free time.',
+        passage: null,
+        options: { A: 'make', B: 'making', C: 'to make', D: 'made' },
+        correct: 'B',
+        sentenceTranslation: 'Em gái tôi thích làm hoa giấy và làm mô hình vào thời gian rảnh.',
+        phraseTranslations: [
+          'enjoy + V-ing = thích làm gì (đề cương Unit 1)',
+          'make paper flowers = làm hoa giấy',
+          'make models = làm mô hình'
+        ],
+        explanation: 'Theo đề cương Unit 1, "enjoy" đi trực tiếp với V-ing ("making"). Chọn B.'
+      },
+      {
+        id: 16,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '16. Nam detests __________ in crowded places during rush hours.',
+        passage: null,
+        options: { A: 'shop', B: 'to shop', C: 'shopping', D: 'shopped' },
+        correct: 'C',
+        sentenceTranslation: 'Nam rất ghét đi mua sắm ở những nơi đông đúc vào giờ cao điểm.',
+        phraseTranslations: [
+          'detest + V-ing = rất ghét, ghê tởm việc gì (đề cương Unit 1)',
+          'crowded places = những nơi đông đúc',
+          'rush hours = giờ cao điểm'
+        ],
+        explanation: 'Theo đề cương Unit 1, "detest" luôn đi với V-ing ("shopping"). Chọn C.'
+      },
+      {
+        id: 17,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '17. Are you keen on __________ dollhouses or knitting a sweater at weekends?',
+        passage: null,
+        options: { A: 'build', B: 'building', C: 'to building', D: 'built' },
+        correct: 'B',
+        sentenceTranslation: 'Vào cuối tuần, bạn có thích làm nhà búp bê hoặc đan áo len không?',
+        phraseTranslations: [
+          'be keen on + V-ing = thích, đam mê làm gì (đề cương Unit 1)',
+          'build dollhouses = làm nhà búp bê',
+          'knit a sweater = đan một chiếc áo len'
+        ],
+        explanation: 'Sau giới từ "on" trong cụm "be keen on" phải dùng danh động từ V-ing ("building"). Chọn B.'
+      },
+      {
+        id: 18,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '18. My grandfather drives __________ than he did ten years ago.',
+        passage: null,
+        options: { A: 'more carefully', B: 'more careful', C: 'most carefully', D: 'carefully' },
+        correct: 'A',
+        sentenceTranslation: 'Ông tôi lái xe cẩn thận hơn so với mười năm trước.',
+        phraseTranslations: [
+          'drive carefully = lái xe cẩn thận (đề cương Unit 2)',
+          'more carefully than = cẩn thận hơn...'
+        ],
+        explanation: '"Carefully" là trạng từ dài nên so sánh hơn là "more carefully" (đề cương Unit 2). Chọn A.'
+      },
+      {
+        id: 19,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '19. In the countryside, farmers work __________ during the harvest season to bring in the rice.',
+        passage: null,
+        options: { A: 'more hardly', B: 'harder', C: 'hardly', D: 'more hard' },
+        correct: 'B',
+        sentenceTranslation: 'Ở vùng quê, nông dân làm việc chăm chỉ hơn trong mùa thu hoạch để đưa lúa về.',
+        phraseTranslations: [
+          'work hard = làm việc chăm chỉ',
+          'work harder = làm việc chăm chỉ hơn (đề cương Unit 2: hard -> harder)',
+          'hardly (adv) = hầu như không (khác nghĩa với hard)'
+        ],
+        explanation: 'Theo đề cương Unit 2, trạng từ ngắn "hard" thêm "-er" thành "harder". Lưu ý "hardly" nghĩa là "hầu như không". Chọn B.'
+      },
+      {
+        id: 20,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '20. Hoa speaks English __________ than I do because she practises every day.',
+        passage: null,
+        options: { A: 'gooder', B: 'well', C: 'better', D: 'best' },
+        correct: 'C',
+        sentenceTranslation: 'Hoa nói tiếng Anh giỏi hơn tôi vì cô ấy luyện tập mỗi ngày.',
+        phraseTranslations: [
+          'speak English well = nói tiếng Anh giỏi',
+          'well -> better (bất quy tắc so sánh hơn của trạng từ trong đề cương Unit 2)'
+        ],
+        explanation: 'Trạng từ "well" có dạng so sánh hơn bất quy tắc là "better" (đề cương Unit 2). Chọn C.'
+      },
+      {
+        id: 21,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '21. Sa Pa is __________ in northern Viet Nam and is famous for its __________.',
+        passage: null,
+        options: {
+          A: 'situated / terraced fields',
+          B: 'situated / vast paddy field',
+          C: 'famous / communal house',
+          D: 'full / bamboo pole'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Sa Pa tọa lạc ở miền Bắc Việt Nam và nổi tiếng với những thửa ruộng bậc thang.',
+        phraseTranslations: [
+          'be situated in/on... = tọa lạc ở... (đề cương Unit 2)',
+          'be famous for... = nổi tiếng về... (đề cương Unit 2)',
+          'terraced fields = ruộng bậc thang'
+        ],
+        explanation: 'Cấu trúc miêu tả địa điểm trong đề cương Unit 2 là "be situated in..." và "be famous for...". Chọn A.'
+      },
+      {
+        id: 22,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '22. The orchard in my uncle\'s village is __________ ripe fruit in summer.',
+        passage: null,
+        options: { A: 'full of', B: 'situated in', C: 'keen on', D: 'fond of' },
+        correct: 'A',
+        sentenceTranslation: 'Vườn cây ăn quả ở làng bác tôi đầy trái cây chín vào mùa hè.',
+        phraseTranslations: [
+          'be full of... = đầy ắp, tràn ngập... (đề cương Unit 2)',
+          'ripe fruit = trái cây chín',
+          'in the orchard = trong vườn cây ăn quả'
+        ],
+        explanation: 'Theo đề cương Unit 2, "be full of" dùng để diễn tả nơi chốn đầy ắp thứ gì. Chọn A.'
+      },
+      {
+        id: 23,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '23. You can join the school arts and crafts club, __________ you can sign up for the sports club.',
+        passage: null,
+        options: { A: 'so', B: 'or', C: 'but', D: 'for' },
+        correct: 'B',
+        sentenceTranslation: 'Bạn có thể tham gia câu lạc bộ mỹ thuật thủ công của trường, hoặc bạn có thể đăng ký câu lạc bộ thể thao.',
+        phraseTranslations: [
+          'or = hoặc (nối hai lựa chọn trong câu ghép ở đề cương Unit 3)',
+          'arts and crafts club = câu lạc bộ mỹ thuật và thủ công'
+        ],
+        explanation: 'Hai khả năng lựa chọn ("tham gia CLB này hoặc CLB kia") nối bằng liên từ "or". Chọn B.'
+      },
+      {
+        id: 24,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '24. Lan had a midterm test tomorrow, __________ she went to bed early tonight.',
+        passage: null,
+        options: { A: 'but', B: 'or', C: 'so', D: 'yet' },
+        correct: 'C',
+        sentenceTranslation: 'Lan có bài kiểm tra giữa kỳ vào ngày mai, vì vậy tối nay cô ấy đi ngủ sớm.',
+        phraseTranslations: [
+          'so = vì vậy, cho nên (chỉ kết quả trong câu ghép ở đề cương Unit 3)',
+          'take a midterm test = làm bài kiểm tra giữa kỳ'
+        ],
+        explanation: 'Có bài kiểm tra vào ngày mai dẫn tới kết quả là đi ngủ sớm -> dùng liên từ chỉ kết quả "so". Chọn C.'
+      },
+      {
+        id: 25,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '25. __________ in this stilt house? – The Ede family lives here.',
+        passage: null,
+        options: { A: 'Who does live', B: 'Who lives', C: 'Who is live', D: 'Who live' },
+        correct: 'B',
+        sentenceTranslation: 'Ai sống trong ngôi nhà sàn này? – Gia đình người Ê-đê sống ở đây.',
+        phraseTranslations: [
+          'Who lives in this stilt house? = Ai sống ở ngôi nhà sàn này? (ví dụ lưu ý trong đề cương Unit 4)',
+          'stilt house = nhà sàn'
+        ],
+        explanation: 'Theo lưu ý đề cương Unit 4: khi "Who / What / Which" làm chủ ngữ, không dùng trợ động từ do/does/did và động từ chia ngôi thứ 3 số ít ("lives"). Chọn B.'
+      },
+      {
+        id: 26,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '26. __________ ethnic groups are there in Viet Nam? – There are 54.',
+        passage: null,
+        options: { A: 'How much', B: 'How many', C: 'What', D: 'Where' },
+        correct: 'B',
+        sentenceTranslation: 'Ở Việt Nam có bao nhiêu dân tộc? – Có 54 dân tộc.',
+        phraseTranslations: [
+          'How many + danh từ đếm được số nhiều = Bao nhiêu... (ví dụ đề cương Unit 4)',
+          'ethnic groups = các nhóm dân tộc'
+        ],
+        explanation: '"Ethnic groups" là danh từ đếm được số nhiều nên dùng "How many". Chọn B.'
+      },
+      {
+        id: 27,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '27. There is only __________ rice left in the pot; we need to cook more.',
+        passage: null,
+        options: { A: 'a little', B: 'little', C: 'a few', D: 'few' },
+        correct: 'B',
+        sentenceTranslation: 'Trong nồi chỉ còn rất ít cơm/gạo; chúng ta cần nấu thêm.',
+        phraseTranslations: [
+          'little (không đếm được) = rất ít, hầu như không đủ dùng (đề cương Unit 4)',
+          'a little (không đếm được) = một chút (đủ dùng)'
+        ],
+        explanation: 'Vì cần nấu thêm nên lượng cơm/gạo còn lại là "rất ít, không đủ" -> dùng "little" (không dùng a few/few cho "rice"). Chọn B.'
+      },
+      {
+        id: 28,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '28. Don\'t worry! There are still __________ sticky rice cakes left for everyone.',
+        passage: null,
+        options: { A: 'a few', B: 'little', C: 'a little', D: 'much' },
+        correct: 'A',
+        sentenceTranslation: 'Đừng lo! Vẫn còn một vài chiếc bánh nếp đủ cho mọi người.',
+        phraseTranslations: [
+          'a few + danh từ đếm được số nhiều = một vài (đủ dùng, sắc thái tích cực)',
+          'sticky rice cakes = bánh nếp / bánh chưng, bánh tét'
+        ],
+        explanation: '"Sticky rice cakes" là danh từ đếm được số nhiều và ngữ cảnh "Đừng lo... đủ cho mọi người" mang sắc thái tích cực -> dùng "a few". Chọn A.'
+      },
+      {
+        id: 29,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '29. The Tay serve this kind of cake with __________.',
+        passage: null,
+        options: { A: 'lots of honeys', B: 'some honeys', C: 'a honey', D: 'a lot of honey' },
+        correct: 'D',
+        sentenceTranslation: 'Người Tày dọn loại bánh này kèm với nhiều mật ong.',
+        phraseTranslations: [
+          'a lot of + danh từ không đếm được = nhiều...',
+          'honey (n) = mật ong (danh từ không đếm được)'
+        ],
+        explanation: 'Trong bài luyện của học viên, "honey" là danh từ không đếm được nên không thêm "-s" và không dùng "a"; đáp án đúng là "a lot of honey" (D).'
+      },
+      {
+        id: 30,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '30. We don\'t have much __________ about that festival, so let\'s ask our teacher.',
+        passage: null,
+        options: { A: 'information', B: 'informations', C: 'a few', D: 'many' },
+        correct: 'A',
+        sentenceTranslation: 'Chúng ta không có nhiều thông tin về lễ hội đó, vì vậy hãy hỏi cô giáo/thầy giáo nhé.',
+        phraseTranslations: [
+          'information (n) = thông tin (danh từ không đếm được trong đề cương Unit 4, không có dạng số nhiều)'
+        ],
+        explanation: '"Information" là danh từ không đếm được nên dùng sau "much" và không có dạng số nhiều "informations". Chọn A.'
+      },
+      {
+        id: 31,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '31. When you travel to __________ new place, you should watch how __________ locals do things.',
+        passage: null,
+        options: { A: 'an – the', B: 'Ø – Ø', C: 'the – Ø', D: 'a – the' },
+        correct: 'D',
+        sentenceTranslation: 'Khi bạn đi đến một nơi mới, bạn nên quan sát cách người dân địa phương làm mọi việc.',
+        phraseTranslations: [
+          'a new place = một nơi mới (danh từ số ít đếm được chưa xác định)',
+          'the locals = người dân địa phương (đã xác định trong ngữ cảnh)'
+        ],
+        explanation: 'Trong bài luyện của học viên, "a new place" dùng mạo từ "a", còn "the locals" dùng "the". Chọn D.'
+      },
+      {
+        id: 32,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '32. __________ people love five-colour sticky rice, and we often eat it at __________ Tet.',
+        passage: null,
+        options: {
+          A: 'Vietnamese / Ø',
+          B: 'The Vietnamese / a',
+          C: 'Vietnamese / the',
+          D: 'A Vietnamese / Ø'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Người Việt Nam yêu thích xôi ngũ sắc, và chúng tôi thường ăn món này vào dịp Tết.',
+        phraseTranslations: [
+          'Vietnamese people = người Việt Nam (danh từ số nhiều nói chung -> Ø)',
+          'at Tet = vào dịp Tết (mạo từ rỗng trước lễ hội trong đề cương Unit 5)',
+          'five-colour sticky rice = xôi ngũ sắc'
+        ],
+        explanation: 'Theo đề cương Unit 5 (Zero Article), không dùng mạo từ trước lễ hội ("at Tet") và danh từ số nhiều nói chung ("Vietnamese people"). Chọn A.'
+      },
+      {
+        id: 33,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '33. We visited __________ Hoan Kiem Lake and went to the countryside __________ car last Sunday.',
+        passage: null,
+        options: {
+          A: 'Ø / by',
+          B: 'the / in',
+          C: 'a / on',
+          D: 'Ø / with'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Chủ nhật tuần trước, chúng tôi đã thăm Hồ Hoàn Kiếm và đi về vùng quê bằng ô tô.',
+        phraseTranslations: [
+          'Hoan Kiem Lake = Hồ Hoàn Kiếm (tên hồ đơn lẻ dùng mạo từ rỗng Ø theo đề cương Unit 5)',
+          'by car = bằng ô tô (không dùng mạo từ sau "by" theo đề cương Unit 5)'
+        ],
+        explanation: 'Theo đề cương Unit 5, tên hồ đơn lẻ ("Hoan Kiem Lake") và phương tiện đi lại sau "by" ("by car") đều dùng mạo từ rỗng (Ø). Chọn A.'
+      },
+      {
+        id: 34,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '34. Students usually play __________ football after school and have __________ dinner at 7 p.m.',
+        passage: null,
+        options: {
+          A: 'the / the',
+          B: 'Ø / Ø',
+          C: 'a / a',
+          D: 'Ø / the'
+        },
+        correct: 'B',
+        sentenceTranslation: 'Học sinh thường chơi bóng đá sau giờ học và ăn tối lúc 7 giờ tối.',
+        phraseTranslations: [
+          'play football = chơi bóng đá (không dùng mạo từ trước môn thể thao theo đề cương Unit 5)',
+          'have dinner = ăn tối (không dùng mạo từ trước bữa ăn theo đề cương Unit 5)'
+        ],
+        explanation: 'Theo đề cương Unit 5, không dùng mạo từ trước môn thể thao ("football") và bữa ăn ("dinner"). Chọn B.'
+      },
+      {
+        id: 35,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '35. Americans won\'t understand you unless you __________ your pronunciation more.',
+        passage: null,
+        options: { A: 'practised', B: 'will practise', C: 'practise', D: 'practising' },
+        correct: 'C',
+        sentenceTranslation: 'Người Mỹ sẽ không hiểu bạn trừ khi bạn luyện phát âm nhiều hơn.',
+        phraseTranslations: [
+          'unless + S + V (hiện tại đơn) = trừ khi... (trong câu điều kiện loại 1)',
+          'pronunciation (n) = cách phát âm'
+        ],
+        explanation: 'Mệnh đề sau "unless" trong câu điều kiện loại 1 chia thì hiện tại đơn ("practise"). Chọn C.'
+      },
+      {
+        id: 36,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '36. Choose the sentence that is closest in meaning to: "Lan runs faster than Hoa."',
+        passage: null,
+        options: {
+          A: 'Hoa runs faster than Lan.',
+          B: 'Hoa does not run as fast as Lan.',
+          C: 'Lan runs as fast as Hoa.',
+          D: 'Hoa runs more fast than Lan.'
+        },
+        correct: 'B',
+        sentenceTranslation: 'Lan chạy nhanh hơn Hoa. -> Hoa chạy không nhanh bằng Lan.',
+        phraseTranslations: [
+          'run faster than = chạy nhanh hơn...',
+          'not run as fast as = chạy không nhanh bằng...'
+        ],
+        explanation: '"Lan chạy nhanh hơn Hoa" tương đương với "Hoa chạy không nhanh bằng Lan" (B). Chọn B.'
+      },
+      {
+        id: 37,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '37. Choose the sentence that is closest in meaning to: "Hurry up, or you will miss the bus."',
+        passage: null,
+        options: {
+          A: 'Unless you hurry up, you will miss the bus.',
+          B: 'If you hurry up, you will miss the bus.',
+          C: 'Unless you hurry up, you will catch the bus.',
+          D: 'If you do not hurry up, you will catch the bus.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Nhanh lên, nếu không bạn sẽ lỡ xe buýt. -> Trừ khi bạn nhanh lên, bạn sẽ lỡ xe buýt.',
+        phraseTranslations: [
+          'hurry up = khẩn trương lên, nhanh lên',
+          'miss the bus = lỡ xe buýt',
+          'Unless you hurry up... = Trừ khi bạn nhanh lên...'
+        ],
+        explanation: '"Hurry up, or you will miss the bus" đồng nghĩa với "Unless you hurry up, you will miss the bus" (A). Chọn A.'
+      },
+      {
+        id: 38,
+        section: 'Ngữ pháp & Viết lại câu',
+        questionText: '38. Choose the sentence that is closest in meaning to: "The village is famous for its picturesque scenery; therefore, many tourists visit it."',
+        passage: null,
+        options: {
+          A: 'The village is famous for its picturesque scenery; as a result, many tourists visit it.',
+          B: 'The village is famous for its picturesque scenery; however, many tourists visit it.',
+          C: 'Although the village is famous for its picturesque scenery, many tourists visit it.',
+          D: 'Because the village is famous for its picturesque scenery, few tourists visit it.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Ngôi làng nổi tiếng với cảnh đẹp như tranh vẽ; vì vậy, nhiều du khách đến thăm nó.',
+        phraseTranslations: [
+          'therefore / as a result = vì vậy, do đó',
+          'picturesque scenery = cảnh đẹp như tranh vẽ'
+        ],
+        explanation: '"Therefore" chỉ kết quả nên đồng nghĩa với "as a result" (A). Chọn A.'
+      },
+
+      // ==================== 39..54: TỪ VỰNG & GIAO TIẾP (16 CÂU) ====================
+      {
+        id: 39,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '39. Technology has improved our lifestyles and provided us with opportunities to enjoy more __________ time.',
+        passage: null,
+        options: { A: 'vacation', B: 'freedom', C: 'hobby', D: 'leisure' },
+        correct: 'D',
+        sentenceTranslation: 'Công nghệ đã cải thiện lối sống của chúng ta và mang lại cho chúng ta cơ hội tận hưởng nhiều thời gian rảnh hơn.',
+        phraseTranslations: [
+          'leisure time = thời gian rảnh rỗi / giải trí (đề cương Unit 1)',
+          'provide sb with sth = cung cấp/mang lại cho ai điều gì'
+        ],
+        explanation: 'Cụm từ cố định trong đề cương Unit 1 là "leisure time". Chọn D.'
+      },
+      {
+        id: 40,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '40. For most minority groups like the Bahnar and Ede, the __________, usually known as Rong house, is the heart of the village.',
+        passage: null,
+        options: { A: 'town house', B: 'communal house', C: 'cottage', D: 'mansion' },
+        correct: 'B',
+        sentenceTranslation: 'Đối với hầu hết các nhóm dân tộc thiểu số như người Ba Na và Ê-đê, nhà rông (nhà sinh hoạt cộng đồng) là trái tim của buôn làng.',
+        phraseTranslations: [
+          'communal house (Rong house) = nhà rông / nhà sinh hoạt cộng đồng (đề cương Unit 4)',
+          'minority groups = các nhóm dân tộc thiểu số'
+        ],
+        explanation: '"Communal house" (nhà rông) là từ vựng trọng tâm của đề cương Unit 4. Chọn B.'
+      },
+      {
+        id: 41,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '41. In many cultures, __________ represent youth, beauty, and pleasure.',
+        passage: null,
+        options: { A: 'bamboo poles', B: 'ornamental trees', C: 'peach blossoms', D: 'food offerings' },
+        correct: 'C',
+        sentenceTranslation: 'Ở nhiều nền văn hóa, hoa đào tượng trưng cho tuổi trẻ, vẻ đẹp và niềm vui.',
+        phraseTranslations: [
+          'peach blossoms = hoa đào (đề cương Unit 5)',
+          'bamboo pole (Neu tree) = cây nêu (đề cương Unit 5)',
+          'ornamental trees = cây cảnh (đề cương Unit 5)'
+        ],
+        explanation: 'Câu này nằm trong bài luyện của học viên; "peach blossoms" (hoa đào) là đáp án đúng (C).'
+      },
+      {
+        id: 42,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '42. In the countryside, boys often __________ buffaloes or cows, while girls help __________ crops.',
+        passage: null,
+        options: {
+          A: 'herd / collect',
+          B: 'plough / knit',
+          C: 'surf / weave',
+          D: 'message / embroider'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Ở vùng quê, các bạn nam thường chăn trâu hoặc bò, trong khi các bạn nữ giúp thu hoạch mùa màng.',
+        phraseTranslations: [
+          'herd buffaloes/cows = chăn trâu/bò (đề cương Unit 2)',
+          'collect crops = thu hoạch mùa màng (đề cương Unit 2)',
+          'plough a field = cày ruộng (đề cương Unit 2)'
+        ],
+        explanation: 'Theo từ vựng Unit 2, chăn gia súc dùng "herd" và thu hoạch mùa màng dùng "collect crops". Chọn A.'
+      },
+      {
+        id: 43,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '43. Before Tet, people often set up a __________ in front of their yard to ward off evil spirits.',
+        passage: null,
+        options: {
+          A: 'bamboo pole (Neu tree)',
+          B: 'midterm test',
+          C: 'combine harvester',
+          D: 'art exhibition'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Trước Tết, mọi người thường dựng cây nêu trước sân để xua đuổi tà ma.',
+        phraseTranslations: [
+          'bamboo pole (Neu tree) = cây nêu ngày Tết (đề cương Unit 5)',
+          'ward off / chase away evil/bad spirits = xua đuổi tà khí / điều xấu'
+        ],
+        explanation: '"Bamboo pole (Neu tree)" (cây nêu) là phong tục truyền thống ngày Tết trong đề cương Unit 5. Chọn A.'
+      },
+      {
+        id: 44,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '44. Local artisans try to __________ traditional crafts so they are not forgotten by the younger generation.',
+        passage: null,
+        options: { A: 'keep alive', B: 'suffer from', C: 'give up', D: 'take a test' },
+        correct: 'A',
+        sentenceTranslation: 'Các nghệ nhân địa phương cố gắng giữ gìn các nghề thủ công truyền thống để chúng không bị thế hệ trẻ lãng quên.',
+        phraseTranslations: [
+          'keep alive = duy trì, giữ cho tồn tại / sống mãi (đề cương Unit 5)',
+          'traditional crafts = các nghề thủ công truyền thống'
+        ],
+        explanation: '"Keep alive" nghĩa là duy trì, giữ cho sống mãi/tồn tại (đề cương Unit 5). Chọn A.'
+      },
+      {
+        id: 45,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '45. Some young people want to __________ with old habits and try new experiences during Tet.',
+        passage: null,
+        options: { A: 'break with', B: 'stay calm', C: 'face pressure', D: 'look at' },
+        correct: 'A',
+        sentenceTranslation: 'Một số bạn trẻ muốn phá bỏ những thói quen cũ và thử những trải nghiệm mới trong dịp Tết.',
+        phraseTranslations: [
+          'break with (tradition / old habits) = phá vỡ tiền lệ / làm khác đi so với truyền thống, thói quen cũ (đề cương Unit 5)',
+          'stay calm = giữ bình tĩnh (đề cương Unit 3)'
+        ],
+        explanation: '"Break with" (đi với tradition hoặc old habits) nghĩa là phá bỏ thói quen cũ / không theo lối cũ (đề cương Unit 5). Chọn A.'
+      },
+      {
+        id: 46,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '46. Many teenagers __________ mental pressure when they have to take too many exams.',
+        passage: null,
+        options: { A: 'suffer', B: 'weave', C: 'plough', D: 'worship' },
+        correct: 'A',
+        sentenceTranslation: 'Nhiều thanh thiếu niên chịu áp lực tinh thần khi phải làm quá nhiều bài thi.',
+        phraseTranslations: [
+          'suffer mental pressure = chịu áp lực tinh thần (đề cương Unit 3)',
+          'reduce stress = giảm căng thẳng (đề cương Unit 3)'
+        ],
+        explanation: 'Cụm từ đề cương Unit 3 là "suffer mental pressure". Chọn A.'
+      },
+      {
+        id: 47,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '47. Ethnic women in the mountains are skilled at __________ cloth and __________ traditional costumes.',
+        passage: null,
+        options: {
+          A: 'weaving / embroidering',
+          B: 'herding / ploughing',
+          C: 'surfing / messaging',
+          D: 'driving / flying'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Phụ nữ dân tộc ở vùng núi khéo léo trong việc dệt vải và thêu trang phục truyền thống.',
+        phraseTranslations: [
+          'weave (v) = dệt (vải, thổ cẩm, chiếu...) (đề cương Unit 4)',
+          'embroider (v) = thêu (hoa văn, trang phục...) (đề cương Unit 4)',
+          'traditional costumes = trang phục truyền thống'
+        ],
+        explanation: 'Theo đề cương Unit 4, "weave" là dệt và "embroider" là thêu. Chọn A.'
+      },
+      {
+        id: 48,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '48. On Lunar New Year, people often __________ for health, peace, and longevity for their grandparents.',
+        passage: null,
+        options: { A: 'pray', B: 'plough', C: 'surf', D: 'knit' },
+        correct: 'A',
+        sentenceTranslation: 'Vào dịp Tết Nguyên đán, mọi người thường cầu chúc sức khỏe, bình an và sự trường thọ cho ông bà.',
+        phraseTranslations: [
+          'pray for... = cầu nguyện / cầu chúc cho... (đề cương Unit 5)',
+          'longevity (n) = sự trường thọ, sống lâu (đề cương Unit 5)'
+        ],
+        explanation: 'Cụm từ đề cương Unit 5 là "pray for" (cầu cho/cầu chúc). Chọn A.'
+      },
+      {
+        id: 49,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '49. Minh: "Would you like to go to the cinema with me this evening?" – Lan: "__________"',
+        passage: null,
+        options: {
+          A: "I'd love to, thanks.",
+          B: 'What a nice sweater!',
+          C: "I'm afraid I don't agree.",
+          D: "That's very helpful."
+        },
+        correct: 'A',
+        sentenceTranslation: 'Minh: "Tối nay bạn có muốn đi xem phim cùng mình không?" – Lan: "Mình rất thích, cảm ơn bạn."',
+        phraseTranslations: [
+          'Would you like to + V? = Bạn có muốn... không? (mời mọc ở Unit 1)',
+          "I'd love to, thanks. = Mình rất thích, cảm ơn. (đáp lời mời ở Unit 1)"
+        ],
+        explanation: 'Theo mục Conversational Expressions Unit 1, đáp lời mời bằng "Would you like to...?" dùng "I\'d love to, thanks." (A). Chọn A.'
+      },
+      {
+        id: 50,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '50. Nam: "What a beautiful dollhouse you have built, Mai!" – Mai: "__________"',
+        passage: null,
+        options: {
+          A: "Thank you. I'm really glad you like it.",
+          B: "Thanks, but I won't be able to make it this time.",
+          C: "I'll give it a try.",
+          D: "I don't think so."
+        },
+        correct: 'A',
+        sentenceTranslation: 'Nam: "Ngôi nhà búp bê bạn làm đẹp thật đấy, Mai!" – Mai: "Cảm ơn bạn. Mình rất vui vì bạn thích nó."',
+        phraseTranslations: [
+          'What a beautiful + Noun + you have! = Bạn có ... đẹp thật đấy! (khen ngợi ở Unit 2)',
+          "Thank you. I'm really glad you like it. = Cảm ơn. Mình rất vui vì bạn thích nó. (đáp lời khen ở Unit 2)"
+        ],
+        explanation: 'Theo đề cương Unit 2 (Responding to a compliment), đáp lời khen dùng "Thank you. I\'m really glad you like it." (A). Chọn A.'
+      },
+      {
+        id: 51,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '51. Hoa: "You should make a study plan so you don\'t stay up too late." – Tuan: "__________"',
+        passage: null,
+        options: {
+          A: "That's a good point. I'll give it a try.",
+          B: "I appreciate that.",
+          C: "It is situated in the north.",
+          D: "Yes, they do."
+        },
+        correct: 'A',
+        sentenceTranslation: 'Hoa: "Bạn nên lập kế hoạch học tập để không thức quá khuya." – Tuấn: "Ý kiến hay đấy. Mình sẽ thử."',
+        phraseTranslations: [
+          'You should + V... = Bạn nên... (đưa lời khuyên ở Unit 3 & 5)',
+          "That's a good point. I'll give it a try. = Ý kiến hay đấy. Mình sẽ thử. (đáp lời khuyên ở Unit 3)"
+        ],
+        explanation: 'Theo đề cương Unit 3 (Responding to a piece of advice), đáp lời khuyên dùng "That\'s a good point. I\'ll give it a try." (A). Chọn A.'
+      },
+      {
+        id: 52,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '52. Phong: "Lahu boys generally get married at 16." – Hoang: "__________"',
+        passage: null,
+        options: {
+          A: 'I think they have to help their family.',
+          B: "I don't know what it means.",
+          C: "They don't agree with me.",
+          D: "I think it's too early at that age."
+        },
+        correct: 'D',
+        sentenceTranslation: 'Phong: "Con trai người La Hủ thường kết hôn ở tuổi 16." – Hoàng: "Mình nghĩ ở độ tuổi đó là quá sớm."',
+        phraseTranslations: [
+          'get married = kết hôn',
+          "I think it's too early at that age. = Mình nghĩ ở tuổi đó là còn quá sớm."
+        ],
+        explanation: 'Câu này nằm trong đề gốc của học viên; đáp án đúng là D ("I think it\'s too early at that age").'
+      },
+      {
+        id: 53,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '53. Binh: "What do you think about going sightseeing in the countryside?" – Linh: "__________"',
+        passage: null,
+        options: {
+          A: 'In my opinion, it helps reduce stress.',
+          B: 'Thank you. That\'s very helpful.',
+          C: "I'd love to, thanks.",
+          D: 'No, they can\'t.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Bình: "Bạn nghĩ sao về việc đi ngắm cảnh ở vùng quê?" – Linh: "Theo ý kiến của mình, việc đó giúp giảm căng thẳng."',
+        phraseTranslations: [
+          'What do you think about...? = Bạn nghĩ sao về...? (hỏi ý kiến ở Unit 4)',
+          'In my opinion,... = Theo ý kiến của tôi,... (đưa ý kiến ở Unit 4)',
+          'go sightseeing = đi ngắm cảnh (Unit 2)',
+          'reduce stress = giảm căng thẳng (Unit 1 & 3)'
+        ],
+        explanation: 'Theo đề cương Unit 4 (Giving opinions), trả lời câu hỏi ý kiến dùng "In my opinion, ..." (A). Chọn A.'
+      },
+      {
+        id: 54,
+        section: 'Từ vựng & Giao tiếp',
+        questionText: '54. Mai: "Perhaps you should join a school club to make new friends." – An: "__________"',
+        passage: null,
+        options: {
+          A: "Thank you. That's very helpful.",
+          B: "I'm afraid I don't agree.",
+          C: "What a nice costume!",
+          D: "There are 54 ethnic groups."
+        },
+        correct: 'A',
+        sentenceTranslation: 'Mai: "Có lẽ bạn nên tham gia một câu lạc bộ ở trường để kết bạn mới." – An: "Cảm ơn bạn. Lời khuyên đó rất hữu ích."',
+        phraseTranslations: [
+          'Perhaps you should + V... = Có lẽ bạn nên... (đưa lời khuyên ở Unit 5)',
+          "Thank you. That's very helpful. = Cảm ơn. Điều đó rất hữu ích. (đáp lời khuyên ở Unit 5)"
+        ],
+        explanation: 'Theo đề cương Unit 5, đáp lại lời khuyên hữu ích bằng "Thank you. That\'s very helpful." (A). Chọn A.'
+      },
+
+      // ==================== 55..70: ĐỌC HIỂU & ĐIỀN TỪ (16 CÂU) ====================
+      // --- Đoạn đọc hiểu 1 (Câu 55–60): Bảo tồn phong tục truyền thống (sát đề cương) ---
+      {
+        id: 55,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '55. The word "preserving" in paragraph 1 is OPPOSITE in meaning to __________.',
+        passage: 'In many cultures, preserving customs and traditions is essential to maintain a community\'s identity. Customs such as festivals, traditional clothing, and special foods allow people to stay connected to their heritage. For example, in Viet Nam, the Tet Festival is one of the most important celebrations, where families come together to share food and remember their ancestors. These traditions have been passed down through generations, and efforts are being made to keep them alive.\n\nHowever, modern life brings challenges to the preservation of these traditions. Younger generations may become more interested in modern trends and technology, forgetting their cultural roots. To address this, many communities are organizing cultural events and educational programs to teach children about their traditions and encourage them to be proud of their heritage.\n\nBy preserving these customs, communities not only protect their unique identities but also build a sense of belonging among their people. Through various efforts, traditions continue to be maintained, even in a rapidly changing world.',
+        options: { A: 'sharing', B: 'protecting', C: 'damaging', D: 'managing' },
+        correct: 'C',
+        sentenceTranslation: 'Từ "preserving" trong đoạn 1 trái nghĩa với từ nào?',
+        phraseTranslations: [
+          'preserving customs and traditions = bảo tồn phong tục và truyền thống',
+          'damaging (v-ing) = làm hư hại, phá hoại (trái nghĩa với bảo tồn)'
+        ],
+        explanation: 'Câu này nằm trong đề gốc của học viên: "preserving" (bảo tồn) trái nghĩa với "damaging" (làm hư hại/phá hoại). Chọn C.'
+      },
+      {
+        id: 56,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '56. The word "roots" in paragraph 2 is CLOSEST in meaning to __________.',
+        passage: 'In many cultures, preserving customs and traditions is essential to maintain a community\'s identity. Customs such as festivals, traditional clothing, and special foods allow people to stay connected to their heritage. For example, in Viet Nam, the Tet Festival is one of the most important celebrations, where families come together to share food and remember their ancestors. These traditions have been passed down through generations, and efforts are being made to keep them alive.\n\nHowever, modern life brings challenges to the preservation of these traditions. Younger generations may become more interested in modern trends and technology, forgetting their cultural roots. To address this, many communities are organizing cultural events and educational programs to teach children about their traditions and encourage them to be proud of their heritage.\n\nBy preserving these customs, communities not only protect their unique identities but also build a sense of belonging among their people. Through various efforts, traditions continue to be maintained, even in a rapidly changing world.',
+        options: { A: 'origins', B: 'modernity', C: 'plants', D: 'customs' },
+        correct: 'A',
+        sentenceTranslation: 'Từ "roots" trong đoạn 2 gần nghĩa nhất với từ nào?',
+        phraseTranslations: [
+          'cultural roots = cội nguồn văn hóa / nguồn gốc văn hóa',
+          'origins = nguồn gốc, cội nguồn'
+        ],
+        explanation: 'Trong cụm "cultural roots", "roots" nghĩa là cội nguồn/nguồn gốc, gần nghĩa nhất với "origins" (A). Ở bài gốc học viên dễ chọn nhầm "customs".'
+      },
+      {
+        id: 57,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '57. Which statement is TRUE about customs and traditions according to the passage?',
+        passage: 'In many cultures, preserving customs and traditions is essential to maintain a community\'s identity. Customs such as festivals, traditional clothing, and special foods allow people to stay connected to their heritage. For example, in Viet Nam, the Tet Festival is one of the most important celebrations, where families come together to share food and remember their ancestors. These traditions have been passed down through generations, and efforts are being made to keep them alive.\n\nHowever, modern life brings challenges to the preservation of these traditions. Younger generations may become more interested in modern trends and technology, forgetting their cultural roots. To address this, many communities are organizing cultural events and educational programs to teach children about their traditions and encourage them to be proud of their heritage.\n\nBy preserving these customs, communities not only protect their unique identities but also build a sense of belonging among their people. Through various efforts, traditions continue to be maintained, even in a rapidly changing world.',
+        options: {
+          A: 'Younger generations are not interested in cultural events.',
+          B: 'All traditions have been replaced by modern trends.',
+          C: 'Technology encourages younger generations to preserve their traditions.',
+          D: 'Educational programs help children learn about their cultural traditions.'
+        },
+        correct: 'D',
+        sentenceTranslation: 'Phát biểu nào sau đây là ĐÚNG về phong tục và truyền thống theo đoạn văn?',
+        phraseTranslations: [
+          'educational programs = các chương trình giáo dục',
+          'be proud of their heritage = tự hào về di sản của mình'
+        ],
+        explanation: 'Đoạn 2 nêu các cộng đồng tổ chức sự kiện văn hóa và chương trình giáo dục để dạy trẻ em về truyền thống. Chọn D.'
+      },
+      {
+        id: 58,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '58. Why are cultural events organized in many communities?',
+        passage: 'In many cultures, preserving customs and traditions is essential to maintain a community\'s identity. Customs such as festivals, traditional clothing, and special foods allow people to stay connected to their heritage. For example, in Viet Nam, the Tet Festival is one of the most important celebrations, where families come together to share food and remember their ancestors. These traditions have been passed down through generations, and efforts are being made to keep them alive.\n\nHowever, modern life brings challenges to the preservation of these traditions. Younger generations may become more interested in modern trends and technology, forgetting their cultural roots. To address this, many communities are organizing cultural events and educational programs to teach children about their traditions and encourage them to be proud of their heritage.\n\nBy preserving these customs, communities not only protect their unique identities but also build a sense of belonging among their people. Through various efforts, traditions continue to be maintained, even in a rapidly changing world.',
+        options: {
+          A: 'To encourage the younger generation to take pride in their heritage.',
+          B: 'To prevent people from learning about the past.',
+          C: 'To celebrate technology and modern trends.',
+          D: 'To replace old customs with modern ones.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Vì sao các sự kiện văn hóa được tổ chức ở nhiều cộng đồng?',
+        phraseTranslations: [
+          'take pride in = tự hào về...',
+          'a sense of belonging = cảm giác gắn kết / thuộc về cộng đồng'
+        ],
+        explanation: 'Đoạn 2 cho biết các sự kiện và chương trình giáo dục nhằm dạy trẻ em và khuyến khích thế hệ trẻ tự hào về di sản. Chọn A.'
+      },
+      {
+        id: 59,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '59. What is the main idea of the reading passage?',
+        passage: 'In many cultures, preserving customs and traditions is essential to maintain a community\'s identity. Customs such as festivals, traditional clothing, and special foods allow people to stay connected to their heritage. For example, in Viet Nam, the Tet Festival is one of the most important celebrations, where families come together to share food and remember their ancestors. These traditions have been passed down through generations, and efforts are being made to keep them alive.\n\nHowever, modern life brings challenges to the preservation of these traditions. Younger generations may become more interested in modern trends and technology, forgetting their cultural roots. To address this, many communities are organizing cultural events and educational programs to teach children about their traditions and encourage them to be proud of their heritage.\n\nBy preserving these customs, communities not only protect their unique identities but also build a sense of belonging among their people. Through various efforts, traditions continue to be maintained, even in a rapidly changing world.',
+        options: {
+          A: 'The ways of modern life affect traditions.',
+          B: 'The importance of festivals in modern life.',
+          C: 'The benefits of technology on traditions.',
+          D: 'The importance of preserving cultural traditions.'
+        },
+        correct: 'D',
+        sentenceTranslation: 'Ý chính của đoạn đọc hiểu là gì?',
+        phraseTranslations: [
+          'the importance of preserving cultural traditions = tầm quan trọng của việc bảo tồn các truyền thống văn hóa'
+        ],
+        explanation: 'Xuyên suốt bài là vai trò giữ bản sắc, sự gắn kết cộng đồng và nỗ lực bảo tồn truyền thống văn hóa (D). Chọn D.'
+      },
+      {
+        id: 60,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '60. Which statement is FALSE about preserving traditions?',
+        passage: 'In many cultures, preserving customs and traditions is essential to maintain a community\'s identity. Customs such as festivals, traditional clothing, and special foods allow people to stay connected to their heritage. For example, in Viet Nam, the Tet Festival is one of the most important celebrations, where families come together to share food and remember their ancestors. These traditions have been passed down through generations, and efforts are being made to keep them alive.\n\nHowever, modern life brings challenges to the preservation of these traditions. Younger generations may become more interested in modern trends and technology, forgetting their cultural roots. To address this, many communities are organizing cultural events and educational programs to teach children about their traditions and encourage them to be proud of their heritage.\n\nBy preserving these customs, communities not only protect their unique identities but also build a sense of belonging among their people. Through various efforts, traditions continue to be maintained, even in a rapidly changing world.',
+        options: {
+          A: 'Modern life challenges the preservation of traditions.',
+          B: 'Only older people participate in cultural events.',
+          C: 'Communities organize events to keep traditions alive.',
+          D: 'Traditional customs include food and festivals.'
+        },
+        correct: 'B',
+        sentenceTranslation: 'Phát biểu nào sau đây là SAI về việc bảo tồn truyền thống?',
+        phraseTranslations: [
+          'keep them alive = giữ cho chúng tồn tại / sống động'
+        ],
+        explanation: 'B sai vì cộng đồng tổ chức các hoạt động cho cả trẻ em/thế hệ trẻ tham gia và học hỏi, không chỉ có người lớn tuổi. Chọn B.'
+      },
+
+      // --- Đoạn văn 2 (Câu 61–64): Chợ phiên Bắc Hà & điền câu khuyết (sát đề cương) ---
+      {
+        id: 61,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '61. Choose the best sentence to fill in blank (61) in the passage.',
+        passage: 'Bac Ha Sunday Fair in Lao Cai is the largest highland market in Viet Nam. Every Sunday, the market is crowded with minority people from villages far and near such as the Flower Hmong, Tay, Nung, Dao, and other ethnic groups. (61) __________. They come on foot or on horseback, bringing with them anything they can exchange. (62) __________ in their gardens or medicinal plants they gather from the forests and mountains. (63) __________ they weave or silver jewellery they make.\n\n(64) __________. After they finish their market activities, they gather around a big hot pan of thang co, a famous traditional Hmong food from horse meat.',
+        options: {
+          A: 'They come and wear their colourful traditional costumes.',
+          B: 'They also sell other items like the clothing.',
+          C: 'These goods may be vegetables and fruits they grow.',
+          D: 'Bac Ha Sunday Fair is also a place for people to meet and chat.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Chợ phiên Bắc Hà ở Lào Cai là chợ vùng cao lớn nhất Việt Nam. Chủ nhật nào chợ cũng đông đúc người dân tộc thiểu số từ các bản làng gần xa như người H\'Mông Hoa, Tày, Nùng, Dao và các dân tộc khác. Họ đến và mặc những bộ trang phục truyền thống sặc sỡ của mình.',
+        phraseTranslations: [
+          'highland market = chợ vùng cao',
+          'colourful traditional costumes = trang phục truyền thống rực rỡ sắc màu',
+          'on foot or on horseback = đi bộ hoặc cưỡi ngựa'
+        ],
+        explanation: 'Câu (61) giới thiệu trang phục truyền thống rực rỡ của đồng bào dân tộc khi đến chợ phiên (A). Chọn A.'
+      },
+      {
+        id: 62,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '62. Choose the best phrase to fill in blank (62) in the passage.',
+        passage: 'Bac Ha Sunday Fair in Lao Cai is the largest highland market in Viet Nam. Every Sunday, the market is crowded with minority people from villages far and near such as the Flower Hmong, Tay, Nung, Dao, and other ethnic groups. (61) __________. They come on foot or on horseback, bringing with them anything they can exchange. (62) __________ in their gardens or medicinal plants they gather from the forests and mountains. (63) __________ they weave or silver jewellery they make.\n\n(64) __________. After they finish their market activities, they gather around a big hot pan of thang co, a famous traditional Hmong food from horse meat.',
+        options: {
+          A: 'These goods may be vegetables and fruits they grow',
+          B: 'They also sell other items like the clothing',
+          C: 'Bac Ha Sunday Fair is also a place for people to meet and chat',
+          D: 'They come and wear their colourful traditional costumes'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Những mặt hàng này có thể là rau và trái cây họ trồng trong vườn hoặc dược liệu họ hái từ rừng và núi.',
+        phraseTranslations: [
+          'These goods = những mặt hàng / hàng hóa này (quy chiếu tới "anything they can exchange")',
+          'medicinal plants = cây thuốc / dược liệu'
+        ],
+        explanation: 'Chỗ trống (62) liệt kê các mặt hàng mang đi trao đổi như rau quả trồng ở vườn ("These goods may be vegetables and fruits they grow" - A). Chọn A.'
+      },
+      {
+        id: 63,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '63. Choose the best phrase to fill in blank (63) in the passage.',
+        passage: 'Bac Ha Sunday Fair in Lao Cai is the largest highland market in Viet Nam. Every Sunday, the market is crowded with minority people from villages far and near such as the Flower Hmong, Tay, Nung, Dao, and other ethnic groups. (61) __________. They come on foot or on horseback, bringing with them anything they can exchange. (62) __________ in their gardens or medicinal plants they gather from the forests and mountains. (63) __________ they weave or silver jewellery they make.\n\n(64) __________. After they finish their market activities, they gather around a big hot pan of thang co, a famous traditional Hmong food from horse meat.',
+        options: {
+          A: 'They also sell other items like the clothing',
+          B: 'These goods may be vegetables and fruits they grow',
+          C: 'Bac Ha Sunday Fair is also a place for people to meet and chat',
+          D: 'They come and wear their colourful traditional costumes'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Họ cũng bán các mặt hàng khác như trang phục họ dệt hoặc đồ trang sức bằng bạc họ làm ra.',
+        phraseTranslations: [
+          'silver jewellery = đồ trang sức bằng bạc',
+          'sell other items = bán các mặt hàng khác'
+        ],
+        explanation: 'Chỗ trống (63) nối tiếp các mặt hàng thủ công như trang phục dệt và đồ bạc ("They also sell other items like the clothing" - A). Chọn A.'
+      },
+      {
+        id: 64,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '64. Choose the best sentence to fill in blank (64) in the passage.',
+        passage: 'Bac Ha Sunday Fair in Lao Cai is the largest highland market in Viet Nam. Every Sunday, the market is crowded with minority people from villages far and near such as the Flower Hmong, Tay, Nung, Dao, and other ethnic groups. (61) __________. They come on foot or on horseback, bringing with them anything they can exchange. (62) __________ in their gardens or medicinal plants they gather from the forests and mountains. (63) __________ they weave or silver jewellery they make.\n\n(64) __________. After they finish their market activities, they gather around a big hot pan of thang co, a famous traditional Hmong food from horse meat.',
+        options: {
+          A: 'Bac Ha Sunday Fair is also a place for people to meet and chat.',
+          B: 'These goods may be vegetables and fruits they grow.',
+          C: 'They also sell other items like the clothing.',
+          D: 'They come and wear their colourful traditional costumes.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Chợ phiên Bắc Hà cũng là nơi để mọi người gặp gỡ và trò chuyện. Sau khi kết thúc các hoạt động mua bán ở chợ, họ quây quần bên chảo thắng cố nóng hổi...',
+        phraseTranslations: [
+          'meet and chat = gặp gỡ và trò chuyện',
+          'gather around = quây quần bên...'
+        ],
+        explanation: 'Đoạn 2 mở rộng ý nghĩa giao lưu văn hóa của phiên chợ trước khi kể việc quây quần ăn thắng cố ("Bac Ha Sunday Fair is also a place for people to meet and chat." - A). Chọn A.'
+      },
+
+      // --- Đoạn điền từ 3 (Câu 65–70): Tập thể dục & lối sống lành mạnh (sát đề gốc) ---
+      {
+        id: 65,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '65. Choose the best option for blank (65) in the passage.',
+        passage: 'Participating in regular exercise is vital for maintaining good health and overall well-being. To develop a (65) __________ lifestyle, taking physical activity in your daily routine is essential. This can include (66) __________ a walk in the morning or joining a local gym. Additionally, engaging in group classes or team sports can (67) __________ motivation and make workouts more enjoyable. Furthermore, exercise has been shown to reduce (68) __________ and improve mood. (69) __________, setting realistic fitness goals can help you stay focused. (70) __________, such as running a specific distance or lifting a certain weight, can help you on your path to better health.',
+        options: { A: 'healthy', B: 'healths', C: 'healthily', D: 'health' },
+        correct: 'A',
+        sentenceTranslation: 'Tham gia tập thể dục thường xuyên rất quan trọng để duy trì sức khỏe tốt và sự khỏe mạnh toàn diện. Để xây dựng một lối sống lành mạnh, việc đưa hoạt động thể chất vào thói quen hằng ngày là điều cần thiết.',
+        phraseTranslations: [
+          'healthy lifestyle = lối sống lành mạnh',
+          'overall well-being = sức khỏe/sự khỏe mạnh toàn diện'
+        ],
+        explanation: 'Trước danh từ "lifestyle" cần tính từ "healthy". Chọn A.'
+      },
+      {
+        id: 66,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '66. Choose the best option for blank (66) in the passage.',
+        passage: 'Participating in regular exercise is vital for maintaining good health and overall well-being. To develop a (65) __________ lifestyle, taking physical activity in your daily routine is essential. This can include (66) __________ a walk in the morning or joining a local gym. Additionally, engaging in group classes or team sports can (67) __________ motivation and make workouts more enjoyable. Furthermore, exercise has been shown to reduce (68) __________ and improve mood. (69) __________, setting realistic fitness goals can help you stay focused. (70) __________, such as running a specific distance or lifting a certain weight, can help you on your path to better health.',
+        options: { A: 'travelling to', B: 'going for', C: 'to come for', D: 'to go in' },
+        correct: 'B',
+        sentenceTranslation: 'Điều này có thể bao gồm việc đi bộ vào buổi sáng hoặc tham gia phòng tập địa phương.',
+        phraseTranslations: [
+          'go for a walk = đi dạo / đi bộ thư giãn',
+          'include + V-ing = bao gồm việc làm gì'
+        ],
+        explanation: 'Sau "include" dùng V-ing và cụm cố định là "go for a walk" -> "going for". Chọn B.'
+      },
+      {
+        id: 67,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '67. Choose the best option for blank (67) in the passage.',
+        passage: 'Participating in regular exercise is vital for maintaining good health and overall well-being. To develop a (65) __________ lifestyle, taking physical activity in your daily routine is essential. This can include (66) __________ a walk in the morning or joining a local gym. Additionally, engaging in group classes or team sports can (67) __________ motivation and make workouts more enjoyable. Furthermore, exercise has been shown to reduce (68) __________ and improve mood. (69) __________, setting realistic fitness goals can help you stay focused. (70) __________, such as running a specific distance or lifting a certain weight, can help you on your path to better health.',
+        options: { A: 'pick', B: 'increase', C: 'help', D: 'reduce' },
+        correct: 'B',
+        sentenceTranslation: 'Ngoài ra, tham gia các lớp học nhóm hoặc môn thể thao đồng đội có thể tăng động lực và làm cho các buổi tập thú vị hơn.',
+        phraseTranslations: [
+          'increase motivation = tăng động lực',
+          'team sports = các môn thể thao đồng đội'
+        ],
+        explanation: 'Thể thao đồng đội giúp "tăng động lực" ("increase motivation"). Chọn B.'
+      },
+      {
+        id: 68,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '68. Choose the best option for blank (68) in the passage.',
+        passage: 'Participating in regular exercise is vital for maintaining good health and overall well-being. To develop a (65) __________ lifestyle, taking physical activity in your daily routine is essential. This can include (66) __________ a walk in the morning or joining a local gym. Additionally, engaging in group classes or team sports can (67) __________ motivation and make workouts more enjoyable. Furthermore, exercise has been shown to reduce (68) __________ and improve mood. (69) __________, setting realistic fitness goals can help you stay focused. (70) __________, such as running a specific distance or lifting a certain weight, can help you on your path to better health.',
+        options: { A: 'stress levels', B: 'levels stress', C: 'a stress levels', D: 'a levels stress' },
+        correct: 'A',
+        sentenceTranslation: 'Hơn nữa, tập thể dục đã được chứng minh là giúp giảm mức độ căng thẳng và cải thiện tâm trạng.',
+        phraseTranslations: [
+          'reduce stress levels = giảm mức độ căng thẳng',
+          'improve mood = cải thiện tâm trạng'
+        ],
+        explanation: 'Cụm danh từ đúng là "stress levels" (mức độ căng thẳng). Chọn A.'
+      },
+      {
+        id: 69,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '69. Choose the best option for blank (69) in the passage.',
+        passage: 'Participating in regular exercise is vital for maintaining good health and overall well-being. To develop a (65) __________ lifestyle, taking physical activity in your daily routine is essential. This can include (66) __________ a walk in the morning or joining a local gym. Additionally, engaging in group classes or team sports can (67) __________ motivation and make workouts more enjoyable. Furthermore, exercise has been shown to reduce (68) __________ and improve mood. (69) __________, setting realistic fitness goals can help you stay focused. (70) __________, such as running a specific distance or lifting a certain weight, can help you on your path to better health.',
+        options: { A: 'Moreover', B: 'Therefore', C: 'However', D: 'Otherwise' },
+        correct: 'A',
+        sentenceTranslation: 'Hơn thế nữa, đặt ra các mục tiêu thể chất thực tế có thể giúp bạn giữ sự tập trung.',
+        phraseTranslations: [
+          'Moreover = Hơn thế nữa (bổ sung thêm ý)',
+          'set realistic fitness goals = đặt mục tiêu tập luyện thực tế'
+        ],
+        explanation: 'Câu bổ sung thêm một lợi ích/bí quyết tập luyện nên dùng "Moreover". Chọn A.'
+      },
+      {
+        id: 70,
+        section: 'Đọc hiểu & Điền từ',
+        questionText: '70. Choose the best option for blank (70) in the passage.',
+        passage: 'Participating in regular exercise is vital for maintaining good health and overall well-being. To develop a (65) __________ lifestyle, taking physical activity in your daily routine is essential. This can include (66) __________ a walk in the morning or joining a local gym. Additionally, engaging in group classes or team sports can (67) __________ motivation and make workouts more enjoyable. Furthermore, exercise has been shown to reduce (68) __________ and improve mood. (69) __________, setting realistic fitness goals can help you stay focused. (70) __________, such as running a specific distance or lifting a certain weight, can help you on your path to better health.',
+        options: {
+          A: 'Goals setting clear',
+          B: 'Goals clear setting',
+          C: 'Setting clear goals',
+          D: 'Setting goals clear'
+        },
+        correct: 'C',
+        sentenceTranslation: 'Đặt ra các mục tiêu rõ ràng, chẳng hạn như chạy một quãng đường cụ thể hoặc nâng một mức tạ nhất định, có thể giúp bạn trên con đường hướng tới sức khỏe tốt hơn.',
+        phraseTranslations: [
+          'Setting clear goals = Đặt ra các mục tiêu rõ ràng (cụm danh động từ làm chủ ngữ)',
+          'such as... = chẳng hạn như...'
+        ],
+        explanation: 'Cụm danh động từ làm chủ ngữ đúng trật tự tính từ – danh từ là "Setting clear goals" (C). Ở bài gốc học viên dễ nhầm sang D.'
+      },
+
+      // ==================== 71..80: SẮP XẾP CÂU & BIỂN BÁO (10 CÂU) ====================
+      {
+        id: 71,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '71. Choose the sentence made from the given cues: "In / cultures / knock / wood / be / a way / to / chase / bad spirits."',
+        passage: null,
+        options: {
+          A: 'In many cultures, knocking on wood is a way to chase away bad spirits.',
+          B: 'In many cultures, knocking wood was a way to chase away bad spirits.',
+          C: 'In many cultures, knocking on wood is way to chase away bad spirits.',
+          D: 'In many cultures, knocking wood is a way to chase away bad spirits.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Ở nhiều nền văn hóa, gõ vào gỗ là một cách để xua đuổi tà khí / điều xui xẻo.',
+        phraseTranslations: [
+          'knock on wood = gõ vào gỗ (cầu may / tránh điều xấu)',
+          'chase away bad spirits = xua đuổi tà khí / điều xui xẻo',
+          'a way to + V = một cách để làm gì'
+        ],
+        explanation: 'A đúng vì có giới từ "on" ("knocking on wood") và mạo từ "a" ("is a way to..."). Ở bài gốc học viên chọn C bị thiếu mạo từ "a".'
+      },
+      {
+        id: 72,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '72. Choose the sentence made from the given cues: "This year / we / break / tradition / go on holiday / instead of / home / during Tet."',
+        passage: null,
+        options: {
+          A: 'This year, we will break with tradition and go on holiday instead of staying at home during Tet.',
+          B: 'This year, we will break with tradition and go on holiday instead of stay at home during Tet.',
+          C: 'This year, we break tradition and go on holiday instead of home during Tet.',
+          D: 'This year, we broke with tradition and went on holiday instead of stay at home during Tet.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Năm nay, chúng tôi sẽ phá lệ truyền thống và đi nghỉ thay vì ở nhà trong dịp Tết.',
+        phraseTranslations: [
+          'break with tradition = phá vỡ tiền lệ / làm khác đi so với truyền thống',
+          'go on holiday = đi nghỉ mát / đi du lịch nghỉ ngơi',
+          'instead of + V-ing = thay vì làm gì',
+          'stay at home = ở nhà'
+        ],
+        explanation: 'Sau "instead of" phải dùng V-ing ("staying") và đi với "at home". Chọn A.'
+      },
+      {
+        id: 73,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '73. Choose the sentence made from the given cues: "They / be / keen / on / do / DIY / and / make / models / at / weekends."',
+        passage: null,
+        options: {
+          A: 'They are keen on doing DIY and making models at weekends.',
+          B: 'They are keen on do DIY and make models at weekends.',
+          C: 'They is keen on doing DIY and making models at weekends.',
+          D: 'They are keen in doing DIY and making models at weekends.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Họ thích làm đồ DIY và làm mô hình vào dịp cuối tuần.',
+        phraseTranslations: [
+          'be keen on + V-ing = thích làm gì (đề cương Unit 1)',
+          'do DIY = tự tay làm/chế tạo đồ (đề cương Unit 1)',
+          'make models = làm mô hình (đề cương Unit 1)'
+        ],
+        explanation: 'Chủ ngữ "They" đi với "are", sau giới từ "on" dùng hai V-ing song song ("doing DIY and making models"). Chọn A.'
+      },
+      {
+        id: 74,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '74. Rewrite: "Hoa is into making crafts." -> "Hoa loves __________."',
+        passage: null,
+        options: {
+          A: 'making crafts',
+          B: 'make crafts',
+          C: 'made crafts',
+          D: 'to making crafts'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Hoa thích làm đồ thủ công.',
+        phraseTranslations: [
+          'be into + V-ing = love + V-ing = thích làm gì',
+          'making crafts = làm đồ thủ công'
+        ],
+        explanation: '"Be into making crafts" tương đương với "loves making crafts" (A). Chọn A.'
+      },
+      {
+        id: 75,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '75. Rewrite: "It is a good idea for teens to reduce stress by playing sports." -> "Teens should __________."',
+        passage: null,
+        options: {
+          A: 'reduce stress by playing sports',
+          B: 'reducing stress by play sports',
+          C: 'to reduce stress by playing sports',
+          D: 'reduces stress by playing sports'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Thanh thiếu niên nên giảm căng thẳng bằng cách chơi thể thao.',
+        phraseTranslations: [
+          "It is a good idea to + V = should + V = nên làm gì (đề cương Unit 3 & 5)",
+          'by + V-ing = bằng cách làm gì'
+        ],
+        explanation: 'Sau "should" dùng động từ nguyên mẫu "reduce", và sau giới từ "by" dùng V-ing "playing". Chọn A.'
+      },
+      {
+        id: 76,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '76. Rearrange: "you / Perhaps / start / the / eating / host / should / wait for / to /."',
+        passage: null,
+        options: {
+          A: 'Perhaps you should wait for the host to start eating.',
+          B: 'Perhaps you should start eating to wait for the host.',
+          C: 'Perhaps the host should wait for you to start eating.',
+          D: 'Perhaps you wait should for the host to start eating.'
+        },
+        correct: 'A',
+        sentenceTranslation: 'Có lẽ bạn nên đợi chủ nhà bắt đầu ăn trước.',
+        phraseTranslations: [
+          'Perhaps you should + V = Có lẽ bạn nên... (đưa lời khuyên ở Unit 5)',
+          'wait for sb to do sth = chờ ai đó làm gì',
+          'the host = chủ nhà / gia chủ'
+        ],
+        explanation: 'Cấu trúc đúng là "Perhaps you should wait for the host to start eating." (A). Chọn A.'
+      },
+      {
+        id: 77,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '77. Put the sentences (a–c) in the correct order to form a logical text.',
+        passage: 'Opening: Last weekend, I spent a day exploring the city and experiencing its vibrant energy. __________\n\na. I also enjoyed visiting a local museum that showcased the city\'s rich history and modern achievements.\nb. The street food was incredible, with a variety of dishes to try from different cultures.\nc. As I walked through the busy streets, I noticed how much the city has changed over the years.',
+        options: { A: 'b – c – a', B: 'c – b – a', C: 'b – a – c', D: 'a – c – b' },
+        correct: 'B',
+        sentenceTranslation: 'Cuối tuần trước, tôi đã dành một ngày khám phá thành phố và trải nghiệm nguồn năng lượng sôi động của nó. Khi đi bộ qua những con phố đông đúc, tôi nhận thấy thành phố đã thay đổi nhiều qua các năm. Món ăn đường phố thật tuyệt vời với nhiều món đa dạng từ các nền văn hóa khác nhau. Tôi cũng thích thăm một bảo tàng địa phương trưng bày lịch sử phong phú và những thành tựu hiện đại của thành phố.',
+        phraseTranslations: [
+          'vibrant energy = nguồn năng lượng sôi động',
+          'street food = món ăn đường phố',
+          'rich history and modern achievements = lịch sử phong phú và thành tựu hiện đại'
+        ],
+        explanation: 'Thứ tự c – b – a nối mạch tự nhiên từ đi dạo phố/nhận thấy sự đổi thay (c) -> thưởng thức món ăn đường phố (b) -> thăm bảo tàng (a, có "also"). Ở bài gốc học viên chọn đúng B.'
+      },
+      {
+        id: 78,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '78. Choose the sentence that can end the text in Question 77 most appropriately.',
+        passage: 'Text: Last weekend, I spent a day exploring the city and experiencing its vibrant energy. As I walked through the busy streets, I noticed how much the city has changed over the years. The street food was incredible, with a variety of dishes to try from different cultures. I also enjoyed visiting a local museum that showcased the city\'s rich history and modern achievements.',
+        options: {
+          A: "I realized city life is more fast-paced than I expected, and I didn't enjoy it.",
+          B: 'After a long day, I realized I preferred the quiet of the countryside.',
+          C: "I felt grateful for the city's mix of tradition and modernity.",
+          D: 'It made me appreciate the simplicity of small-town life more.'
+        },
+        correct: 'C',
+        sentenceTranslation: 'Tôi cảm thấy trân trọng sự hòa quyện giữa truyền thống và hiện đại của thành phố.',
+        phraseTranslations: [
+          'mix of tradition and modernity = sự kết hợp giữa truyền thống và hiện đại',
+          'feel grateful for = cảm thấy trân trọng / biết ơn điều gì'
+        ],
+        explanation: 'Đoạn văn có sắc thái tích cực và nhắc đến lịch sử/văn hóa và hiện đại, nên câu kết hợp lý nhất là C. Ở bài gốc học viên chọn nhầm A.'
+      },
+      {
+        id: 79,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '79. What does the notice say?',
+        passage: 'For the school environment project, please bring your old magazines to school and leave them in the box outside the Geography room.',
+        options: {
+          A: 'It reminds students to keep geography magazines.',
+          B: 'It reminds students to throw away their old magazines.',
+          C: 'It reminds students to bring magazines for use at school.',
+          D: 'It reminds students to read old magazines to help them with a geography project.'
+        },
+        correct: 'C',
+        sentenceTranslation: 'Cho dự án môi trường của trường, vui lòng mang tạp chí cũ tới trường và để vào chiếc hộp bên ngoài phòng Địa lý.',
+        phraseTranslations: [
+          'school environment project = dự án môi trường của trường',
+          'bring old magazines to school = mang tạp chí cũ tới trường',
+          'outside the Geography room = bên ngoài phòng Địa lý'
+        ],
+        explanation: 'Thông báo nhắc mang tạp chí cũ đến trường bỏ vào thùng phục vụ dự án môi trường của trường (C). Ở bài gốc học viên đổi sang D là chưa sát ý.'
+      },
+      {
+        id: 80,
+        section: 'Sắp xếp câu & Biển báo',
+        questionText: '80. What does the sign say?',
+        passage: 'PLEASE DO NOT TOUCH\nTOUCHING CAN HARM THE ART',
+        options: {
+          A: 'The artwork can be touched by children only.',
+          B: 'You must not touch the artwork.',
+          C: 'You can touch the artwork with gloves.',
+          D: 'Touching the artwork is allowed.'
+        },
+        correct: 'B',
+        sentenceTranslation: 'Vui lòng không chạm vào. Việc chạm vào có thể làm hư hại tác phẩm nghệ thuật.',
+        phraseTranslations: [
+          'PLEASE DO NOT TOUCH = Vui lòng không chạm vào',
+          'HARM THE ART = làm hư hại / tổn hại tác phẩm nghệ thuật',
+          'You must not touch... = Bạn không được chạm vào...'
+        ],
+        explanation: 'Biển báo cấm chạm vào tác phẩm nghệ thuật tương đương "You must not touch the artwork." (B). Ở bài gốc học viên chọn nhầm A.'
+      }
+    ];
+
+    /**
+     * Trạng thái ứng dụng: vào thẳng 80 câu, không cần tên, bắt buộc làm đủ 80/80 câu mới nộp
+     */
+    const state = {
+      activeQuestions: [...QUESTION_BANK],
+      userAnswers: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+      isSubmitted: false,
+      submittedAt: '',
+      reviewFilter: 'all' // 'all' | 'wrong' | 'correct'
+    };
+
+    let toastTimeout = null;
+
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastMessage');
+      textEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    /**
+     * Khởi tạo bài làm ngay lập tức khi mở trang
+     */
+    function initExamScreen() {
+      state.activeQuestions = [...QUESTION_BANK];
+      state.userAnswers = {};
+      state.isSubmitted = false;
+      state.submittedAt = '';
+      state.reviewFilter = 'all';
+
+      document.getElementById('incompleteWarningBox').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      renderQuizView();
+      updateProgressUI();
+    }
+
+    /**
+     * Render toàn bộ 80 câu hỏi — KHÔNG hiện giải thích khi đang làm bài
+     */
+    function renderQuizView() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      state.activeQuestions.forEach((q) => {
+        const selectedOption = state.userAnswers[q.id] || null;
+
+        const card = document.createElement('article');
+        card.id = `question-card-${q.id}`;
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs animate-fade-in';
+
+        let passageHtml = '';
+        if (q.passage) {
+          passageHtml = `
+            <div class="mt-3 mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+              ${escapeHtml(q.passage)}
+            </div>
+          `;
+        }
+
+        const optionsHtml = ['A', 'B', 'C', 'D'].map((key) => {
+          const isChosen = selectedOption === key;
+          const btnStyle = isChosen
+            ? 'border-blue-600 bg-blue-50/80 text-blue-950 ring-1 ring-blue-600'
+            : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/30 text-slate-800';
+          const badgeStyle = isChosen
+            ? 'bg-blue-600 text-white border-blue-600'
+            : 'bg-slate-100 text-slate-700 border-slate-300';
+
+          return `
+            <button
+              type="button"
+              onclick="selectAnswer(${q.id}, '${key}')"
+              class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 cursor-pointer ${btnStyle}"
+            >
+              <span class="w-7 h-7 rounded-lg border font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+                ${key}
+              </span>
+              <span class="text-sm sm:text-base leading-snug flex-1">${escapeHtml(q.options[key])}</span>
+            </button>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+              ${escapeHtml(q.section)}
+            </span>
+            <span class="text-xs font-semibold ${selectedOption ? 'text-blue-600' : 'text-slate-400'}">
+              ${selectedOption ? 'Đã chọn ' + selectedOption : 'Chưa làm'}
+            </span>
+          </div>
+          <h3 class="mt-3 text-base sm:text-lg font-bold text-slate-900 leading-snug">${escapeHtml(q.questionText)}</h3>
+          ${passageHtml}
+          <div class="mt-4 space-y-2.5">
+            ${optionsHtml}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      renderNavigator();
+    }
+
+    function renderNavigator() {
+      const nav = document.getElementById('questionNavigator');
+      nav.innerHTML = '';
+
+      state.activeQuestions.forEach((q) => {
+        const answered = Boolean(state.userAnswers[q.id]);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+        btn.title = `Câu ${q.id}${answered ? ' (Đã làm ' + state.userAnswers[q.id] + ')' : ' (Chưa làm)'}`;
+        btn.className = `h-8 rounded-lg text-xs font-bold transition cursor-pointer border ${
+          answered
+            ? 'bg-blue-600 text-white border-blue-600 hover:bg-blue-700'
+            : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+        }`;
+
+        btn.onclick = () => {
+          const target = document.getElementById(`question-card-${q.id}`);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        };
+
+        nav.appendChild(btn);
+      });
+    }
+
+    /**
+     * Cập nhật lựa chọn đáp án mà không render lại toàn bộ danh sách để giữ vị trí cuộn mượt mà
+     */
+    function selectAnswer(questionId, optionKey) {
+      state.userAnswers[questionId] = optionKey;
+
+      const card = document.getElementById(`question-card-${questionId}`);
+      if (card) {
+        const q = state.activeQuestions.find((item) => item.id === questionId);
+        const statusSpan = card.querySelector('span.text-xs.font-semibold');
+        if (statusSpan) {
+          statusSpan.textContent = `Đã chọn ${optionKey}`;
+          statusSpan.className = 'text-xs font-semibold text-blue-600';
+        }
+
+        const optionButtons = card.querySelectorAll('.mt-4.space-y-2\\.5 > button');
+        ['A', 'B', 'C', 'D'].forEach((key, idx) => {
+          const btn = optionButtons[idx];
+          if (!btn) return;
+          const isChosen = key === optionKey;
+          btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 cursor-pointer ${
+            isChosen
+              ? 'border-blue-600 bg-blue-50/80 text-blue-950 ring-1 ring-blue-600'
+              : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/30 text-slate-800'
+          }`;
+          const badge = btn.querySelector('span.w-7');
+          if (badge) {
+            badge.className = `w-7 h-7 rounded-lg border font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 ${
+              isChosen
+                ? 'bg-blue-600 text-white border-blue-600'
+                : 'bg-slate-100 text-slate-700 border-slate-300'
+            }`;
+          }
+          if (q && isChosen) {
+            btn.setAttribute('aria-pressed', 'true');
+          } else {
+            btn.setAttribute('aria-pressed', 'false');
+          }
+        });
+      }
+
+      renderNavigator();
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = state.activeQuestions.length;
+      const done = state.activeQuestions.filter((q) => Boolean(state.userAnswers[q.id])).length;
+      const remaining = total - done;
+      const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('progressText').textContent =
+        remaining > 0
+          ? `Đã làm: ${done} / ${total} câu (Còn ${remaining} câu)`
+          : `Đã làm: ${done} / ${total} câu (Đủ ${total}/${total} câu)`;
+      document.getElementById('navRemainingBadge').textContent =
+        remaining > 0 ? `Còn ${remaining} câu` : `Đủ ${total}/${total} câu`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+
+      if (remaining === 0) {
+        document.getElementById('incompleteWarningBox').classList.add('hidden');
+      }
+    }
+
+    function jumpToFirstUnanswered() {
+      const firstMissing = state.activeQuestions.find((q) => !state.userAnswers[q.id]);
+      if (!firstMissing) return;
+
+      const el = document.getElementById(`question-card-${firstMissing.id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ring-2', 'ring-amber-400');
+        setTimeout(() => {
+          el.classList.remove('ring-2', 'ring-amber-400');
+        }, 1800);
+      }
+    }
+
+    /**
+     * Bắt buộc làm đủ toàn bộ 80/80 câu mới được nộp bài; nếu thiếu thì báo số câu còn thiếu và nhảy tới câu chưa làm đầu tiên
+     */
+    function submitQuiz() {
+      const total = state.activeQuestions.length;
+      const missingIds = state.activeQuestions
+        .filter((q) => !state.userAnswers[q.id])
+        .map((q) => q.id);
+
+      if (missingIds.length > 0) {
+        const firstId = missingIds[0];
+        const preview = missingIds.slice(0, 12).join(', ') + (missingIds.length > 12 ? '...' : '');
+        const msg = `Bạn mới làm ${total - missingIds.length}/${total} câu. Cần làm đủ ${total}/${total} câu mới nộp bài — còn thiếu ${missingIds.length} câu (${preview}). Đã chuyển tới Câu #${firstId}.`;
+
+        document.getElementById('incompleteWarningText').textContent = msg;
+        document.getElementById('incompleteWarningBox').classList.remove('hidden');
+        showToast(`Còn thiếu ${missingIds.length} câu! Chuyển tới Câu #${firstId} để làm tiếp.`);
+        jumpToFirstUnanswered();
+        return;
+      }
+
+      state.isSubmitted = true;
+      state.submittedAt = new Date().toLocaleString('vi-VN');
+      state.reviewFilter = 'all';
+
+      openResultScreen();
+      showToast(`Đã nộp bài đủ ${total}/${total} câu! Xem tổng kết câu sai, câu đúng và giải thích chi tiết bên dưới.`);
+    }
+
+    /**
+     * Mở màn hình tổng kết câu sai, câu đúng và chữa bài chi tiết 80 câu
+     */
+    function openResultScreen() {
+      const total = state.activeQuestions.length;
+      const correctQuestions = [];
+      const wrongQuestions = [];
+
+      state.activeQuestions.forEach((q) => {
+        const ans = state.userAnswers[q.id];
+        if (ans === q.correct) {
+          correctQuestions.push(q);
+        } else {
+          wrongQuestions.push({ question: q, userChoice: ans });
+        }
+      });
+
+      const correctCount = correctQuestions.length;
+      const wrongCount = wrongQuestions.length;
+      const score10 = total > 0 ? ((correctCount / total) * 10).toFixed(1) : '0.0';
+      const accuracyPercent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('resultMetaInfo').textContent =
+        `Hoàn thành đủ ${total}/${total} câu • Nộp lúc: ${state.submittedAt}`;
+
+      document.getElementById('scoreOutOf10').textContent = score10;
+      document.getElementById('correctCountText').textContent = `${correctCount}/${total}`;
+      document.getElementById('wrongCountText').textContent = `${wrongCount}`;
+      document.getElementById('accuracyPercentText').textContent = `${accuracyPercent}%`;
+
+      let encouragement = '';
+      if (wrongCount === 0) {
+        encouragement = `Xuất sắc! Đúng cả ${total}/${total} câu. Bạn có thể chụp màn hình trang tổng kết này và xem thêm phần dịch nghĩa/cụm từ bên dưới.`;
+      } else if (accuracyPercent >= 80) {
+        encouragement = `Làm rất tốt (${correctCount}/${total} câu đúng, ${wrongCount} câu sai). Hãy chụp màn hình phần tổng kết và xem lại các câu sai bên dưới.`;
+      } else if (accuracyPercent >= 50) {
+        encouragement = `Đạt ${correctCount}/${total} câu đúng (${wrongCount} câu sai). Hãy đọc kỹ dịch nghĩa từng câu, cụm từ/thành ngữ và giải thích lỗi sai để ôn lại.`;
+      } else {
+        encouragement = `Đạt ${correctCount}/${total} câu đúng (${wrongCount} câu sai). Hãy đọc kỹ phần giải thích và dịch nghĩa từng câu rồi bấm "Làm lại từ đầu (80 câu)" để luyện thêm.`;
+      }
+      document.getElementById('resultEncouragement').textContent = encouragement;
+
+      document.getElementById('countFilterAll').textContent = total;
+      document.getElementById('countFilterWrong').textContent = wrongCount;
+      document.getElementById('countFilterCorrect').textContent = correctCount;
+
+      renderWrongSummaryList(wrongQuestions);
+      renderCorrectSummaryList(correctQuestions);
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      updateReviewFilterButtons();
+      renderReviewList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Danh sách các câu SAI kèm đáp án chọn, đáp án đúng, giải thích ngắn và dịch nghĩa
+     */
+    function renderWrongSummaryList(wrongQuestions) {
+      const listEl = document.getElementById('wrongSummaryList');
+      const badgeEl = document.getElementById('wrongSummaryBadgeCount');
+      badgeEl.textContent = wrongQuestions.length;
+      listEl.innerHTML = '';
+
+      if (wrongQuestions.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-semibold text-emerald-800">
+            Không có câu sai nào! Bạn đã làm đúng cả 80/80 câu.
+          </div>
+        `;
+        return;
+      }
+
+      wrongQuestions.forEach(({ question: q, userChoice }) => {
+        const phrasesLine = (q.phraseTranslations || []).join(' • ');
+        const item = document.createElement('div');
+        item.className = 'p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 text-xs sm:text-sm';
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-rose-950">Câu #${q.id} (${escapeHtml(q.section)})</span>
+            <span class="font-bold text-rose-700">
+              Chọn: ${userChoice} (${escapeHtml(q.options[userChoice])}) → Đúng: ${q.correct} (${escapeHtml(q.options[q.correct])})
+            </span>
+          </div>
+          <p class="mt-1.5 text-slate-800 leading-relaxed">
+            <strong>Giải thích ngắn:</strong> ${escapeHtml(q.explanation)}
+          </p>
+          <p class="mt-1 text-slate-700 leading-relaxed">
+            <strong>Dịch nghĩa:</strong> ${escapeHtml(q.sentenceTranslation)}
+          </p>
+          ${phrasesLine ? `<p class="mt-1 text-xs text-slate-600 leading-relaxed"><strong>Cụm từ/từ vựng:</strong> ${escapeHtml(phrasesLine)}</p>` : ''}
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    /**
+     * Danh sách các câu ĐÚNG kèm đáp án đúng và dịch nghĩa
+     */
+    function renderCorrectSummaryList(correctQuestions) {
+      const listEl = document.getElementById('correctSummaryList');
+      const badgeEl = document.getElementById('correctSummaryBadgeCount');
+      badgeEl.textContent = correctQuestions.length;
+      listEl.innerHTML = '';
+
+      if (correctQuestions.length === 0) {
+        listEl.innerHTML = `
+          <div class="md:col-span-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+            Chưa có câu đúng nào trong lượt làm này.
+          </div>
+        `;
+        return;
+      }
+
+      correctQuestions.forEach((q) => {
+        const phrasesLine = (q.phraseTranslations || []).join(' • ');
+        const item = document.createElement('div');
+        item.className = 'p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 text-xs sm:text-sm';
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-emerald-950">Câu #${q.id}</span>
+            <span class="font-bold text-emerald-700">
+              Đúng: ${q.correct} (${escapeHtml(q.options[q.correct])})
+            </span>
+          </div>
+          <p class="mt-1 text-slate-800 leading-relaxed">
+            <strong>Dịch nghĩa:</strong> ${escapeHtml(q.sentenceTranslation)}
+          </p>
+          ${phrasesLine ? `<p class="mt-1 text-xs text-slate-600 leading-relaxed"><strong>Cụm từ/từ vựng:</strong> ${escapeHtml(phrasesLine)}</p>` : ''}
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function buildSummaryText() {
+      const total = state.activeQuestions.length;
+      const correctIds = [];
+      const wrongItems = [];
+
+      state.activeQuestions.forEach((q) => {
+        const ans = state.userAnswers[q.id];
+        if (ans === q.correct) {
+          correctIds.push(`Câu ${q.id}`);
+        } else {
+          wrongItems.push(`Câu ${q.id} (chọn ${ans} -> đúng ${q.correct})`);
+        }
+      });
+
+      const score10 = total > 0 ? ((correctIds.length / total) * 10).toFixed(1) : '0.0';
+      const pct = total > 0 ? Math.round((correctIds.length / total) * 100) : 0;
+
+      return [
+        `TỔNG KẾT - LUYỆN THI HỌC KÌ 8 (${total}/${total} CÂU)`,
+        `Điểm: ${score10}/10 | Đúng: ${correctIds.length}/${total} (${pct}%) | Sai: ${wrongItems.length}/${total}`,
+        `Các câu SAI (${wrongItems.length}): ${wrongItems.length > 0 ? wrongItems.join(', ') : 'Không có'}`,
+        `Các câu ĐÚNG (${correctIds.length}): ${correctIds.length > 0 ? correctIds.join(', ') : 'Không có'}`
+      ].join('\n');
+    }
+
+    function copySummaryToClipboard() {
+      const summaryText = buildSummaryText();
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(summaryText).then(
+            () => showToast('Đã sao chép danh sách câu đúng / sai!'),
+            () => fallbackCopyText(summaryText)
+          );
+        } else {
+          fallbackCopyText(summaryText);
+        }
+      } catch (err) {
+        fallbackCopyText(summaryText);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép danh sách câu đúng / sai!');
+      } catch (e) {
+        showToast('Không tự sao chép được, hãy dùng nút In / Lưu PDF.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function setReviewFilter(filterType) {
+      state.reviewFilter = filterType;
+      updateReviewFilterButtons();
+      renderReviewList();
+    }
+
+    function updateReviewFilterButtons() {
+      document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+        const f = btn.dataset.filter;
+        const active = f === state.reviewFilter;
+
+        if (f === 'all') {
+          btn.className = `review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+            active ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }`;
+        } else if (f === 'wrong') {
+          btn.className = `review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+            active ? 'bg-rose-600 text-white shadow-xs' : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
+          }`;
+        } else if (f === 'correct') {
+          btn.className = `review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+            active ? 'bg-emerald-600 text-white shadow-xs' : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+          }`;
+        }
+      });
+    }
+
+    /**
+     * Render chi tiết đầy đủ 80 câu sau khi nộp bài
+     */
+    function renderReviewList() {
+      const container = document.getElementById('reviewContainer');
+      container.innerHTML = '';
+
+      const filtered = state.activeQuestions.filter((q) => {
+        const ans = state.userAnswers[q.id];
+        if (state.reviewFilter === 'wrong') return ans !== q.correct;
+        if (state.reviewFilter === 'correct') return ans === q.correct;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyCard = document.createElement('div');
+        emptyCard.className = 'bg-white rounded-2xl border border-slate-200 p-8 text-center';
+        emptyCard.innerHTML = `
+          <p class="text-base font-bold text-slate-800">Không có câu hỏi nào trong mục lọc này.</p>
+          <p class="text-sm text-slate-500 mt-1">Bấm "Tất cả" để xem toàn bộ 80 câu kèm dịch nghĩa và giải thích.</p>
+        `;
+        container.appendChild(emptyCard);
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const userChoice = state.userAnswers[q.id];
+        const isCorrect = userChoice === q.correct;
+
+        const borderClass = isCorrect ? 'border-emerald-200' : 'border-rose-200';
+        const badgeHtml = isCorrect
+          ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Đúng</span>`
+          : `<span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✕ Sai</span>`;
+        const explainBoxClass = isCorrect
+          ? 'bg-slate-50 border border-slate-200'
+          : 'bg-amber-50/70 border border-amber-200';
+
+        const optionsListHtml = ['A', 'B', 'C', 'D'].map((key) => {
+          const isRightAnswer = key === q.correct;
+          const isUserAnswer = key === userChoice;
+
+          let rowClass = 'border-slate-200 bg-slate-50/50 text-slate-700';
+          let tagHtml = '';
+
+          if (isRightAnswer && isUserAnswer) {
+            rowClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+            tagHtml = `<span class="ml-auto text-xs font-bold px-2 py-0.5 rounded bg-emerald-600 text-white shrink-0">Bạn chọn &amp; Đúng</span>`;
+          } else if (isRightAnswer) {
+            rowClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+            tagHtml = `<span class="ml-auto text-xs font-bold px-2 py-0.5 rounded bg-emerald-600 text-white shrink-0">Đáp án đúng</span>`;
+          } else if (isUserAnswer) {
+            rowClass = 'border-rose-400 bg-rose-50 text-rose-950';
+            tagHtml = `<span class="ml-auto text-xs font-bold px-2 py-0.5 rounded bg-rose-600 text-white shrink-0">Bạn đã chọn</span>`;
+          }
+
+          return `
+            <div class="p-3 rounded-xl border flex flex-wrap sm:flex-nowrap items-center gap-3 ${rowClass}">
+              <span class="w-6 h-6 rounded-md bg-white border border-slate-300 text-xs font-bold flex items-center justify-center shrink-0">
+                ${key}
+              </span>
+              <span class="text-sm flex-1">${escapeHtml(q.options[key])}</span>
+              ${tagHtml}
+            </div>
+          `;
+        }).join('');
+
+        let passageHtml = '';
+        if (q.passage) {
+          passageHtml = `
+            <div class="mt-3 mb-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+              ${escapeHtml(q.passage)}
+            </div>
+          `;
+        }
+
+        const phrasesHtml = (q.phraseTranslations || [])
+          .map((item) => `<li class="text-xs sm:text-sm text-slate-800">${escapeHtml(item)}</li>`)
+          .join('');
+
+        const card = document.createElement('article');
+        card.className = `bg-white rounded-2xl border-2 p-5 sm:p-6 shadow-xs animate-fade-in print-break-inside-avoid ${borderClass}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+              Câu #${q.id} • ${escapeHtml(q.section)}
+            </span>
+            ${badgeHtml}
+          </div>
+
+          <h3 class="mt-3 text-base sm:text-lg font-bold text-slate-900 leading-snug">${escapeHtml(q.questionText)}</h3>
+          ${passageHtml}
+
+          <div class="mt-4 space-y-2">
+            ${optionsListHtml}
+          </div>
+
+          <div class="mt-4 p-4 rounded-xl ${explainBoxClass} space-y-2.5">
+            <div class="text-xs sm:text-sm font-bold text-slate-900">
+              Dịch nghĩa &amp; giải thích (Đáp án đúng: ${q.correct}):
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <strong class="text-slate-900">• Dịch nghĩa câu:</strong> ${escapeHtml(q.sentenceTranslation)}
+            </p>
+            <div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-900 mb-1">• Dịch từng cụm từ / thành ngữ / cấu trúc:</div>
+              <ul class="list-disc pl-5 space-y-1">
+                ${phrasesHtml}
+              </ul>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <strong class="text-slate-900">• Giải thích chi tiết:</strong> ${escapeHtml(q.explanation)}
+            </p>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function restartExam() {
+      initExamScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Đã làm mới bài làm 80 câu. Hãy hoàn thành đủ 80/80 câu trước khi nộp nhé!');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initExamScreen();
+    });
+  </script>
+</body>
+</html>
