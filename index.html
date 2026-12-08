@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Học Kỳ I - Tiếng Anh 8 (Global Success)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 22px 20px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+      text-align: center;
+    }
+
+    header h1 { font-size: 1.55rem; margin-bottom: 4px; }
+    header p { font-size: 0.94rem; opacity: 0.92; }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .test-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .test-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+    .test-card.completed {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+    .test-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .test-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .badge-pending { background: #e2e8f0; color: #475569; }
+    .badge-done { background: var(--success-bg); color: var(--success); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s, opacity 0.15s;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-outline { background: white; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .quiz-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(6px);
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .section-header {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 24px 0 14px 0;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.98rem;
+    }
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+    .passage-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .q-card {
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .q-card.correct-card { border-color: var(--success); background: #f0fdf4; }
+    .q-card.wrong-card { border-color: var(--danger); background: #fef2f2; }
+
+    .q-text {
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 1.02rem;
+      white-space: pre-line;
+    }
+    .sign-box {
+      margin: 10px 0 14px 0;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: white;
+      transition: all 0.12s;
+      font-size: 0.96rem;
+    }
+    .option-label:hover:not(.disabled-opt) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .option-label input { margin-top: 4px; accent-color: var(--primary); }
+    .option-label.opt-correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .option-label.opt-wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #7f1d1d;
+    }
+
+    .exp-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .exp-title {
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+    .colloc-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #fcd34d;
+      color: #1e3a8a;
+    }
+
+    .screenshot-modal {
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .ss-header {
+      text-align: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .ss-score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .ss-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+    .ss-list-box {
+      margin-bottom: 14px;
+    }
+    .ss-list-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-ok {
+      background: var(--success-bg);
+      color: #14532d;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .chip-err {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+    u { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>LUYỆN ĐỀ CUỐI HỌC KỲ I – TIẾNG ANH 8</h1>
+    <p>Global Success (Unit 1 – Unit 6) • Chọn đề bên dưới để làm bài ngay</p>
+  </header>
+
+  <!-- VIEW 1: HOME SCREEN -->
+  <div id="home-view">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+        <h2 style="font-size: 1.15rem;">Chọn đề kiểm tra (Bộ 5 đề chuẩn cấu trúc)</h2>
+        <span style="font-size: 0.85rem; color: var(--warning); font-weight: 500;">⚠️ Mỗi đề chỉ được làm 1 lần</span>
+      </div>
+      <div class="test-grid" id="test-list"></div>
+    </div>
+
+    <div style="text-align: right; margin-top: 12px;">
+      <button class="btn btn-outline" style="font-size: 0.78rem; padding: 6px 10px; color: #94a3b8;" onclick="resetAllProgress()">Xóa lịch sử làm bài (Dành cho giáo viên test)</button>
+    </div>
+  </div>
+
+  <!-- VIEW 2: QUIZ & REVIEW SCREEN -->
+  <div id="quiz-view" class="hidden">
+    <div class="quiz-sticky-bar">
+      <div>
+        <strong id="quiz-header-title" style="color: var(--primary-dark); font-size: 1.05rem;">ĐỀ SỐ 1</strong>
+        <div id="quiz-progress-text" style="font-size: 0.85rem; color: var(--text-muted);">Đã chọn: 0/40 câu</div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-outline" onclick="goHome()">← Trang chủ</button>
+        <button id="btn-submit" class="btn btn-success" onclick="submitQuiz()">Nộp bài</button>
+      </div>
+    </div>
+
+    <!-- Result & Screenshot Summary Box (Hidden until submitted) -->
+    <div id="result-area" class="hidden">
+      <div class="screenshot-modal" id="screenshot-card">
+        <div class="ss-header">
+          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Kết Quả Bài Kiểm Tra Tiếng Anh 8 – HK1</div>
+          <div class="ss-score-big" id="ss-score">0.0 / 10 điểm</div>
+          <div id="ss-correct-count" style="font-weight: 600; color: var(--text);">Đúng 0/40 câu</div>
+        </div>
+        <div class="ss-info-grid">
+          <div><strong>Bài thi:</strong> <span id="ss-test-name"></span></div>
+          <div><strong>Thời gian nộp:</strong> <span id="ss-time"></span></div>
+        </div>
+        <div class="ss-list-box">
+          <div class="ss-list-title" style="color: var(--success);">✅ Các câu làm ĐÚNG (<span id="ss-ok-total">0</span> câu):</div>
+          <div class="chip-wrap" id="ss-ok-list"></div>
+        </div>
+        <div class="ss-list-box" style="margin-bottom: 0;">
+          <div class="ss-list-title" style="color: var(--danger);">❌ Các câu làm SAI / BỎ TRỐNG (<span id="ss-err-total">0</span> câu):</div>
+          <div class="chip-wrap" id="ss-err-list"></div>
+        </div>
+      </div>
+
+      <div class="card" style="background: #eff6ff; border-color: #93c5fd; text-align: center;">
+        <p style="font-weight: 600; color: #1e3a8a; margin-bottom: 4px;">📸 Chụp màn hình khung kết quả viền xanh ở trên để gửi lại cho thầy/cô nhé!</p>
+        <p style="font-size: 0.9rem; color: #334155;">Kéo xuống dưới để xem giải thích chi tiết từng câu và dịch nghĩa collocations.</p>
+      </div>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questions-container"></div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 24px;">
+      <button class="btn btn-outline" onclick="goHome()">← Quay về Trang chủ</button>
+      <button id="btn-submit-bottom" class="btn btn-success" onclick="submitQuiz()">Nộp bài & Xem giải thích</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SIGNS = {
+  1: `<svg width="160" height="160" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="190" height="190" rx="16" fill="#0284c7" stroke="#e0f2fe" stroke-width="4"/>
+        <text x="100" y="34" font-family="Arial" font-weight="bold" font-size="18" fill="white" text-anchor="middle">SWIMMING POOL</text>
+        <circle cx="100" cy="102" r="52" fill="white" stroke="#dc2626" stroke-width="10"/>
+        <path d="M65 120 Q82 112 100 120 T135 120 L135 135 Q100 142 65 135 Z" fill="#38bdf8"/>
+        <path d="M85 75 L108 98 M108 98 L102 106 M85 75 L78 82" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="114" cy="92" r="6" fill="#1e293b"/>
+        <line x1="64" y1="66" x2="136" y2="138" stroke="#dc2626" stroke-width="10"/>
+        <text x="100" y="182" font-family="Arial" font-weight="bold" font-size="20" fill="white" text-anchor="middle">NO DIVING</text>
+      </svg>`,
+  2: `<svg width="160" height="160" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="190" height="190" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+        <circle cx="100" cy="78" r="50" fill="#fff" stroke="#dc2626" stroke-width="9"/>
+        <rect x="92" y="52" width="14" height="45" rx="2" fill="#2563eb" transform="rotate(-20 100 78)"/>
+        <polygon points="99,36 89,52 109,52" fill="#dc2626" transform="rotate(-20 100 78)"/>
+        <line x1="65" y1="43" x2="135" y2="113" stroke="#dc2626" stroke-width="9"/>
+        <text x="100" y="152" font-family="Arial" font-weight="bold" font-size="18" fill="#0f172a" text-anchor="middle">NO FIREWORKS</text>
+        <rect x="25" y="160" width="150" height="24" rx="4" fill="#dc2626"/>
+        <text x="100" y="177" font-family="Arial" font-weight="bold" font-size="14" fill="white" text-anchor="middle">FIRE SAFETY</text>
+      </svg>`,
+  3: `<svg width="160" height="160" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="190" height="190" rx="18" fill="#f97316" stroke="#ffedd5" stroke-width="4"/>
+        <text x="100" y="34" font-family="Arial" font-weight="bold" font-size="18" fill="white" text-anchor="middle">STREET FOOD</text>
+        <text x="100" y="55" font-family="Arial" font-weight="bold" font-size="18" fill="white" text-anchor="middle">AREA</text>
+        <polygon points="55,75 145,75 155,95 45,95" fill="white"/>
+        <rect x="55" y="95" width="90" height="50" fill="none" stroke="white" stroke-width="5"/>
+        <rect x="55" y="122" width="90" height="23" fill="white"/>
+        <text x="100" y="178" font-family="Arial" font-weight="bold" font-size="18" fill="white" text-anchor="middle">KEEP IT CLEAN</text>
+      </svg>`,
+  4: `<svg width="160" height="160" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="190" height="190" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+        <circle cx="100" cy="60" r="38" fill="none" stroke="#dc2626" stroke-width="7"/>
+        <circle cx="92" cy="52" r="10" fill="#0f172a"/>
+        <path d="M78 80 Q92 66 105 80" fill="#0f172a"/>
+        <rect x="104" y="50" width="5" height="26" rx="2" fill="#0f172a"/>
+        <text x="100" y="122" font-family="Arial" font-weight="bold" font-size="19" fill="#0f172a" text-anchor="middle">EXAM IN</text>
+        <text x="100" y="144" font-family="Arial" font-weight="bold" font-size="19" fill="#0f172a" text-anchor="middle">PROGRESS</text>
+        <line x1="25" y1="154" x2="175" y2="154" stroke="#dc2626" stroke-width="3"/>
+        <text x="100" y="178" font-family="Arial" font-weight="bold" font-size="17" fill="#dc2626" text-anchor="middle">SILENCE PLEASE</text>
+      </svg>`,
+  5: `<svg width="160" height="160" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="100,12 190,182 10,182" fill="#facc15" stroke="#dc2626" stroke-width="12" stroke-linejoin="round"/>
+        <rect x="76" y="88" width="44" height="24" rx="5" fill="#0f172a"/>
+        <rect x="114" y="80" width="16" height="14" rx="3" fill="#0f172a"/>
+        <line x1="82" y1="112" x2="82" y2="128" stroke="#0f172a" stroke-width="5"/>
+        <line x1="114" y1="112" x2="114" y2="128" stroke="#0f172a" stroke-width="5"/>
+        <text x="100" y="150" font-family="Arial" font-weight="bold" font-size="15" fill="#0f172a" text-anchor="middle">CATTLE</text>
+        <text x="100" y="168" font-family="Arial" font-weight="bold" font-size="15" fill="#0f172a" text-anchor="middle">SLOW DOWN</text>
+      </svg>`
+};
+
+const TESTS_DATA = [
+  // ================= ĐỀ SỐ 1 =================
+  {
+    id: 1,
+    title: "Đề số 1",
+    subtitle: "40 câu trắc nghiệm • Unit 1 – Unit 6",
+    questions: [
+      {
+        section: "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+        q: "Question 1. A. b<u>a</u>lance   B. f<u>a</u>ncy   C. cr<u>a</u>zy   D. h<u>a</u>ppy",
+        options: ["A. balance", "B. fancy", "C. crazy", "D. happy"],
+        ans: 2,
+        exp: "Đáp án C ('crazy' phát âm là /ˈkreɪzi/ – âm /eɪ/). Các từ còn lại phát âm là /æ/: balance /ˈbæləns/, fancy /ˈfænsi/, happy /ˈhæpi/.",
+        colloc: "• drive sb crazy: làm ai phát điên • keep a balance: giữ cân bằng • fancy doing sth: thích làm gì"
+      },
+      {
+        q: "Question 2. A. focus<u>ed</u>   B. connect<u>ed</u>   C. concentrat<u>ed</u>   D. expect<u>ed</u>",
+        options: ["A. focused", "B. connected", "C. concentrated", "D. expected"],
+        ans: 0,
+        exp: "Đáp án A ('focused' có âm cuối /s/ nên đuôi -ed phát âm là /t/). Các từ B, C, D tận cùng bằng /t/ nên đuôi -ed phát âm là /ɪd/.",
+        colloc: "• focus on = concentrate on: tập trung vào • be connected with/to: được kết nối với"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        q: "Question 3. ______ often do you go to the cinema?",
+        options: ["A. How", "B. Why", "C. Which", "D. Where"],
+        ans: 0,
+        exp: "Cụm từ để hỏi tần suất là 'How often' (Bao lâu một lần). 'How often do you go to the cinema?' (Bạn có thường xuyên đi xem phim không?).",
+        colloc: "• How often: bao lâu một lần (tần suất) • How many / How much: bao nhiêu (số lượng)"
+      },
+      {
+        q: "Question 4. I bought ______ umbrella and ______ apple.",
+        options: ["A. an / an", "B. a / a", "C. a / an", "D. an / a"],
+        ans: 0,
+        exp: "Cả 'umbrella' /ʌmˈbrelə/ và 'apple' /ˈæpl/ đều bắt đầu bằng âm nguyên âm (u, a) và là danh từ đếm được số ít nhắc đến lần đầu nên dùng mạo từ 'an'.",
+        colloc: "• Dùng 'an' trước âm nguyên âm (u, e, o, a, i), ví dụ: an hour, an umbrella, an apple."
+      },
+      {
+        q: "Question 5. There is ______ milk in the fridge, so we need to buy more.",
+        options: ["A. a few", "B. many", "C. a little", "D. one"],
+        ans: 2,
+        exp: "'milk' (sữa) là danh từ không đếm được nên loại A (a few), B (many), D (one). Dùng 'a little' (một ít) đi với danh từ không đếm được.",
+        colloc: "• a little + N không đếm được (một ít) • a few + N đếm được số nhiều (một vài)"
+      },
+      {
+        q: "Question 6. How ______ students are there in your class?",
+        options: ["A. much", "B. old", "C. many", "D. often"],
+        ans: 2,
+        exp: "'students' là danh từ đếm được số nhiều, để hỏi số lượng ta dùng 'How many + N(số nhiều)'.",
+        colloc: "• How many + N đếm được số nhiều • How much + N không đếm được"
+      },
+      {
+        q: "Question 7. I think it ______ rain this afternoon.",
+        options: ["A. would", "B. did", "C. will", "D. has"],
+        ans: 2,
+        exp: "Sau 'I think...' diễn đạt một dự đoán không có căn cứ chắc chắn ở tương lai ('this afternoon'), ta dùng thì tương lai đơn: S + will + V(nguyên thể).",
+        colloc: "• I think / I hope / I believe + S + will + V: Tôi nghĩ/hy vọng rằng sẽ..."
+      },
+      {
+        q: "Question 8. If you ______ hard, you will pass the exam.",
+        options: ["A. studies", "B. study", "C. studied", "D. will study"],
+        ans: 1,
+        exp: "Câu điều kiện loại 1: If + S + V(hiện tại đơn), S + will + V. Chủ ngữ 'you' đi với động từ nguyên thể 'study'.",
+        colloc: "• study hard: học hành chăm chỉ • pass an exam: thi đỗ ↔ fail an exam: thi trượt"
+      },
+      {
+        q: "Question 9. The ______ house is the centre of village life, where people gather for festivals.",
+        options: ["A. multicultural", "B. insignificant", "C. heritage", "D. communal"],
+        ans: 3,
+        exp: "Cụm từ vựng Unit 4: 'communal house' (nhà rông / nhà sinh hoạt cộng đồng) là trung tâm sinh hoạt của buôn làng.",
+        colloc: "• communal house: nhà rông, nhà cộng đồng • cultural heritage: di sản văn hóa"
+      },
+      {
+        q: "Question 10. Her puppy is so ______ that everybody loves to play with it.",
+        options: ["A. adore", "B. adoration", "C. adorable", "D. adorably"],
+        ans: 2,
+        exp: "Cấu trúc 'be + so + adj + that...' (quá ... đến nỗi mà). Sau động từ to-be 'is' cần một tính từ → 'adorable' (đáng yêu).",
+        colloc: "• adore (v): yêu thích, quý mến • adorable (adj): đáng yêu = cute, lovely"
+      },
+      {
+        q: "Question 11. I enjoy ______ comic books in my free time.",
+        options: ["A. reading", "B. to read", "C. read", "D. to reading"],
+        ans: 0,
+        exp: "Sau động từ 'enjoy' (thích) luôn là động từ thêm đuôi -ing (V-ing) → 'enjoy reading'.",
+        colloc: "• enjoy / fancy / detest / mind + V-ing • in one's free time = in one's leisure time: vào thời gian rảnh"
+      },
+      {
+        q: "Question 12. She is ______ on origami and makes beautiful paper animals.",
+        options: ["A. busy", "B. keen", "C. sorry", "D. afraid"],
+        ans: 1,
+        exp: "Cấu trúc chỉ sở thích (Unit 1): 'be keen on + N/V-ing' (say mê, thích thú cái gì).",
+        colloc: "• be keen on = be fond of = be interested in = be into: yêu thích, say mê"
+      },
+      {
+        q: "Question 13. Please ______ to the website with your username and password.",
+        options: ["A. log on", "B. turn off", "C. break up", "D. cut down"],
+        ans: 0,
+        exp: "'log on to (a website)' nghĩa là đăng nhập vào trang web. Các cụm khác: turn off (tắt), break up (chia tay/tan vỡ), cut down (cắt giảm).",
+        colloc: "• log on / log in (to): đăng nhập ↔ log out (of): đăng xuất"
+      },
+      {
+        q: "Question 14. What does the sign say?",
+        sign: 1,
+        options: [
+          "A. Diving into the pool is allowed here.",
+          "B. The swimming pool is closed today.",
+          "C. Only children may swim in this pool.",
+          "D. Visitors must not dive into the pool."
+        ],
+        ans: 3,
+        exp: "Biển báo ghi 'SWIMMING POOL - NO DIVING' kèm hình gạch chéo người nhảy chúi đầu xuống nước → Khách không được phép nhảy lặn xuống hồ bơi (must not dive).",
+        colloc: "• No diving: Cấm nhảy lặn • must not (mustn't) = not allowed: không được phép"
+      },
+      {
+        q: "Question 15. What does the notice say?\n\n\"Online English class starts at 8 a.m.\nPlease log in ten minutes before the class starts.\"",
+        options: [
+          "A. Students should log in after the class starts.",
+          "B. The class has been cancelled today.",
+          "C. Classes are held offline only.",
+          "D. Students need to log in ten minutes early."
+        ],
+        ans: 3,
+        exp: "'ten minutes before the class starts' (10 phút trước khi lớp bắt đầu) đồng nghĩa với 'ten minutes early' (sớm 10 phút).",
+        colloc: "• before the class starts = early • cancel (v): hủy bỏ"
+      },
+      {
+        section: "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits each of the numbered blanks.",
+        passageTitle: "STREET FOOD FESTIVAL – HA NOI",
+        passage: "Are you looking for a (16) ______ way to try local food? Visit our Street Food Festival in Ha Noi! Our vendors (17) ______ staple dishes from every region of Viet Nam.\nWe (18) ______ care of every visitor, and there are (19) ______ delicious dishes for children and adults. Please come early, (20) ______ the food may sell out quickly.",
+        q: "Question 16.",
+        options: ["A. boring", "B. fun", "C. unpleasant", "D. harmful"],
+        ans: 1,
+        exp: "Lời quảng cáo lễ hội ẩm thực cần tính từ mang nghĩa tích cực: 'a fun way' (một cách thú vị). Các từ còn lại mang nghĩa tiêu cực (boring: nhàm chán, unpleasant: khó chịu, harmful: có hại).",
+        colloc: "• local food: ẩm thực địa phương • staple food/dish: món ăn chính, đặc sản truyền thống"
+      },
+      {
+        q: "Question 17.",
+        options: ["A. serve", "B. serves", "C. served", "D. serving"],
+        ans: 0,
+        exp: "Chủ ngữ 'Our vendors' (Những người bán hàng của chúng tôi) là danh từ số nhiều, câu mô tả sự thật ở hiện tại nên động từ chia nguyên thể 'serve'.",
+        colloc: "• serve dishes/food: phục vụ món ăn • street vendor: người bán hàng rong"
+      },
+      {
+        q: "Question 18.",
+        options: ["A. make", "B. do", "C. take", "D. give"],
+        ans: 2,
+        exp: "Cụm từ cố định (collocation): 'take care of' = chăm sóc, quan tâm chu đáo.",
+        colloc: "• take care of = look after: chăm sóc, quan tâm • take part in: tham gia"
+      },
+      {
+        q: "Question 19.",
+        options: ["A. much", "B. little", "C. a little", "D. many"],
+        ans: 3,
+        exp: "'delicious dishes' là danh từ đếm được số nhiều (có 's') nên dùng lượng từ 'many' (nhiều). Các từ much, little, a little chỉ đi với danh từ không đếm được.",
+        colloc: "• many + N đếm được số nhiều • much + N không đếm được"
+      },
+      {
+        q: "Question 20.",
+        options: ["A. because", "B. so", "C. unless", "D. when"],
+        ans: 0,
+        exp: "Vế sau giải thích lý do cho vế trước ('Hãy đến sớm, bởi vì đồ ăn có thể bán hết rất nhanh') nên dùng liên từ chỉ nguyên nhân 'because'.",
+        colloc: "• sell out (phr.v): bán hết sạch • because + mệnh đề chỉ nguyên nhân"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text.",
+        q: "Question 21.\na. Lan: “Sure, I will be there at seven. See you then!”\nb. Tom: “Will you come to the street food festival with me tomorrow evening?”\nc. Lan: “Yes, I’d love to! What time shall we meet?”",
+        options: ["A. c - b - a", "B. b - c - a", "C. a - b - c", "D. b - a - c"],
+        ans: 1,
+        exp: "Thứ tự hội thoại hợp lý: (b) Tom rủ Lan đi lễ hội ẩm thực → (c) Lan đồng ý và hỏi mấy giờ gặp → (a) Lan chốt giờ 7 giờ và hẹn gặp lại.",
+        colloc: "• Yes, I'd love to!: Vâng, mình rất thích! (cách nhận lời mời lịch sự)"
+      },
+      {
+        q: "Question 22.\nDear Mai,\na. I am writing to tell you about my visit to a Hmong village in Sa Pa last summer.\nb. The villagers wore colourful costumes and played traditional gongs at the festival.\nc. I tried some steamed corn cakes, which were delicious.\nd. Please write back soon and tell me about your summer holiday.\nWarm wishes,\nNam",
+        options: ["A. b - a - c - d", "B. a - b - c - d", "C. a - d - b - c", "D. c - a - b - d"],
+        ans: 1,
+        exp: "Cấu trúc lá thư: (a) Mở đầu nêu mục đích viết thư kể về chuyến thăm bản người H'Mông → (b) Kể về trang phục và cồng chiêng → (c) Kể về món bánh ngô hấp đã thử → (d) Lời chào kết thư mong hồi âm.",
+        colloc: "• I am writing to tell you about...: Mình viết thư này để kể cho bạn nghe về... • write back: viết thư hồi âm"
+      },
+      {
+        q: "Question 23.\na. Finally, I feel that these customs help families stay close and respect their ancestors.\nb. Before Tet, my family cleans the house and decorates it with peach blossoms.\nc. On the first day of the new year, we visit our grandparents and wish them good health.\nd. Tet is the most important festival in Viet Nam, and it is celebrated with many traditions.\ne. Then, we make banh chung together, which is a steamed rice cake filled with pork and beans.",
+        options: ["A. d - b - c - e - a", "B. d - e - b - c - a", "C. b - d - e - c - a", "D. d - b - e - c - a"],
+        ans: 3,
+        exp: "Trình tự thời gian của đoạn văn: (d) Câu chủ đề giới thiệu Tết → (b) Trước Tết (Before Tet) dọn nhà → (e) Sau đó (Then) gói bánh chưng → (c) Ngày mùng 1 Tết (On the first day) chúc Tết ông bà → (a) Cuối cùng (Finally) nêu cảm nghĩ.",
+        colloc: "• decorate sth with sth: trang trí cái gì bằng cái gì • wish sb good health: chúc ai dồi dào sức khỏe"
+      },
+      {
+        section: "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        passage: "Viet Nam is home to 54 ethnic groups, and each group has its own unique culture. Many ethnic minorities live in the highlands, where the land is steep and the climate is cool. Their houses are often built on stilts to protect them from floods and wild animals.\nThe people in these areas usually farm terraced fields and grow rice, corn, and vegetables. They also raise livestock such as pigs and buffaloes. In the evening, families gather around the open fire to share stories and sing folk songs.\nMany young people now move to cities to study or work. However, traditional festivals and crafts such as weaving and wood carving are still preserved. These activities help keep the cultural identity of each ethnic group alive.",
+        q: "Question 24. What is the passage mainly about?",
+        options: [
+          "A. Modern transport in Viet Nam",
+          "B. The culture and daily life of ethnic groups in the highlands",
+          "C. Why young people never return to their villages",
+          "D. How to cook traditional rice cakes"
+        ],
+        ans: 1,
+        exp: "Toàn bài nói về nhà sàn, ruộng bậc thang, chăn nuôi, sinh hoạt buổi tối và nghề thủ công truyền thống của các dân tộc vùng cao → Đáp án B (Văn hóa và đời sống hàng ngày của các dân tộc vùng cao).",
+        colloc: "• ethnic minority: dân tộc thiểu số • cultural identity: bản sắc văn hóa"
+      },
+      {
+        q: "Question 25. According to the passage, which of the following is TRUE?",
+        options: [
+          "A. Viet Nam has only one ethnic group.",
+          "B. Ethnic minorities often build their houses on stilts to protect them from floods.",
+          "C. Families never gather in the evening.",
+          "D. Traditional crafts have disappeared completely."
+        ],
+        ans: 1,
+        exp: "Thông tin ở câu cuối đoạn 1: 'Their houses are often built on stilts to protect them from floods and wild animals.'",
+        colloc: "• stilt house / house on stilts: nhà sàn • protect sb from sth: bảo vệ ai khỏi cái gì"
+      },
+      {
+        q: "Question 26. The word “steep” in paragraph 1 is CLOSEST in meaning to ______.",
+        options: ["A. sloping", "B. flat", "C. crowded", "D. narrow"],
+        ans: 0,
+        exp: "'steep' (dốc, có độ dốc cao) đồng nghĩa gần nhất với 'sloping' (nghiêng, dốc). Các từ khác: flat (bằng phẳng), crowded (đông đúc), narrow (hẹp).",
+        colloc: "• steep = sloping (adj): dốc ↔ flat (adj): bằng phẳng"
+      },
+      {
+        q: "Question 27. The word “They” in paragraph 2 refers to ______.",
+        options: [
+          "A. the terraced fields",
+          "B. the livestock",
+          "C. the people in these areas",
+          "D. the young people"
+        ],
+        ans: 2,
+        exp: "Đọc câu trước đó: 'The people in these areas usually farm terraced fields... They also raise livestock...' → 'They' thay thế cho 'the people in these areas' (người dân ở những khu vực này).",
+        colloc: "• terraced fields: ruộng bậc thang • raise livestock: chăn nuôi gia súc"
+      },
+      {
+        q: "Question 28. Which of the following is NOT TRUE according to the passage?",
+        options: [
+          "A. Many ethnic groups live in the highlands.",
+          "B. Young people in the highlands never leave their villages.",
+          "C. Families sometimes sing folk songs around the open fire.",
+          "D. Traditional festivals and crafts are still preserved."
+        ],
+        ans: 1,
+        exp: "Câu đầu đoạn 3 viết: 'Many young people now move to cities to study or work.' (Nhiều người trẻ hiện chuyển lên thành phố học tập hoặc làm việc). Do đó câu B nói họ 'không bao giờ rời làng' là SAI (NOT TRUE).",
+        colloc: "• folk song: dân ca • wood carving: chạm khắc gỗ"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the underlined part that needs correction in each of the following sentences.",
+        q: "Question 29. Lan <u>speaks</u> English <u>more fluent</u> <u>than</u> Mai <u>does</u>.",
+        options: ["A. speaks", "B. than", "C. more fluent", "D. does"],
+        ans: 2,
+        exp: "Động từ thường 'speaks' cần trạng từ bổ nghĩa chứ không dùng tính từ 'fluent'. Sửa 'more fluent' thành 'more fluently'.",
+        colloc: "• V(thường) + more + adv(dài) + than: làm gì một cách ... hơn ai"
+      },
+      {
+        q: "Question 30. <u>Where</u> <u>does</u> <u>you</u> <u>live</u>?",
+        options: ["A. Where", "B. you", "C. does", "D. live"],
+        ans: 2,
+        exp: "Chủ ngữ 'you' đi với trợ động từ 'do' ở thì hiện tại đơn, không dùng 'does'. Sửa 'does' thành 'do'.",
+        colloc: "• Where do you live? = What is your address?"
+      },
+      {
+        q: "Question 31. I <u>enjoy</u> <u>to play</u> <u>the piano</u> <u>after school</u>.",
+        options: ["A. enjoy", "B. the piano", "C. after school", "D. to play"],
+        ans: 3,
+        exp: "Sau động từ 'enjoy' phải dùng V-ing. Sửa 'to play' thành 'playing'.",
+        colloc: "• play the piano / the guitar (luôn có 'the' trước tên nhạc cụ)"
+      },
+      {
+        q: "Question 32. She is <u>a</u> <u>honest</u> <u>person</u> who <u>helps</u> everyone.",
+        options: ["A. a", "B. honest", "C. person", "D. helps"],
+        ans: 0,
+        exp: "Từ 'honest' /ˈɒnɪst/ có âm 'h' câm, bắt đầu bằng nguyên âm /ɒ/ nên phải dùng mạo từ 'an'. Sửa 'a' thành 'an'.",
+        colloc: "• an honest person: một người trung thực • an hour: một tiếng đồng hồ"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct sentence made from the given words.",
+        q: "Question 33. the ancient village / we / will visit / tomorrow",
+        options: [
+          "A. We visit will the ancient village tomorrow.",
+          "B. We will the ancient village visit tomorrow.",
+          "C. We will visit the tomorrow ancient village.",
+          "D. We will visit the ancient village tomorrow."
+        ],
+        ans: 3,
+        exp: "Trật tự câu khẳng định thì tương lai đơn: Chủ ngữ (We) + will + V (visit) + Tân ngữ (the ancient village) + Trạng từ chỉ thời gian (tomorrow).",
+        colloc: "• ancient village: ngôi làng cổ"
+      },
+      {
+        q: "Question 34. unless / you / hurry / you / will miss / the bus.",
+        options: [
+          "A. Unless you will hurry, you miss the bus.",
+          "B. You will miss unless the bus hurry you.",
+          "C. If you hurry unless, you will miss the bus.",
+          "D. Unless you hurry, you will miss the bus."
+        ],
+        ans: 3,
+        exp: "'Unless' = 'If... not' (Trừ phi / Nếu không). Mệnh đề chứa 'Unless' chia ở thì hiện tại đơn ('you hurry'), mệnh đề chính chia tương lai đơn ('you will miss').",
+        colloc: "• miss the bus: lỡ xe buýt ↔ catch the bus: bắt kịp xe buýt"
+      },
+      {
+        q: "Question 35. my parents / want / me / to study / abroad / in the future.",
+        options: [
+          "A. My parents want me to study abroad in the future.",
+          "B. My parents want me studying abroad in the future.",
+          "C. My parents want to me study abroad in the future.",
+          "D. My parents want me study to abroad in the future."
+        ],
+        ans: 0,
+        exp: "Cấu trúc: 'want + O + to-V' (muốn ai làm gì) → 'want me to study abroad'.",
+        colloc: "• study abroad: đi du học • in the future: trong tương lai"
+      },
+      {
+        q: "Question 36. more / Nam / carefully / than / Hung / did / the test.",
+        options: [
+          "A. Nam did the test more carefullier than Hung did.",
+          "B. Nam did the test more careful than Hung did.",
+          "C. Nam more did the test carefully than Hung did.",
+          "D. Nam did the test more carefully than Hung did."
+        ],
+        ans: 3,
+        exp: "So sánh hơn với trạng từ dài 'carefully': S1 + V + more + adv + than + S2 + (trợ động từ) → 'Nam did the test more carefully than Hung did.'",
+        colloc: "• do the test: làm bài kiểm tra • carefully (adv) ↔ carelessly (adv)"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.",
+        q: "Question 37. If you don’t finish your homework, you can’t go out.",
+        options: [
+          "A. You can’t go out unless you don’t finish your homework.",
+          "B. You can’t go out unless you finish your homework.",
+          "C. You can’t go out unless you will finish your homework.",
+          "D. You can go out unless you finish your homework."
+        ],
+        ans: 1,
+        exp: "'Unless' bản thân nó đã mang nghĩa phủ định ('If ... not'), nên khi đổi từ 'If you don't finish' sang 'unless' ta bỏ 'don't' → 'unless you finish your homework'.",
+        colloc: "• Unless + S + V(khẳng định) = If + S + don't/doesn't + V"
+      },
+      {
+        q: "Question 38. Without money, we cannot buy a new house.",
+        options: [
+          "A. If we don’t have money, we don’t buy a new house.",
+          "B. If we have no money, we would buy a new house.",
+          "C. If we don’t have money, we won’t buy a new house.",
+          "D. If we had money, we will buy a new house."
+        ],
+        ans: 2,
+        exp: "'Without money' (Nếu không có tiền) ở tình huống có thật ở hiện tại/tương lai được viết lại bằng câu điều kiện loại 1: 'If we don't have money, we won't buy a new house.'",
+        colloc: "• Without + N = If + S + don't/doesn't have + N"
+      },
+      {
+        q: "Question 39. Hung speaks English more fluently than Nam does.",
+        options: [
+          "A. Nam speaks English more fluently than Hung.",
+          "B. Hung doesn’t speak English as fluently as Nam does.",
+          "C. Nam speaks English as fluently as Hung does more.",
+          "D. Nam doesn’t speak English as fluently as Hung does."
+        ],
+        ans: 3,
+        exp: "Hùng nói tiếng Anh trôi chảy hơn Nam = Nam không nói tiếng Anh trôi chảy bằng Hùng ('Nam doesn't speak English as fluently as Hung does').",
+        colloc: "• S1 + V + more adv than S2 = S2 + don't/doesn't + V + as adv as S1"
+      },
+      {
+        q: "Question 40. Let’s go swimming this weekend.",
+        options: [
+          "A. Why don’t we to go swimming this weekend?",
+          "B. Why don’t we go swimming this weekend?",
+          "C. Why don’t we goes swimming this weekend?",
+          "D. Why don’t we going swimming this weekend?"
+        ],
+        ans: 1,
+        exp: "Câu đề nghị rủ rê: 'Let's + V(nguyên thể)' = 'Why don't we + V(nguyên thể)?' = 'How about + V-ing?'.",
+        colloc: "• Let's + V = Why don't we + V? = Shall we + V? = How about + V-ing?"
+      }
+    ]
+  },
+
+  // ================= ĐỀ SỐ 2 =================
+  {
+    id: 2,
+    title: "Đề số 2",
+    subtitle: "40 câu trắc nghiệm • Unit 1 – Unit 6",
+    questions: [
+      {
+        section: "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+        q: "Question 1. A. b<u>ow</u>   B. h<u>ow</u>   C. sn<u>ow</u>   D. c<u>ow</u>",
+        options: ["A. bow", "B. how", "C. snow", "D. cow"],
+        ans: 2,
+        exp: "Đáp án C ('snow' phát âm là /snəʊ/ – âm /əʊ/). Các từ còn lại phát âm là /aʊ/: bow (cúi chào) /baʊ/, how /haʊ/, cow /kaʊ/.",
+        colloc: "• bow to sb (v): cúi chào ai (phong tục Nhật Bản, Hàn Quốc - Unit 6)"
+      },
+      {
+        q: "Question 2. A. hug<u>s</u>   B. greet<u>s</u>   C. bow<u>s</u>   D. fold<u>s</u>",
+        options: ["A. hugs", "B. greets", "C. bows", "D. folds"],
+        ans: 1,
+        exp: "Đáp án B ('greets' tận cùng bằng âm vô thanh /t/ nên đuôi -s phát âm là /s/). Các từ hugs, bows, folds tận cùng bằng âm hữu thanh nên đuôi -s phát âm là /z/.",
+        colloc: "• greet each other: chào hỏi nhau • hug (v/n): ôm"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        q: "Question 3. ______ does the festival take place? – In the village square.",
+        options: ["A. When", "B. What", "C. Who", "D. Where"],
+        ans: 3,
+        exp: "Câu trả lời chỉ địa điểm 'In the village square' (Ở quảng trường làng) nên từ để hỏi là 'Where' (Ở đâu).",
+        colloc: "• take place = happen (v): diễn ra • village square: quảng trường làng"
+      },
+      {
+        q: "Question 4. ______ Pacific Ocean is the largest ocean in the world.",
+        options: ["A. A", "B. An", "C. Some", "D. The"],
+        ans: 3,
+        exp: "Trước tên các đại dương, biển, sông, dãy núi luôn dùng mạo từ xác định 'The' → 'The Pacific Ocean' (Thái Bình Dương).",
+        colloc: "• Dùng 'The' trước tên đại dương (the Pacific Ocean), biển (the East Sea), sông (the Red River)."
+      },
+      {
+        q: "Question 5. There isn’t ______ rice left, so we will buy some.",
+        options: ["A. many", "B. much", "C. a few", "D. a little"],
+        ans: 1,
+        exp: "'rice' (gạo/cơm) là danh từ không đếm được và đây là câu phủ định ('isn't') nên dùng 'much' (nhiều).",
+        colloc: "• much thường dùng trong câu phủ định và nghi vấn với danh từ không đếm được."
+      },
+      {
+        q: "Question 6. Only ______ people came to the traditional festival because it was raining.",
+        options: ["A. a little", "B. much", "C. many", "D. a few"],
+        ans: 3,
+        exp: "'people' là danh từ đếm được số nhiều, kết hợp với 'Only' (chỉ có một vài người đến vì trời mưa) → dùng 'a few'.",
+        colloc: "• only a few + N(đếm được số nhiều): chỉ một vài"
+      },
+      {
+        q: "Question 7. I hope you ______ enjoy the lantern festival.",
+        options: ["A. did", "B. are", "C. had", "D. will"],
+        ans: 3,
+        exp: "Sau 'I hope...' diễn tả hy vọng ở tương lai, ta dùng thì tương lai đơn 'will + V(nguyên thể)'.",
+        colloc: "• lantern festival: lễ hội đèn lồng"
+      },
+      {
+        q: "Question 8. If it ______ tomorrow, we will stay at home.",
+        options: ["A. rain", "B. rains", "C. will rain", "D. rained"],
+        ans: 1,
+        exp: "Câu điều kiện loại 1: mệnh đề If chia hiện tại đơn. Chủ ngữ 'it' là ngôi thứ ba số ít nên động từ thêm 's' → 'rains'.",
+        colloc: "• stay at home: ở nhà"
+      },
+      {
+        q: "Question 9. Many people in the ______ areas of Mongolia still live in tents called yurts because they move around.",
+        options: ["A. urban", "B. convenient", "C. harmful", "D. nomadic"],
+        ans: 3,
+        exp: "Dựa vào ngữ cảnh sống trong lều yurt và hay di chuyển ('move around'), từ cần điền là 'nomadic' (du mục).",
+        colloc: "• nomadic life / nomadic people: cuộc sống / người dân du mục • yurt / ger: lều tròn của người Mông Cổ"
+      },
+      {
+        q: "Question 10. Our ______ with foreign friends online has improved our English.",
+        options: ["A. interact", "B. interactive", "C. interaction", "D. interactively"],
+        ans: 2,
+        exp: "Sau tính từ sở hữu 'Our' cần một danh từ làm chủ ngữ → 'interaction' (sự tương tác).",
+        colloc: "• interact with sb (v) → interaction with sb (n): sự tương tác với ai"
+      },
+      {
+        q: "Question 11. Nam runs ______ than his brother.",
+        options: ["A. fast", "B. faster", "C. more fast", "D. fastly"],
+        ans: 1,
+        exp: "'fast' vừa là tính từ vừa là trạng từ ngắn (không có dạng fastly). Dạng so sánh hơn của 'fast' là 'faster'.",
+        colloc: "• fast (adj/adv) → faster (so sánh hơn) → the fastest (so sánh nhất)"
+      },
+      {
+        q: "Question 12. My grandmother likes to ______ crafts from bamboo in her free time.",
+        options: ["A. take", "B. make", "C. have", "D. get"],
+        ans: 1,
+        exp: "Cụm từ cố định Unit 1: 'make crafts' (làm đồ thủ công).",
+        colloc: "• make crafts / do DIY: làm đồ thủ công, tự làm đồ"
+      },
+      {
+        q: "Question 13. My brother is clever, ______ he is very lazy.",
+        options: ["A. and", "B. or", "C. so", "D. but"],
+        ans: 3,
+        exp: "Hai vế có nghĩa tương phản nhau ('thông minh' >< 'rất lười biếng') nên dùng liên từ 'but' (nhưng).",
+        colloc: "• clever = smart, intelligent (adj): thông minh ↔ lazy (adj): lười biếng"
+      },
+      {
+        q: "Question 14. What does the sign say?",
+        sign: 2,
+        options: [
+          "A. Fireworks are not allowed in this area.",
+          "B. Fireworks are allowed in this area.",
+          "C. Visitors must bring their own fireworks.",
+          "D. The area is closed for the festival."
+        ],
+        ans: 0,
+        exp: "Biển báo ghi 'NO FIREWORKS - FIRE SAFETY' với vòng tròn đỏ gạch chéo quả pháo → Pháo hoa không được phép sử dụng ở khu vực này.",
+        colloc: "• No fireworks: Cấm pháo hoa • fire safety: an toàn phòng cháy"
+      },
+      {
+        q: "Question 15. What does the notice say?\n\n\"The ferry to Cat Ba Island will stop running after 6 p.m. today.\nPassengers should plan their trip before then.\"",
+        options: [
+          "A. There will be no ferry service after 6 p.m. today.",
+          "B. The ferry runs all night today.",
+          "C. The ferry will run only on Sundays.",
+          "D. Passengers must pay twice for the trip."
+        ],
+        ans: 0,
+        exp: "'will stop running after 6 p.m. today' (sẽ ngừng chạy sau 6 giờ tối nay) đồng nghĩa với 'There will be no ferry service after 6 p.m. today.'",
+        colloc: "• ferry (n): phà • passenger (n): hành khách"
+      },
+      {
+        section: "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits each of the numbered blanks.",
+        passageTitle: "LANTERN MAKING WORKSHOP – HOI AN",
+        passage: "Are you looking for a (16) ______ way to celebrate the Mid-Autumn Festival? Join our Lantern Making Workshop in Hoi An! Our artisans (17) ______ you how to make colourful lanterns with traditional methods.\nWe (18) ______ care of every student, and there are (19) ______ materials for you to choose from. Come early, (20) ______ the workshop often fills up quickly.",
+        q: "Question 16.",
+        options: ["A. unpleasant", "B. fun", "C. boring", "D. harmful"],
+        ans: 1,
+        exp: "'a fun way' (một cách vui vẻ, thú vị) phù hợp với lời mời tham gia workshop làm đèn lồng.",
+        colloc: "• celebrate the Mid-Autumn Festival: đón Tết Trung Thu • artisan (n): nghệ nhân"
+      },
+      {
+        q: "Question 17.",
+        options: ["A. teaches", "B. teach", "C. taught", "D. teaching"],
+        ans: 1,
+        exp: "Chủ ngữ 'Our artisans' là danh từ số nhiều, thì hiện tại đơn nên động từ chia nguyên thể 'teach'.",
+        colloc: "• teach sb how to do sth: dạy ai cách làm gì"
+      },
+      {
+        q: "Question 18.",
+        options: ["A. take", "B. make", "C. give", "D. do"],
+        ans: 0,
+        exp: "Cụm từ cố định: 'take care of' (chăm sóc, hướng dẫn tận tình).",
+        colloc: "• take care of = look after: chăm sóc, quan tâm"
+      },
+      {
+        q: "Question 19.",
+        options: ["A. much", "B. little", "C. a little", "D. many"],
+        ans: 3,
+        exp: "'materials' (nguyên vật liệu) là danh từ đếm được số nhiều nên dùng 'many'.",
+        colloc: "• choose from: lựa chọn từ"
+      },
+      {
+        q: "Question 20.",
+        options: ["A. because", "B. but", "C. although", "D. so"],
+        ans: 0,
+        exp: "Vế sau nêu nguyên nhân ('bởi vì lớp học thường kín chỗ rất nhanh') nên dùng 'because'.",
+        colloc: "• fill up (phr.v): lấp đầy, kín chỗ"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text.",
+        q: "Question 21.\na. Nam: “Sure. I’ll log on at 7 a.m. Don’t forget to bring your headphones.”\nb. Mai: “Hi Nam, will you join the online English class tomorrow?”\nc. Mai: “Great! See you online then.”",
+        options: ["A. a - b - c", "B. b - a - c", "C. b - c - a", "D. c - b - a"],
+        ans: 1,
+        exp: "Thứ tự hội thoại: (b) Mai hỏi Nam ngày mai có học online không → (a) Nam xác nhận sẽ đăng nhập lúc 7h sáng → (c) Mai chào hẹn gặp trực tuyến.",
+        colloc: "• online class: lớp học trực tuyến • log on: đăng nhập"
+      },
+      {
+        q: "Question 22.\nDear Tom,\na. I am writing to tell you about my trip to Mongolia last summer.\nb. We stayed in a yurt with a nomadic family and learned how they herd their horses.\nc. Their hospitality impressed me, and they served us delicious milk tea.\nd. Write back soon and tell me about your holiday.\nBest wishes,\nLinh",
+        options: ["A. b - a - c - d", "B. a - b - d - c", "C. a - b - c - d", "D. c - a - b - d"],
+        ans: 2,
+        exp: "Trình tự lá thư: (a) Giới thiệu chuyến đi Mông Cổ → (b) Kể trải nghiệm ở lều yurt và chăn ngựa → (c) Kể về lòng hiếu khách và trà sữa → (d) Kết thư.",
+        colloc: "• herd horses/cattle: chăn ngựa/gia súc • hospitality (n): lòng hiếu khách"
+      },
+      {
+        q: "Question 23.\na. However, many elders still prefer to live in their traditional houses and keep their customs.\nb. In the past, people in the countryside spent most of their time working in the fields.\nc. Today, many young people work in the cities and enjoy online shopping and social media.\nd. Therefore, the way people live has changed a lot over the last few decades.\ne. As a result, villages are becoming quieter, and some traditional crafts are disappearing.",
+        options: ["A. b - a - c - e - d", "B. b - c - a - e - d", "C. c - b - e - a - d", "D. b - c - e - a - d"],
+        ans: 1,
+        exp: "Trình tự đoạn văn: (b) Quá khứ (In the past) → (c) Ngày nay (Today) người trẻ lên thành phố → (a) Tuy nhiên (However) người lớn tuổi vẫn ở lại giữ phong tục → (e) Hệ quả (As a result) làng quê vắng vẻ hơn → (d) Kết luận (Therefore) lối sống đã thay đổi nhiều.",
+        colloc: "• spend time doing sth: dành thời gian làm gì • social media: mạng xã hội"
+      },
+      {
+        section: "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        passage: "Nomadic people move from place to place to find grass and water for their animals. Mongolian herders, for example, live in gers, which are round tents covered with felt. They can pack up their homes in a few hours and move to a new place.\nToday, many nomads use modern technology such as mobile phones and solar panels. Some of them also sell handicrafts to tourists. They think that these changes help them stay independent without losing their traditional way of life.\nYet, life in the grassland is still hard, especially in winter when the temperature drops below freezing. Many families therefore keep close ties with their relatives in towns, who can offer help during difficult times.",
+        q: "Question 24. What is the passage mainly about?",
+        options: [
+          "A. The end of nomadic life",
+          "B. Modern technology in big cities",
+          "C. How to build a round tent",
+          "D. How nomadic people keep their traditions while adapting to modern life"
+        ],
+        ans: 3,
+        exp: "Đoạn 1 nói về lối sống du mục truyền thống, đoạn 2 nói về việc áp dụng công nghệ hiện đại nhưng vẫn giữ truyền thống ('without losing their traditional way of life') → Đáp án D.",
+        colloc: "• traditional way of life: lối sống truyền thống • solar panel: tấm pin mặt trời"
+      },
+      {
+        q: "Question 25. According to the passage, which of the following is TRUE?",
+        options: [
+          "A. Mongolian herders live in round tents called gers.",
+          "B. Nomadic people stay in the same place all year.",
+          "C. Nomads never use mobile phones.",
+          "D. Winter in the grassland is warm and easy."
+        ],
+        ans: 0,
+        exp: "Câu 2 đoạn 1: 'Mongolian herders, for example, live in gers, which are round tents covered with felt.'",
+        colloc: "• herder (n): người chăn thả gia súc • pack up (phr.v): thu dọn hành lý/đồ đạc"
+      },
+      {
+        q: "Question 26. The word “independent” in paragraph 2 is CLOSEST in meaning to ______.",
+        options: ["A. self-reliant", "B. dependent", "C. lonely", "D. wealthy"],
+        ans: 0,
+        exp: "'independent' (độc lập, tự chủ) đồng nghĩa với 'self-reliant' (tự lực, tự chủ). Trái nghĩa là 'dependent' (phụ thuộc).",
+        colloc: "• independent = self-reliant (adj): độc lập, tự chủ"
+      },
+      {
+        q: "Question 27. The word “them” in paragraph 2 refers to ______.",
+        options: [
+          "A. the tourists",
+          "B. the mobile phones",
+          "C. the many nomads",
+          "D. the solar panels"
+        ],
+        ans: 2,
+        exp: "Câu trước nhắc tới 'many nomads', câu sau viết 'Some of them also sell handicrafts to tourists' → 'them' chỉ 'the many nomads' (những người dân du mục).",
+        colloc: "• sell handicrafts to tourists: bán đồ thủ công mỹ nghệ cho khách du lịch"
+      },
+      {
+        q: "Question 28. Which of the following is NOT TRUE according to the passage?",
+        options: [
+          "A. Nomadic people move to find grass and water.",
+          "B. Some nomads sell handicrafts to tourists.",
+          "C. Nomads never keep in touch with their relatives in towns.",
+          "D. Nomads can pack up their homes in a few hours."
+        ],
+        ans: 2,
+        exp: "Câu cuối bài viết: 'Many families therefore keep close ties with their relatives in towns' (Nhiều gia đình giữ mối liên hệ chặt chẽ với họ hàng ở thị trấn) → Câu C nói 'never keep in touch' là SAI.",
+        colloc: "• keep close ties with = keep in touch with: giữ liên lạc/gắn kết với"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the underlined part that needs correction in each of the following sentences.",
+        q: "Question 29. Tom <u>drives</u> <u>more careful</u> <u>than</u> <u>his father</u>.",
+        options: ["A. more careful", "B. drives", "C. than", "D. his father"],
+        ans: 0,
+        exp: "Động từ 'drives' cần trạng từ bổ nghĩa. Sửa 'more careful' thành 'more carefully'.",
+        colloc: "• drive carefully: lái xe cẩn thận ↔ drive carelessly: lái xe bất cẩn"
+      },
+      {
+        q: "Question 30. What <u>does</u> <u>you</u> <u>want</u> <u>for dinner</u>?",
+        options: ["A. does", "B. What", "C. want", "D. for dinner"],
+        ans: 0,
+        exp: "Chủ ngữ 'you' dùng trợ động từ 'do'. Sửa 'does' thành 'do'.",
+        colloc: "• for breakfast / lunch / dinner: cho bữa sáng / trưa / tối"
+      },
+      {
+        q: "Question 31. We <u>hope</u> <u>visiting</u> <u>the lantern village</u> <u>next week</u>.",
+        options: ["A. hope", "B. the lantern village", "C. visiting", "D. next week"],
+        ans: 2,
+        exp: "Sau động từ 'hope' (hy vọng) phải dùng 'to-V'. Sửa 'visiting' thành 'to visit'.",
+        colloc: "• hope + to-V: hy vọng làm gì"
+      },
+      {
+        q: "Question 32. We need <u>a</u> <u>information</u> about <u>the</u> <u>festival</u>.",
+        options: ["A. information", "B. a", "C. the", "D. festival"],
+        ans: 1,
+        exp: "'information' (thông tin) là danh từ không đếm được, không bao giờ dùng mạo từ 'a/an' đứng trước. Sửa 'a' thành 'some' (hoặc bỏ 'a').",
+        colloc: "• information (danh từ không đếm được, không thêm -s, không dùng a/an)"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct sentence made from the given words.",
+        q: "Question 33. tomorrow / the weather / will / be / cold",
+        options: [
+          "A. The weather will be cold tomorrow.",
+          "B. The weather be will cold tomorrow.",
+          "C. The weather tomorrow will cold be.",
+          "D. Tomorrow the weather be will cold."
+        ],
+        ans: 0,
+        exp: "Cấu trúc thì tương lai đơn với tính từ: S + will + be + adj + (thời gian).",
+        colloc: "• The weather will be + adj: Thời tiết sẽ..."
+      },
+      {
+        q: "Question 34. I / don’t know / how / to make / a yurt.",
+        options: [
+          "A. I don’t know how make to a yurt.",
+          "B. I don’t know to how make a yurt.",
+          "C. I don’t know how to make a yurt.",
+          "D. I don’t know how making to a yurt."
+        ],
+        ans: 2,
+        exp: "Cấu trúc từ để hỏi + to-V: 'know + how + to-V' (biết cách làm gì).",
+        colloc: "• know how to do sth: biết cách làm gì"
+      },
+      {
+        q: "Question 35. unless / you / bring / a coat / you / may / catch / a cold",
+        options: [
+          "A. Unless you bring a coat, you may catch a cold.",
+          "B. Unless you will bring a coat, you may catch a cold.",
+          "C. If you bring a coat unless, you may catch a cold.",
+          "D. Unless you bring a coat, you may to catch a cold."
+        ],
+        ans: 0,
+        exp: "Câu điều kiện loại 1 với 'Unless': Unless + S + V(hiện tại đơn), S + will/may/can + V(nguyên thể).",
+        colloc: "• catch a cold: bị cảm lạnh"
+      },
+      {
+        q: "Question 36. my cousin / plays the guitar / much / better / than / me",
+        options: [
+          "A. My cousin plays the guitar better much than me.",
+          "B. My cousin plays the guitar much more better than me.",
+          "C. My cousin plays the guitar much better than me.",
+          "D. My cousin plays the guitar more better than me."
+        ],
+        ans: 2,
+        exp: "'well' chuyển sang so sánh hơn bất quy tắc là 'better' (không dùng more better). Để nhấn mạnh mức độ hơn, đặt 'much' trước 'better' → 'much better than'.",
+        colloc: "• well (adv) → better (so sánh hơn) • much / far + so sánh hơn: hơn nhiều"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.",
+        q: "Question 37. If you don’t wear a helmet, you can’t ride your bike.",
+        options: [
+          "A. You can ride your bike unless you wear a helmet.",
+          "B. You can’t ride your bike unless you don’t wear a helmet.",
+          "C. You can’t ride your bike unless you wear a helmet.",
+          "D. You can’t ride your bike if you will wear a helmet."
+        ],
+        ans: 2,
+        exp: "'if you don't wear a helmet' = 'unless you wear a helmet' (trừ khi bạn đội mũ bảo hiểm).",
+        colloc: "• wear a helmet: đội mũ bảo hiểm • ride a bike: đi xe đạp"
+      },
+      {
+        q: "Question 38. Without enough sleep, you will feel tired tomorrow.",
+        options: [
+          "A. If you won’t sleep enough, you feel tired tomorrow.",
+          "B. If you didn’t sleep enough, you will feel tired tomorrow.",
+          "C. If you don’t sleep enough, you felt tired tomorrow.",
+          "D. If you don’t sleep enough, you will feel tired tomorrow."
+        ],
+        ans: 3,
+        exp: "'Without enough sleep' (Nếu không ngủ đủ giấc) đổi sang câu điều kiện loại 1: 'If you don't sleep enough, you will feel tired tomorrow.'",
+        colloc: "• get/have enough sleep: ngủ đủ giấc • feel tired: cảm thấy mệt mỏi"
+      },
+      {
+        q: "Question 39. Nam runs faster than Hung.",
+        options: [
+          "A. Hung runs as fast as Nam.",
+          "B. Nam doesn’t run as fast as Hung.",
+          "C. Hung doesn’t run as fast as Nam.",
+          "D. Hung runs more fast than Nam."
+        ],
+        ans: 2,
+        exp: "Nam chạy nhanh hơn Hùng = Hùng không chạy nhanh bằng Nam ('Hung doesn't run as fast as Nam').",
+        colloc: "• not as + adj/adv + as: không ... bằng"
+      },
+      {
+        q: "Question 40. Let’s play badminton this afternoon.",
+        options: [
+          "A. How about to play badminton this afternoon?",
+          "B. How about play badminton this afternoon?",
+          "C. How about playing to badminton this afternoon?",
+          "D. How about playing badminton this afternoon?"
+        ],
+        ans: 3,
+        exp: "Cấu trúc gợi ý: 'Let's + V' = 'How about / What about + V-ing?'.",
+        colloc: "• play badminton / football / chess (không dùng 'the' trước tên môn thể thao)"
+      }
+    ]
+  },
+
+  // ================= ĐỀ SỐ 3 =================
+  {
+    id: 3,
+    title: "Đề số 3",
+    subtitle: "40 câu trắc nghiệm • Unit 1 – Unit 6",
+    questions: [
+      {
+        section: "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+        q: "Question 1. A. h<u>ea</u>rt   B. b<u>ea</u>r   C. w<u>ea</u>r   D. p<u>ea</u>r",
+        options: ["A. heart", "B. bear", "C. wear", "D. pear"],
+        ans: 0,
+        exp: "Đáp án A ('heart' phát âm là /hɑːt/ – âm /ɑː/). Các từ còn lại phát âm là /eə/: bear /beə(r)/, wear /weə(r)/, pear /peə(r)/.",
+        colloc: "• learn sth by heart: học thuộc lòng"
+      },
+      {
+        q: "Question 2. A. fix<u>es</u>   B. wash<u>es</u>   C. watch<u>es</u>   D. help<u>s</u>",
+        options: ["A. fixes", "B. washes", "C. watches", "D. helps"],
+        ans: 3,
+        exp: "Đáp án D ('helps' tận cùng bằng /p/ nên đuôi -s phát âm là /s/). Các từ fixes, washes, watches tận cùng bằng /s/, /ʃ/, /tʃ/ nên đuôi -es phát âm là /ɪz/.",
+        colloc: "• fix = repair (v): sửa chữa"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        q: "Question 3. When the teacher came into the classroom, the students ______ a traditional song.",
+        options: ["A. sang", "B. were singing", "C. have sung", "D. sing"],
+        ans: 1,
+        exp: "Một hành động đang diễn ra trong quá khứ (học sinh đang hát – thì quá khứ tiếp diễn 'were singing') thì có hành động khác xen vào (giáo viên bước vào – quá khứ đơn 'came').",
+        colloc: "• When + S + V(quá khứ đơn), S + was/were + V-ing"
+      },
+      {
+        q: "Question 4. Have you ever ______ a kite before?",
+        options: ["A. flown", "B. flew", "C. flying", "D. fly"],
+        ans: 0,
+        exp: "Thì hiện tại hoàn thành diễn tả trải nghiệm: 'Have you ever + V3/ed...?' Phân từ hai của 'fly' là 'flown' (fly - flew - flown).",
+        colloc: "• fly a kite: thả diều (Unit 2)"
+      },
+      {
+        q: "Question 5. Our grandmother ______ the recipe to my mother, who later taught me.",
+        options: ["A. ran into", "B. took off", "C. put up with", "D. passed on"],
+        ans: 3,
+        exp: "Cụm động từ 'pass on' nghĩa là truyền lại (cho thế hệ sau). Các cụm khác: run into (tình cờ gặp), take off (cất cánh/cởi đồ), put up with (chịu đựng).",
+        colloc: "• pass down / pass on (phr.v): truyền lại (bí quyết, truyền thống)"
+      },
+      {
+        q: "Question 6. Let’s ______ the old market; I heard it sells beautiful handicrafts.",
+        options: ["A. look after", "B. give up", "C. put on", "D. look around"],
+        ans: 3,
+        exp: "'look around' nghĩa là đi dạo quanh, tham quan khám phá. Các cụm khác: look after (chăm sóc), give up (từ bỏ), put on (mặc vào).",
+        colloc: "• look around: đi tham quan xung quanh • look after = take care of: chăm sóc"
+      },
+      {
+        q: "Question 7. If you ______ your phone at night, you will sleep better.",
+        options: ["A. won’t use", "B. didn’t use", "C. don’t use", "D. not using"],
+        ans: 2,
+        exp: "Câu điều kiện loại 1: mệnh đề If chia thì hiện tại đơn phủ định với chủ ngữ 'you' → 'don't use'.",
+        colloc: "• at night: vào ban đêm • sleep better: ngủ ngon hơn"
+      },
+      {
+        q: "Question 8. ______ the streets are, the more people shop there.",
+        options: ["A. The busier", "B. The busiest", "C. The more busy", "D. More busy"],
+        ans: 0,
+        exp: "Cấu trúc so sánh kép (Càng... càng...): 'The + so sánh hơn + S + V, the + so sánh hơn + S + V'. Tính từ 'busy' có 2 âm tiết tận cùng là -y nên chuyển thành 'busier' → 'The busier'.",
+        colloc: "• The + so sánh hơn..., the + so sánh hơn...: Càng... càng..."
+      },
+      {
+        q: "Question 9. The temple is still ______ because local people repair it every year.",
+        options: ["A. pricey", "B. well-preserved", "C. congested", "D. itchy"],
+        ans: 1,
+        exp: "'well-preserved' (được bảo tồn tốt, giữ gìn nguyên vẹn) phù hợp với ý 'người dân địa phương tu sửa hàng năm'. Các từ khác: pricey (đắt đỏ), congested (tắc nghẽn), itchy (ngứa ngáy).",
+        colloc: "• well-preserved (adj): được bảo tồn tốt • local people: người dân địa phương"
+      },
+      {
+        q: "Question 10. The ______ of our village is important for young people to learn.",
+        options: ["A. traditional", "B. traditionally", "C. traditionalise", "D. tradition"],
+        ans: 3,
+        exp: "Sau mạo từ 'The' và trước giới từ 'of' cần một danh từ làm chủ ngữ → 'tradition' (truyền thống).",
+        colloc: "• tradition (n) → traditional (adj) → traditionally (adv)"
+      },
+      {
+        q: "Question 11. I wish I ______ how to play the traditional instrument.",
+        options: ["A. know", "B. will know", "C. knew", "D. am knowing"],
+        ans: 2,
+        exp: "Câu ước ở hiện tại (ước điều không có thật ở hiện tại): 'S + wish(es) + S + V(quá khứ đơn)'. Quá khứ của 'know' là 'knew'.",
+        colloc: "• traditional musical instrument: nhạc cụ truyền thống"
+      },
+      {
+        q: "Question 12. Regular exercise helps people ______ weight.",
+        options: ["A. lose", "B. gain", "C. put", "D. carry"],
+        ans: 0,
+        exp: "Tập thể dục đều đặn giúp mọi người giảm cân → 'lose weight' (giảm cân) ↔ 'gain / put on weight' (tăng cân).",
+        colloc: "• lose weight: giảm cân ↔ gain weight / put on weight: tăng cân • regular exercise: tập thể dục đều đặn"
+      },
+      {
+        q: "Question 13. I can’t decide ______ to buy for my mother’s birthday.",
+        options: ["A. what", "B. when", "C. who", "D. how"],
+        ans: 0,
+        exp: "'decide what to buy' (quyết định mua cái gì) – từ để hỏi 'what' làm tân ngữ cho động từ 'buy'.",
+        colloc: "• decide what to do / what to buy: quyết định làm gì / mua gì"
+      },
+      {
+        q: "Question 14. What does the sign say?",
+        sign: 3,
+        options: [
+          "A. Visitors should keep the area clean.",
+          "B. Visitors may leave rubbish on the ground.",
+          "C. Street food is not allowed here.",
+          "D. The area is closed on Sundays."
+        ],
+        ans: 0,
+        exp: "Biển báo ghi 'STREET FOOD AREA - KEEP IT CLEAN' (Khu vực ẩm thực đường phố - Hãy giữ gìn sạch sẽ) → Khách tham quan nên giữ khu vực sạch sẽ.",
+        colloc: "• keep sth clean: giữ cho cái gì sạch sẽ • leave rubbish: xả rác"
+      },
+      {
+        q: "Question 15. What does the notice say?\n\n\"Visitors to the communal house must take off their shoes before entering.\nThank you for respecting our customs.\"",
+        options: [
+          "A. Visitors may keep their shoes on inside.",
+          "B. The communal house is closed to visitors.",
+          "C. Visitors should remove their shoes before going inside.",
+          "D. Visitors must bring food to the house."
+        ],
+        ans: 2,
+        exp: "'take off their shoes' (cởi giày) đồng nghĩa với 'remove their shoes' (tháo/cởi giày).",
+        colloc: "• take off = remove (v): cởi ra, tháo ra (giày dép, quần áo) ↔ put on: mặc/mang vào"
+      },
+      {
+        section: "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits each of the numbered blanks.",
+        passageTitle: "STRESS-FREE CLUB – FOR TEENAGERS",
+        passage: "Are you feeling (16) ______ because of midterm exams? Join our Stress-Free Club! Our teachers (17) ______ tips on how to concentrate and manage your time.\nWe (18) ______ sure that every session is enjoyable, and there are (19) ______ activities such as sports and art. Please come early, (20) ______ the sessions fill up quickly.",
+        q: "Question 16.",
+        options: ["A. itchy", "B. memorable", "C. fattening", "D. pricey"],
+        ans: 1,
+        exp: "Theo đáp án chuẩn của bộ đề là B ('memorable' - đáng nhớ). *(Ghi chú: Câu này trong đề gốc trên mạng bị lỗi in ấn đáp án thay vì 'stressed', nhưng hệ thống chấm đúng theo đáp án B của đề gốc)*.",
+        colloc: "• stress-free (adj): không căng thẳng • manage one's time: quản lý thời gian"
+      },
+      {
+        q: "Question 17.",
+        options: ["A. explains", "B. explained", "C. explain", "D. explaining"],
+        ans: 2,
+        exp: "Chủ ngữ 'Our teachers' là số nhiều, câu diễn tả hoạt động thường xuyên ở hiện tại nên động từ chia nguyên thể 'explain'.",
+        colloc: "• give/explain tips on sth: chia sẻ/hướng dẫn mẹo về việc gì"
+      },
+      {
+        q: "Question 18.",
+        options: ["A. take", "B. make", "C. do", "D. get"],
+        ans: 1,
+        exp: "Cụm từ cố định: 'make sure (that)...' = đảm bảo rằng, chắc chắn rằng.",
+        colloc: "• make sure: đảm bảo chắc chắn • take care of: chăm sóc"
+      },
+      {
+        q: "Question 19.",
+        options: ["A. much", "B. many", "C. little", "D. a little"],
+        ans: 1,
+        exp: "'activities' là danh từ đếm được số nhiều nên dùng 'many'.",
+        colloc: "• such as: chẳng hạn như, ví dụ như"
+      },
+      {
+        q: "Question 20.",
+        options: ["A. but", "B. so", "C. when", "D. because"],
+        ans: 3,
+        exp: "Giải thích lý do nên đến sớm ('bởi vì các buổi sinh hoạt kín chỗ rất nhanh') → dùng 'because'.",
+        colloc: "• come early: đến sớm ↔ come late: đến muộn"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text.",
+        q: "Question 21.\nb. Minh: “Have you ever visited the Vietnamese Lifestyle Museum?”\na. Hoa: “Yes, I have! I went there last summer with my family.”\nc. Minh: “Really? What did you see there?”",
+        options: ["A. a - c - b", "B. c - b - a", "C. b - c - a", "D. b - a - c"],
+        ans: 3,
+        exp: "Thứ tự hội thoại: (b) Minh hỏi Hoa đã từng thăm bảo tàng chưa → (a) Hoa trả lời 'Yes, I have!' và kể đã đi hè năm ngoái → (c) Minh hỏi tiếp đã xem gì ở đó.",
+        colloc: "• Have you ever + V3/ed...?: Bạn đã bao giờ... chưa?"
+      },
+      {
+        q: "Question 22.\nDear Lan,\nb. How are you? I hope your new school is going well.\na. Last Sunday, my family visited a traditional village where people still use oil lamps.\nc. We helped the villagers make pottery, and it was a memorable experience.\nd. Write back soon and tell me about your holiday.\nLove,\nMinh",
+        options: ["A. b - c - a - d", "B. b - a - c - d", "C. a - b - c - d", "D. b - a - d - c"],
+        ans: 1,
+        exp: "Trình tự lá thư: (b) Lời hỏi thăm đầu thư → (a) Kể về chuyến thăm làng nghề Chủ nhật trước → (c) Kể hoạt động làm gốm đáng nhớ → (d) Lời chào kết thư.",
+        colloc: "• make pottery: làm đồ gốm • a memorable experience: một trải nghiệm đáng nhớ"
+      },
+      {
+        q: "Question 23.\na. Moreover, the villagers’ pottery and weaving are famous across the country.\nb. When I was young, I thought traditional crafts were boring and old-fashioned.\nc. Finally, I realise that traditional crafts help us remember our roots and respect our ancestors.\nd. However, after spending a summer in my grandmother’s village, I changed my mind completely.\ne. For example, my grandmother taught me how to weave bamboo baskets, which required a lot of patience.",
+        options: ["A. b - d - a - e - c", "B. b - d - e - a - c", "C. d - b - e - a - c", "D. b - e - d - a - c"],
+        ans: 1,
+        exp: "Trình tự đoạn văn: (b) Ngày nhỏ từng nghĩ nghề thủ công nhàm chán → (d) Tuy nhiên (However) sau mùa hè ở quê bà đã đổi ý → (e) Ví dụ (For example) bà dạy đan rổ tre → (a) Hơn nữa (Moreover) đồ gốm và dệt ở làng rất nổi tiếng → (c) Cuối cùng (Finally) nhận ra giá trị của nghề truyền thống.",
+        colloc: "• change one's mind: thay đổi suy nghĩ/quyết định • weave bamboo baskets: đan rổ tre"
+      },
+      {
+        section: "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        passage: "Last summer, my friends and I went camping in a national park. None of us had ever slept in a tent before, so we felt a little nervous at first. However, the park rangers gave us useful advice, and soon we were enjoying the adventure.\nDuring the day, we went hiking through the forest and swam in a clear stream. In the evening, we sat around the campfire and told stories about our childhood. Some people think camping is boring, but I think it is one of the best experiences I have ever had.\nLooking back, I realise that the trip taught me to work as a team. We had to cook our own meals and set up the tents together. Now my friends and I have planned another trip next year, and we are looking forward to it.",
+        q: "Question 24. What is the best title for the passage?",
+        options: [
+          "A. A Dangerous Journey to the Mountains",
+          "B. An Unforgettable Eco-Tour to a National Park",
+          "C. The Benefits of Living in a City",
+          "D. How to Take Better Photos"
+        ],
+        ans: 1,
+        exp: "Bài đọc kể về chuyến đi cắm trại, đi bộ xuyên rừng và sinh hoạt ở vườn quốc gia rất đáng nhớ → Tiêu đề phù hợp nhất là B.",
+        colloc: "• national park: vườn quốc gia • go camping / go hiking: đi cắm trại / đi bộ đường dài"
+      },
+      {
+        q: "Question 25. Which of the following is TRUE according to the passage?",
+        options: [
+          "A. The writer went to the national park alone.",
+          "B. The writer did not enjoy the trip.",
+          "C. The tribal dance show was performed by tourists.",
+          "D. A local guide showed the group rare plants and animals."
+        ],
+        ans: 3,
+        exp: "Theo đáp án chuẩn của đề gốc là D (A, B đều sai rõ ràng vì tác giả đi cùng bạn bè và rất thích chuyến đi; C sai). *(Lưu ý: Câu hỏi 25 trong file đề gốc trên mạng bị ghép nhầm phương án từ một bài đọc du lịch khác, đáp án chấm chuẩn là D)*.",
+        colloc: "• work as a team: làm việc nhóm • set up a tent: dựng lều"
+      },
+      {
+        q: "Question 26. The word “nervous” in paragraph 1 is CLOSEST in meaning to ______.",
+        options: ["A. anxious", "B. excited", "C. relaxed", "D. happy"],
+        ans: 0,
+        exp: "'nervous' (lo lắng, hồi hộp) đồng nghĩa gần nhất với 'anxious' (lo âu, bồn chồn).",
+        colloc: "• nervous = anxious (adj): lo lắng, hồi hộp"
+      },
+      {
+        q: "Question 27. The word “it” in paragraph 2 refers to ______.",
+        options: ["A. the forest", "B. the campfire", "C. the stream", "D. camping"],
+        ans: 3,
+        exp: "Câu cuối đoạn 2: 'Some people think camping is boring, but I think it is one of the best experiences...' → 'it' thay thế cho 'camping' (việc cắm trại).",
+        colloc: "• look forward to + V-ing/N: mong đợi điều gì"
+      },
+      {
+        q: "Question 28. Which of the following is NOT TRUE according to the passage?",
+        options: [
+          "A. The group swam in a stream during the day.",
+          "B. The group cooked their own meals.",
+          "C. The writer’s friends have planned another trip.",
+          "D. The group went camping in winter."
+        ],
+        ans: 3,
+        exp: "Câu đầu tiên của bài viết: 'Last summer, my friends and I went camping...' (Hè năm ngoái) → Câu D nói đi cắm trại vào mùa đông (in winter) là SAI.",
+        colloc: "• sit around the campfire: ngồi quanh đống lửa trại"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the underlined part that needs correction in each of the following sentences.",
+        q: "Question 29. The river <u>is</u> <u>more wide</u> <u>than</u> <u>the lake</u>.",
+        options: ["A. is", "B. than", "C. more wide", "D. the lake"],
+        ans: 2,
+        exp: "'wide' (rộng) là tính từ ngắn 1 âm tiết nên so sánh hơn phải thêm đuôi -er → sửa 'more wide' thành 'wider'.",
+        colloc: "• wide (adj) → wider (so sánh hơn) → the widest (so sánh nhất)"
+      },
+      {
+        q: "Question 30. We <u>wish</u> our village <u>has</u> <u>more</u> <u>trees</u>.",
+        options: ["A. wish", "B. more", "C. has", "D. trees"],
+        ans: 2,
+        exp: "Câu ước ở hiện tại: động từ sau 'wish' phải lùi về quá khứ đơn. Sửa 'has' thành 'had'.",
+        colloc: "• S + wish + S + V(quá khứ đơn)"
+      },
+      {
+        q: "Question 31. We <u>forgot</u> <u>buying</u> <u>the tickets</u>, so we had to <u>return</u> home.",
+        options: ["A. forgot", "B. the tickets", "C. buying", "D. return"],
+        ans: 2,
+        exp: "'forget + to-V' nghĩa là quên phải làm một nhiệm vụ gì đó (quên mua vé nên phải quay về nhà). Còn 'forget + V-ing' là quên một kỷ niệm đã làm rồi. Sửa 'buying' thành 'to buy'.",
+        colloc: "• forget + to-V: quên làm gì (chưa làm) ↔ forget + V-ing: quên đã làm gì rồi"
+      },
+      {
+        q: "Question 32. Yesterday, our class <u>visit</u> <u>the national park</u> and <u>climbed</u> <u>a mountain</u>.",
+        options: ["A. the national park", "B. climbed", "C. visit", "D. a mountain"],
+        ans: 2,
+        exp: "Trạng từ 'Yesterday' (hôm qua) và động từ 'climbed' cho thấy câu chia ở thì quá khứ đơn. Sửa 'visit' thành 'visited'.",
+        colloc: "• climb a mountain: leo núi"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct sentence made from the given words.",
+        q: "Question 33. At 9 p.m. last night / my brother / was studying / when / the power / went out.",
+        options: [
+          "A. At 9 p.m. last night, my brother studied when was the power went out.",
+          "B. At 9 p.m. last night, was my brother studying when the power went out.",
+          "C. At 9 p.m. last night, my brother was studying when the power went out.",
+          "D. At 9 p.m. last night, my brother studying was when the power went out."
+        ],
+        ans: 2,
+        exp: "Hành động đang diễn ra tại thời điểm cụ thể trong quá khứ ('At 9 p.m. last night, my brother was studying') thì hành động khác cắt ngang ('when the power went out' - mất điện).",
+        colloc: "• the power goes/went out: mất điện = power cut"
+      },
+      {
+        q: "Question 34. We / talked about / how / to save / water / in our village.",
+        options: [
+          "A. We talked about how save to water in our village.",
+          "B. We talked about how to save water in our village.",
+          "C. We talked to about how save water in our village.",
+          "D. We talked about how saving to water in our village."
+        ],
+        ans: 1,
+        exp: "Cấu trúc 'talk about + how + to-V': thảo luận về cách làm gì ('how to save water' - cách tiết kiệm nước).",
+        colloc: "• save water / electricity / energy: tiết kiệm nước / điện / năng lượng"
+      },
+      {
+        q: "Question 35. I / enjoy / listening / to / the old folk songs.",
+        options: [
+          "A. I enjoy to listen to the old folk songs.",
+          "B. I enjoy listening to the old folk songs.",
+          "C. I enjoy listen to the old folk songs.",
+          "D. I enjoy listening the old folk songs to."
+        ],
+        ans: 1,
+        exp: "Sau 'enjoy' dùng V-ing và động từ 'listen' luôn đi kèm giới từ 'to' trước tân ngữ → 'enjoy listening to the old folk songs'.",
+        colloc: "• listen to music / folk songs: nghe nhạc / dân ca"
+      },
+      {
+        q: "Question 36. since / the festival / began, / the village / has been / busy.",
+        options: [
+          "A. The village has been busy since the festival began.",
+          "B. The village is been busy since the festival began.",
+          "C. The village has been busy for the festival began since.",
+          "D. The village has busy been since the festival began."
+        ],
+        ans: 0,
+        exp: "Cấu trúc thì hiện tại hoàn thành với 'since': S + have/has + V3/ed + since + S + V(quá khứ đơn).",
+        colloc: "• S + have/has + V3/ed + since + mốc thời gian / mệnh đề quá khứ đơn"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.",
+        q: "Question 37. I’m sorry I can’t speak English fluently.",
+        options: [
+          "A. I wish I speak English fluently.",
+          "B. I wish I could speak English fluently.",
+          "C. I wish I can speak English fluently.",
+          "D. I wish I will speak English fluently."
+        ],
+        ans: 1,
+        exp: "Tiếc nuối vì hiện tại không thể làm gì ('can't speak') → đổi sang câu ước lùi thì 'can't' thành 'could': 'I wish I could speak English fluently.'",
+        colloc: "• speak English fluently: nói tiếng Anh trôi chảy"
+      },
+      {
+        q: "Question 38. The last time I saw my cousin was five years ago.",
+        options: [
+          "A. I haven’t seen my cousin for five years.",
+          "B. I didn’t see my cousin for five years.",
+          "C. I haven’t seen my cousin since five years.",
+          "D. I have seen my cousin for five years."
+        ],
+        ans: 0,
+        exp: "'The last time I saw ... was five years ago' (Lần cuối tôi gặp ... là 5 năm trước) = 'I haven't seen ... for five years' (Tôi đã không gặp ... được 5 năm rồi). Dùng 'for' trước khoảng thời gian ('five years').",
+        colloc: "• for + khoảng thời gian (for five years) ↔ since + mốc thời gian (since 2021)"
+      },
+      {
+        q: "Question 39. As the water level rises, the danger increases.",
+        options: [
+          "A. The more high the water level rises, the greater the danger becomes.",
+          "B. The water level rises higher, the danger becomes greater more.",
+          "C. The higher the water level rises, greater the danger becomes.",
+          "D. The higher the water level rises, the greater the danger becomes."
+        ],
+        ans: 3,
+        exp: "So sánh kép: 'The + so sánh hơn + S + V, the + so sánh hơn + S + V'. Tính từ ngắn 'high' → 'The higher', 'great' → 'the greater'.",
+        colloc: "• water level: mực nước • rise (v): dâng lên, tăng lên"
+      },
+      {
+        q: "Question 40. He doesn’t know when he should leave the party.",
+        options: [
+          "A. He doesn’t know when leaving the party.",
+          "B. He doesn’t know when should leave the party.",
+          "C. He doesn’t know when to leave the party.",
+          "D. He doesn’t know when to leaving the party."
+        ],
+        ans: 2,
+        exp: "Rút gọn mệnh đề chứa từ để hỏi + should + V thành 'từ để hỏi + to-V': 'when he should leave' = 'when to leave'.",
+        colloc: "• leave the party: rời bữa tiệc"
+      }
+    ]
+  },
+
+  // ================= ĐỀ SỐ 4 =================
+  {
+    id: 4,
+    title: "Đề số 4",
+    subtitle: "40 câu trắc nghiệm • Unit 1 – Unit 6",
+    questions: [
+      {
+        section: "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+        q: "Question 1. A. kn<u>ow</u>   B. sh<u>ow</u>   C. c<u>ow</u>   D. bl<u>ow</u>",
+        options: ["A. know", "B. show", "C. cow", "D. blow"],
+        ans: 2,
+        exp: "Đáp án C ('cow' phát âm là /kaʊ/ – âm /aʊ/). Các từ còn lại phát âm là /əʊ/: know /nəʊ/, show /ʃəʊ/, blow /bləʊ/.",
+        colloc: "• blow out candles: thổi nến"
+      },
+      {
+        q: "Question 2. A. want<u>ed</u>   B. cook<u>ed</u>   C. need<u>ed</u>   D. decorat<u>ed</u>",
+        options: ["A. wanted", "B. cooked", "C. needed", "D. decorated"],
+        ans: 1,
+        exp: "Đáp án B ('cooked' tận cùng bằng /k/ nên đuôi -ed phát âm là /t/). Các từ wanted, needed, decorated tận cùng bằng /t/ hoặc /d/ nên đuôi -ed phát âm là /ɪd/.",
+        colloc: "• decorate the house: trang trí nhà cửa"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        q: "Question 3. ______ is the traditional costume of the Hmong people?",
+        options: ["A. Who", "B. Whose", "C. Where", "D. What"],
+        ans: 3,
+        exp: "Hỏi về đặc điểm/tên gọi của trang phục truyền thống người H'Mông ('Trang phục truyền thống của người H'Mông là gì?') → dùng 'What'.",
+        colloc: "• traditional costume: trang phục truyền thống (Unit 4)"
+      },
+      {
+        q: "Question 4. ______ Red River flows through Hanoi.",
+        options: ["A. A", "B. An", "C. The", "D. Some"],
+        ans: 2,
+        exp: "Trước tên các con sông luôn dùng mạo từ 'The' → 'The Red River' (Sông Hồng).",
+        colloc: "• flow through: chảy qua"
+      },
+      {
+        q: "Question 5. The villagers grow ______ rice in the terraced fields every year.",
+        options: ["A. many", "B. few", "C. much", "D. a few"],
+        ans: 2,
+        exp: "'rice' (lúa/gạo) là danh từ không đếm được nên chỉ đi được với 'much' (nhiều). Các từ many, few, a few đều đi với danh từ đếm được số nhiều.",
+        colloc: "• grow rice / crops: trồng lúa / hoa màu"
+      },
+      {
+        q: "Question 6. How ______ ethnic groups are there in Viet Nam?",
+        options: ["A. much", "B. many", "C. old", "D. often"],
+        ans: 1,
+        exp: "'ethnic groups' (các dân tộc) là danh từ đếm được số nhiều nên dùng 'How many' để hỏi số lượng.",
+        colloc: "• ethnic group: nhóm dân tộc (Viet Nam has 54 ethnic groups)"
+      },
+      {
+        q: "Question 7. They ______ move to a bigger house next year.",
+        options: ["A. will", "B. would", "C. did", "D. are"],
+        ans: 0,
+        exp: "Trạng từ 'next year' (năm tới) chỉ thời gian ở tương lai → dùng thì tương lai đơn 'will + V(nguyên thể)'.",
+        colloc: "• move to a new/bigger house: chuyển đến ngôi nhà mới/lớn hơn"
+      },
+      {
+        q: "Question 8. If you ______ a lot of water, you will feel more energetic.",
+        options: ["A. drinks", "B. drank", "C. drink", "D. will drink"],
+        ans: 2,
+        exp: "Câu điều kiện loại 1: mệnh đề If chia hiện tại đơn, chủ ngữ 'you' đi với động từ nguyên thể 'drink'.",
+        colloc: "• feel energetic: cảm thấy tràn đầy năng lượng"
+      },
+      {
+        q: "Question 9. The villagers make a(n) ______ of rice cakes and fresh flowers for the ancestors.",
+        options: ["A. lantern", "B. monk", "C. kitchen god", "D. offering"],
+        ans: 3,
+        exp: "Từ vựng Unit 5: 'offering' (lễ vật cúng). 'make an offering of...' (dâng lễ vật gồm bánh chưng/bánh dày và hoa tươi lên tổ tiên).",
+        colloc: "• make an offering: dâng lễ vật • worship ancestors: thờ cúng tổ tiên"
+      },
+      {
+        q: "Question 10. The ______ of bullying at school must be stopped.",
+        options: ["A. bullying", "B. bully", "C. bullied", "D. bullies"],
+        ans: 0,
+        exp: "Sau mạo từ 'The' và trước 'of' cần danh từ chỉ hành động/vấn nạn → 'bullying' (nạn bắt nạt học đường - Unit 3).",
+        colloc: "• school bullying / cyberbullying: bắt nạt học đường / bắt nạt qua mạng"
+      },
+      {
+        q: "Question 11. I don’t mind ______ the dishes after dinner.",
+        options: ["A. to wash", "B. wash", "C. washing", "D. washed"],
+        ans: 2,
+        exp: "Cấu trúc 'don't mind + V-ing' (không ngại/không phiền làm gì) → 'don't mind washing'.",
+        colloc: "• wash the dishes = do the washing-up: rửa bát đĩa"
+      },
+      {
+        q: "Question 12. I am ______ into online games and spend hours playing them.",
+        options: ["A. quiet", "B. quit", "C. quite", "D. quitter"],
+        ans: 2,
+        exp: "Cụm từ Unit 1: 'be quite into sth' (khá là thích/say mê cái gì). Phân biệt: quiet (yên tĩnh), quit (từ bỏ), quite (khá là).",
+        colloc: "• be quite into + N/V-ing: khá thích làm gì • spend + thời gian + V-ing: dành thời gian làm gì"
+      },
+      {
+        q: "Question 13. You can watch the movie at home, ______ you can go to the cinema.",
+        options: ["A. but", "B. so", "C. yet", "D. or"],
+        ans: 3,
+        exp: "Hai vế đưa ra hai sự lựa chọn ('xem phim ở nhà' HOẶC 'đi ra rạp chiếu phim') nên dùng liên từ 'or' (hoặc).",
+        colloc: "• at home: ở nhà • go to the cinema: đi xem phim"
+      },
+      {
+        q: "Question 14. What does the sign say?",
+        sign: 4,
+        options: [
+          "A. Students can talk loudly during the exam.",
+          "B. Students must keep silent during the exam.",
+          "C. The exam room is closed today.",
+          "D. Students may leave the room at any time."
+        ],
+        ans: 1,
+        exp: "Biển báo ghi 'EXAM IN PROGRESS - SILENCE PLEASE' (Đang thi - Vui lòng giữ im lặng) → Học sinh phải giữ trật tự trong suốt kỳ thi.",
+        colloc: "• keep silent / keep quiet: giữ im lặng • in progress: đang diễn ra"
+      },
+      {
+        q: "Question 15. What does the notice say?\n\n\"Visitors to the igloo village must wear warm clothes.\nPlease do not touch the dogs.\"",
+        options: [
+          "A. Visitors should wear warm clothes.",
+          "B. Visitors may wear light clothes.",
+          "C. The dogs can be touched freely.",
+          "D. The village is open only in summer."
+        ],
+        ans: 0,
+        exp: "Thông báo yêu cầu 'must wear warm clothes' (phải mặc quần áo ấm) → Khách tham quan nên/cần mặc quần áo ấm.",
+        colloc: "• igloo (n): lều tuyết (Unit 6) • warm clothes: quần áo ấm"
+      },
+      {
+        section: "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits each of the numbered blanks.",
+        passageTitle: "HMONG CULTURE DAY – SA PA",
+        passage: "Are you looking for a (16) ______ way to learn about Hmong culture? Join our Hmong Culture Day in Sa Pa! Our guides (17) ______ you traditional songs and dances.\nWe (18) ______ care of every guest, and there are (19) ______ traditional games for children. Please book early, (20) ______ places are limited.",
+        q: "Question 16.",
+        options: ["A. boring", "B. memorable", "C. unpleasant", "D. harmful"],
+        ans: 1,
+        exp: "'a memorable way' (một cách đáng nhớ) phù hợp với lời quảng cáo sự kiện văn hóa.",
+        colloc: "• learn about: tìm hiểu về • traditional songs and dances: các bài hát và điệu múa truyền thống"
+      },
+      {
+        q: "Question 17.",
+        options: ["A. show", "B. shows", "C. showed", "D. showing"],
+        ans: 0,
+        exp: "Chủ ngữ 'Our guides' (Các hướng dẫn viên của chúng tôi) là danh từ số nhiều, thì hiện tại đơn nên dùng động từ nguyên thể 'show'.",
+        colloc: "• tour guide: hướng dẫn viên du lịch"
+      },
+      {
+        q: "Question 18.",
+        options: ["A. make", "B. take", "C. do", "D. give"],
+        ans: 1,
+        exp: "Cụm từ cố định: 'take care of' (chăm sóc, phục vụ chu đáo).",
+        colloc: "• take care of = look after: chăm sóc"
+      },
+      {
+        q: "Question 19.",
+        options: ["A. many", "B. much", "C. little", "D. a little"],
+        ans: 0,
+        exp: "'traditional games' là danh từ đếm được số nhiều nên dùng 'many'.",
+        colloc: "• traditional games = folk games: trò chơi dân gian"
+      },
+      {
+        q: "Question 20.",
+        options: ["A. because", "B. so", "C. when", "D. unless"],
+        ans: 0,
+        exp: "Vế sau nêu lý do ('bởi vì số lượng chỗ có hạn') nên dùng 'because'.",
+        colloc: "• book early: đặt chỗ sớm • places are limited: số lượng chỗ có hạn"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text.",
+        q: "Question 21.\na. Lan: “Yes, I’m free after school. What’s up?”\nb. Hoa: “Are you free this afternoon? I need someone to help me with my project.”\nc. Hoa: “Thank you so much! I’ll buy you a cup of milk tea.”",
+        options: ["A. a - b - c", "B. b - a - c", "C. c - b - a", "D. b - c - a"],
+        ans: 1,
+        exp: "Thứ tự hội thoại: (b) Hoa hỏi Lan chiều nay có rảnh giúp làm dự án không → (a) Lan trả lời rảnh sau giờ học → (c) Hoa cảm ơn và hứa mua trà sữa.",
+        colloc: "• help sb with sth: giúp ai việc gì • What's up?: Có chuyện gì thế?"
+      },
+      {
+        q: "Question 22.\nDear Nam,\na. I am writing to tell you about my experience with online learning this semester.\nb. At first, I found it difficult to concentrate, but now I have a quiet room and a good internet connection.\nc. Please write back soon and tell me how you are doing.\nd. My teachers use video calls to explain the lessons, and I can ask questions easily.\nBest wishes,\nHoa",
+        options: ["A. c - a - d - b", "B. b - a - d - c", "C. a - b - d - c", "D. a - b - c - d"],
+        ans: 2,
+        exp: "Trình tự lá thư: (a) Giới thiệu chủ đề học trực tuyến học kỳ này → (b) Kể khó khăn ban đầu và hiện tại đã ổn định → (d) Kể cách thầy cô giảng bài qua video call → (c) Lời chào kết thư.",
+        colloc: "• online learning: học trực tuyến • internet connection: kết nối mạng"
+      },
+      {
+        q: "Question 23.\na. Therefore, many young Hmong people are proud to wear traditional costumes at festivals.\nb. The Hmong people live in the mountains of northern Viet Nam, where the weather is cold.\nc. In the past, villagers grew corn and rice on terraced fields that they had built by hand.\nd. Today, the young generation travels to towns, but they still keep their traditions alive.\ne. Besides farming, they raise livestock and make beautiful embroidered costumes.",
+        options: ["A. b - e - c - d - a", "B. b - c - e - d - a", "C. c - b - e - d - a", "D. b - c - e - a - d"],
+        ans: 1,
+        exp: "Trình tự đoạn văn: (b) Giới thiệu nơi sinh sống của người H'Mông → (c) Quá khứ trồng ngô lúa trên ruộng bậc thang → (e) Bên cạnh trồng trọt còn chăn nuôi và thêu trang phục → (d) Ngày nay thế hệ trẻ vẫn giữ gìn truyền thống → (a) Vì vậy (Therefore) họ tự hào mặc trang phục truyền thống.",
+        colloc: "• be proud to V / of sth: tự hào về • keep traditions alive: giữ cho truyền thống sống mãi"
+      },
+      {
+        section: "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        passage: "Many Vietnamese families have an altar in the main room of their house. On the altar, they place photos of their ancestors, incense, and fresh flowers. Families often pray there on special days.\nThe offerings usually include steamed rice, fruit, and tea. These offerings show respect and gratitude to those who came before us. Some families also invite relatives to share a meal together.\nAlthough many modern families live in cities, they still maintain this tradition. Their children learn the customs at a young age, and they understand that these practices help strengthen family bonds.",
+        q: "Question 24. What is the passage mainly about?",
+        options: [
+          "A. Modern city apartments",
+          "B. How to cook steamed rice",
+          "C. Tourist sites in Hue",
+          "D. The tradition of ancestor worship in Vietnamese families"
+        ],
+        ans: 3,
+        exp: "Bài đọc nói về bàn thờ gia tiên, hương hoa, lễ vật cúng và việc duy trì truyền thống thờ cúng tổ tiên trong gia đình Việt → Đáp án D.",
+        colloc: "• ancestor worship: tục thờ cúng tổ tiên • family bonds: sự gắn kết gia đình"
+      },
+      {
+        q: "Question 25. According to the passage, which of the following is TRUE?",
+        options: [
+          "A. Families never pray on the altar.",
+          "B. Offerings usually include steamed rice, fruit and tea.",
+          "C. Modern families never keep the tradition.",
+          "D. Children do not learn the customs."
+        ],
+        ans: 1,
+        exp: "Câu 1 đoạn 2: 'The offerings usually include steamed rice, fruit, and tea.'",
+        colloc: "• altar (n): bàn thờ • incense (n): hương/nhang"
+      },
+      {
+        q: "Question 26. The word “gratitude” in paragraph 2 is CLOSEST in meaning to ______.",
+        options: ["A. anger", "B. fear", "C. thankfulness", "D. boredom"],
+        ans: 2,
+        exp: "'gratitude' (lòng biết ơn) đồng nghĩa với 'thankfulness' (sự biết ơn). Các từ khác: anger (sự tức giận), fear (nỗi sợ), boredom (sự buồn chán).",
+        colloc: "• show respect and gratitude to sb: bày tỏ lòng kính trọng và biết ơn đối với ai"
+      },
+      {
+        q: "Question 27. The word “they” in paragraph 3 refers to ______.",
+        options: [
+          "A. the cities",
+          "B. the modern families",
+          "C. the ancestors",
+          "D. the altars"
+        ],
+        ans: 1,
+        exp: "Câu 1 đoạn 3: 'Although many modern families live in cities, they still maintain this tradition.' → 'they' chỉ 'the modern families' (các gia đình hiện đại).",
+        colloc: "• maintain a tradition: duy trì truyền thống"
+      },
+      {
+        q: "Question 28. Which of the following is NOT TRUE according to the passage?",
+        options: [
+          "A. Modern families have given up the tradition completely.",
+          "B. Many families place incense on their altar.",
+          "C. Some families invite relatives to share a meal.",
+          "D. Children learn the customs at a young age."
+        ],
+        ans: 0,
+        exp: "Đoạn 3 khẳng định các gia đình hiện đại vẫn duy trì truyền thống này ('still maintain this tradition'), nên câu A nói họ 'đã từ bỏ hoàn toàn' (given up completely) là SAI.",
+        colloc: "• give up (phr.v): từ bỏ • at a young age: từ khi còn nhỏ"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the underlined part that needs correction in each of the following sentences.",
+        q: "Question 29. They <u>harvest</u> rice <u>more faster</u> <u>than</u> <u>before</u>.",
+        options: ["A. harvest", "B. than", "C. before", "D. more faster"],
+        ans: 3,
+        exp: "'fast' là trạng từ ngắn 1 âm tiết, dạng so sánh hơn là 'faster', không dùng thêm 'more'. Sửa 'more faster' thành 'faster'.",
+        colloc: "• harvest rice / crops: thu hoạch lúa / mùa màng (Unit 2)"
+      },
+      {
+        q: "Question 30. <u>Do</u> <u>you</u> <u>likes</u> <u>living</u> in the countryside?",
+        options: ["A. Do", "B. you", "C. living", "D. likes"],
+        ans: 3,
+        exp: "Trong câu hỏi đã có trợ động từ 'Do' thì động từ chính phải đưa về nguyên thể. Sửa 'likes' thành 'like'.",
+        colloc: "• live in the countryside: sống ở nông thôn"
+      },
+      {
+        q: "Question 31. We <u>enjoy</u> <u>to cook</u> <u>traditional food</u> <u>together</u>.",
+        options: ["A. enjoy", "B. traditional food", "C. to cook", "D. together"],
+        ans: 2,
+        exp: "Sau 'enjoy' dùng V-ing. Sửa 'to cook' thành 'cooking'.",
+        colloc: "• traditional food: món ăn truyền thống"
+      },
+      {
+        q: "Question 32. She <u>came back</u> <u>a</u> <u>hour</u> <u>later</u>.",
+        options: ["A. came back", "B. hour", "C. later", "D. a"],
+        ans: 3,
+        exp: "'hour' /ˈaʊə(r)/ có âm 'h' câm, bắt đầu bằng nguyên âm /aʊ/ nên phải dùng mạo từ 'an'. Sửa 'a' thành 'an'.",
+        colloc: "• an hour later: một tiếng sau đó • come back = return: quay trở lại"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct sentence made from the given words.",
+        q: "Question 33. often / do / visit / how / you / your grandparents",
+        options: [
+          "A. How often you do visit your grandparents?",
+          "B. How do often you visit your grandparents?",
+          "C. How often visit you do your grandparents?",
+          "D. How often do you visit your grandparents?"
+        ],
+        ans: 3,
+        exp: "Cấu trúc câu hỏi Wh- ở thì hiện tại đơn: Từ để hỏi (How often) + trợ động từ (do) + S (you) + V(nguyên thể) (visit) + O?",
+        colloc: "• visit one's grandparents: thăm ông bà"
+      },
+      {
+        q: "Question 34. I / will / help / my parents / at the weekend",
+        options: [
+          "A. I will to help my parents at the weekend.",
+          "B. I help will my parents at the weekend.",
+          "C. I will help my parents at the weekend.",
+          "D. I will helps my parents at the weekend."
+        ],
+        ans: 2,
+        exp: "Sau động từ khuyết thiếu 'will' luôn là động từ nguyên thể không 'to' → 'I will help my parents at the weekend.'",
+        colloc: "• at the weekend / on weekends: vào cuối tuần"
+      },
+      {
+        q: "Question 35. if / you / want / to learn / Thai / you / must / practise / every day",
+        options: [
+          "A. If you will want to learn Thai, you must practise every day.",
+          "B. If you want learn Thai, you must practise every day.",
+          "C. If you want to learn Thai, you must to practise every day.",
+          "D. If you want to learn Thai, you must practise every day."
+        ],
+        ans: 3,
+        exp: "Câu điều kiện loại 1: 'If you want to learn Thai' (want + to-V), mệnh đề chính dùng 'must + V(nguyên thể)' ('you must practise every day').",
+        colloc: "• want + to-V: muốn làm gì • must + V(nguyên thể): phải làm gì"
+      },
+      {
+        q: "Question 36. they / visit / the old village / every summer",
+        options: [
+          "A. Do they visit the old village every summer?",
+          "B. Do they visits the old village every summer?",
+          "C. Do they visit the old village every summers?",
+          "D. Does they visit the old village every summer?"
+        ],
+        ans: 0,
+        exp: "Câu hỏi Yes/No ở thì hiện tại đơn với chủ ngữ số nhiều 'they': Do + they + V(nguyên thể) + O + every summer?",
+        colloc: "• every summer (không thêm 's' sau summer khi đi với every)"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.",
+        q: "Question 37. Unless you finish your work, you can’t go out.",
+        options: [
+          "A. You can’t go out if you don’t finish your work.",
+          "B. If you finish your work, you can’t go out.",
+          "C. You can go out if you don’t finish your work.",
+          "D. You can’t go out if you won’t finish your work."
+        ],
+        ans: 0,
+        exp: "'Unless you finish your work' = 'if you don't finish your work' (Nếu bạn không làm xong việc).",
+        colloc: "• Unless + S + V = If + S + don't/doesn't + V"
+      },
+      {
+        q: "Question 38. It is likely that our team will win the match.",
+        options: [
+          "A. Our team will probable win the match.",
+          "B. Our team will probably won the match.",
+          "C. Our team will probably wins the match.",
+          "D. Our team will probably win the match."
+        ],
+        ans: 3,
+        exp: "'It is likely that + S + will + V' (Có khả năng là...) = 'S + will probably + V(nguyên thể)' (Có lẽ sẽ...). Trạng từ 'probably' đứng sau 'will' và trước động từ thường 'win'.",
+        colloc: "• It is likely that... = probably (adv): có khả năng, có lẽ • win the match: thắng trận đấu"
+      },
+      {
+        q: "Question 39. Lan cooks more carefully than Hoa.",
+        options: [
+          "A. Hoa cooks as carefully as Lan.",
+          "B. Hoa doesn’t cook as carefully as Lan.",
+          "C. Lan doesn’t cook as carefully as Hoa.",
+          "D. Hoa cooks more carefully than Lan."
+        ],
+        ans: 1,
+        exp: "Lan nấu ăn cẩn thận hơn Hoa = Hoa không nấu ăn cẩn thận bằng Lan ('Hoa doesn't cook as carefully as Lan').",
+        colloc: "• S1 + V + more adv than S2 = S2 + don't/doesn't + V + as adv as S1"
+      },
+      {
+        q: "Question 40. I don’t know what I should do for my birthday.",
+        options: [
+          "A. I don’t know what to do for my birthday.",
+          "B. I don’t know what do for my birthday.",
+          "C. I don’t know what doing for my birthday.",
+          "D. I don’t know what to doing for my birthday."
+        ],
+        ans: 0,
+        exp: "Rút gọn 'what I should do' thành 'what to do' (làm gì).",
+        colloc: "• know what to do: biết phải làm gì"
+      }
+    ]
+  },
+
+  // ================= ĐỀ SỐ 5 =================
+  {
+    id: 5,
+    title: "Đề số 5",
+    subtitle: "40 câu trắc nghiệm • Unit 1 – Unit 6",
+    questions: [
+      {
+        section: "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+        q: "Question 1. A. b<u>ea</u>ch   B. h<u>ea</u>d   C. r<u>ea</u>ch   D. st<u>ea</u>med",
+        options: ["A. beach", "B. head", "C. reach", "D. steamed"],
+        ans: 1,
+        exp: "Đáp án B ('head' phát âm là /hed/ – âm /e/). Các từ còn lại phát âm là /iː/: beach /biːtʃ/, reach /riːtʃ/, steamed /stiːmd/.",
+        colloc: "• steamed rice / steamed corn cakes: cơm hấp / bánh ngô hấp"
+      },
+      {
+        q: "Question 2. A. habit<u>s</u>   B. dogsled<u>s</u>   C. igloo<u>s</u>   D. lifestyle<u>s</u>",
+        options: ["A. habits", "B. dogsleds", "C. igloos", "D. lifestyles"],
+        ans: 0,
+        exp: "Đáp án A ('habits' tận cùng bằng /t/ nên đuôi -s phát âm là /s/). Các từ dogsleds, igloos, lifestyles tận cùng bằng âm hữu thanh nên đuôi -s phát âm là /z/.",
+        colloc: "• dogsled (n): xe trượt tuyết chó kéo (Unit 6) • healthy habits: thói quen lành mạnh"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        q: "Question 3. ______ built this stilt house?",
+        options: ["A. Who", "B. What", "C. Where", "D. When"],
+        ans: 0,
+        exp: "Câu hỏi tìm chủ ngữ chỉ người thực hiện hành động ('Ai đã xây ngôi nhà sàn này?') → dùng 'Who'.",
+        colloc: "• stilt house: nhà sàn (Unit 4)"
+      },
+      {
+        q: "Question 4. He is ______ expert in ancient ceremonies.",
+        options: ["A. a", "B. the", "C. an", "D. some"],
+        ans: 2,
+        exp: "'expert' /ˈekspɜːt/ (chuyên gia) bắt đầu bằng nguyên âm /e/ và là danh từ đếm được số ít nhắc đến lần đầu → dùng mạo từ 'an'.",
+        colloc: "• an expert in/on sth: một chuyên gia về lĩnh vực gì • ancient ceremony: nghi lễ cổ xưa"
+      },
+      {
+        q: "Question 5. There are ______ waterwheels along the river, so the village is beautiful.",
+        options: ["A. much", "B. a little", "C. little", "D. many"],
+        ans: 3,
+        exp: "'waterwheels' (cọn nước / guồng nước) là danh từ đếm được số nhiều nên dùng 'many' (nhiều).",
+        colloc: "• waterwheel (n): cọn nước, guồng nước (Unit 4)"
+      },
+      {
+        q: "Question 6. Only ______ students in the class can speak Thai.",
+        options: ["A. a little", "B. much", "C. many", "D. a few"],
+        ans: 3,
+        exp: "'students' là danh từ đếm được số nhiều, đi với 'Only' (chỉ có một vài học sinh trong lớp biết nói tiếng Thái) → dùng 'a few'.",
+        colloc: "• only a few + N(đếm được số nhiều): chỉ một vài"
+      },
+      {
+        q: "Question 7. I think the dogsled race ______ be exciting next week.",
+        options: ["A. was", "B. did", "C. has", "D. will"],
+        ans: 3,
+        exp: "Trạng từ 'next week' (tuần tới) và cụm 'I think...' → dùng thì tương lai đơn 'will + V(nguyên thể)'.",
+        colloc: "• dogsled race: cuộc đua xe trượt tuyết chó kéo"
+      },
+      {
+        q: "Question 8. If the weather is cold, the villagers ______ wear warm clothes.",
+        options: ["A. will", "B. wore", "C. wears", "D. were"],
+        ans: 0,
+        exp: "Câu điều kiện loại 1: If + S + V(hiện tại đơn), S + will + V(nguyên thể).",
+        colloc: "• wear warm clothes: mặc quần áo ấm"
+      },
+      {
+        q: "Question 9. The ______ people in the mountains still follow their ancestral customs and wear colourful clothes.",
+        options: ["A. online", "B. tribal", "C. offline", "D. indoor"],
+        ans: 1,
+        exp: "Từ vựng Unit 6: 'tribal' (thuộc bộ tộc, dân tộc thiểu số sống theo cộng đồng truyền thống). 'tribal people' (người dân tộc vùng cao).",
+        colloc: "• tribal dance / tribal people: điệu múa dân tộc / người dân tộc • follow customs: tuân theo/giữ gìn phong tục"
+      },
+      {
+        q: "Question 10. Many ______ of the city love street food.",
+        options: ["A. residents", "B. residence", "C. resident", "D. residential"],
+        ans: 0,
+        exp: "Sau lượng từ 'Many' (nhiều) phải là một danh từ đếm được số nhiều chỉ người → 'residents' (cư dân).",
+        colloc: "• resident (n): cư dân • residential area: khu dân cư"
+      },
+      {
+        q: "Question 11. She enjoys ______ football on TV with her father.",
+        options: ["A. watching", "B. watch", "C. to watch", "D. watches"],
+        ans: 0,
+        exp: "Sau 'enjoy' dùng V-ing → 'enjoy watching football'.",
+        colloc: "• watch football on TV: xem bóng đá trên ti vi"
+      },
+      {
+        q: "Question 12. Regular exercise helps me ______ in shape.",
+        options: ["A. stay", "B. go", "C. sit", "D. walk"],
+        ans: 0,
+        exp: "Cụm từ cố định Unit 1: 'stay in shape' = 'keep fit' (giữ dáng, giữ cơ thể cân đối khỏe mạnh).",
+        colloc: "• stay in shape = keep fit: giữ dáng, giữ gìn sức khỏe"
+      },
+      {
+        q: "Question 13. I studied hard for the exam, ______ I passed it.",
+        options: ["A. but", "B. or", "C. so", "D. nor"],
+        ans: 2,
+        exp: "Vế sau là kết quả của vế trước ('Tôi học hành chăm chỉ cho kỳ thi, vì vậy tôi đã thi đỗ') → dùng liên từ 'so' (vì vậy, cho nên).",
+        colloc: "• study hard for the exam: ôn thi chăm chỉ"
+      },
+      {
+        q: "Question 14. What does the sign say?",
+        sign: 5,
+        options: [
+          "A. Drivers should slow down because cattle may cross the road.",
+          "B. Drivers should drive faster here.",
+          "C. Cattle are not allowed on this road.",
+          "D. Drivers may stop anywhere they like."
+        ],
+        ans: 0,
+        exp: "Biển báo tam giác cảnh báo có hình con bò và dòng chữ 'CATTLE - SLOW DOWN' → Tài xế nên giảm tốc độ vì gia súc có thể băng qua đường.",
+        colloc: "• cattle (n): gia súc (trâu, bò) • slow down (phr.v): giảm tốc độ ↔ speed up: tăng tốc"
+      },
+      {
+        q: "Question 15. What does the notice say?\n\n\"Visitors are welcome to see the waterwheel.\nPlease do not climb on the stilt houses.\"",
+        options: [
+          "A. Visitors should not climb on the stilt houses.",
+          "B. Visitors may climb the stilt houses.",
+          "C. The waterwheel is closed to visitors.",
+          "D. Visitors must bring their own food."
+        ],
+        ans: 0,
+        exp: "'Please do not climb on the stilt houses' (Vui lòng không trèo lên nhà sàn) đồng nghĩa với 'Visitors should not climb on the stilt houses.'",
+        colloc: "• climb on: trèo lên • be welcome to do sth: được chào đón làm gì"
+      },
+      {
+        section: "Read the following advertisement and mark the letter A, B, C, or D to indicate the correct option that best fits each of the numbered blanks.",
+        passageTitle: "CULTURAL EXCHANGE DAY – HA NOI",
+        passage: "Are you looking for a (16) ______ way to meet new friends? Join our Cultural Exchange Day in Ha Noi! Our hosts (17) ______ you traditional greetings, such as bowing and shaking hands.\nWe (18) ______ sure that everyone feels welcome, and there are (19) ______ games from different cultures to enjoy. Please register early, (20) ______ places are limited.",
+        q: "Question 16.",
+        options: ["A. boring", "B. meaningful", "C. unpleasant", "D. careless"],
+        ans: 1,
+        exp: "'a meaningful way' (một cách đầy ý nghĩa) phù hợp với lời quảng cáo ngày hội giao lưu văn hóa.",
+        colloc: "• cultural exchange: giao lưu văn hóa • shake hands: bắt tay"
+      },
+      {
+        q: "Question 17.",
+        options: ["A. teach", "B. teaches", "C. taught", "D. teaching"],
+        ans: 0,
+        exp: "Chủ ngữ 'Our hosts' (Những người chủ nhà/tổ chức) là danh từ số nhiều, thì hiện tại đơn nên dùng động từ nguyên thể 'teach'.",
+        colloc: "• traditional greetings: cách chào hỏi truyền thống"
+      },
+      {
+        q: "Question 18.",
+        options: ["A. take", "B. do", "C. have", "D. make"],
+        ans: 3,
+        exp: "Cụm từ cố định: 'make sure (that)...' (đảm bảo rằng).",
+        colloc: "• make sure: đảm bảo chắc chắn • feel welcome: cảm thấy được chào đón"
+      },
+      {
+        q: "Question 19.",
+        options: ["A. much", "B. little", "C. many", "D. a little"],
+        ans: 2,
+        exp: "'games' là danh từ đếm được số nhiều nên dùng 'many'.",
+        colloc: "• from different cultures: từ nhiều nền văn hóa khác nhau"
+      },
+      {
+        q: "Question 20.",
+        options: ["A. unless", "B. so", "C. when", "D. because"],
+        ans: 3,
+        exp: "Giải thích nguyên nhân nên đăng ký sớm ('bởi vì số lượng chỗ có hạn') → dùng 'because'.",
+        colloc: "• register (v): đăng ký"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text.",
+        q: "Question 21.\na. Mai: “In Viet Nam, we usually bow. But in Western countries, people shake hands.”\nb. Tom: “Do people in Viet Nam greet each other by shaking hands?”\nc. Tom: “Thanks for explaining! I’ll remember that.”",
+        options: ["A. a - b - c", "B. b - c - a", "C. b - a - c", "D. c - a - b"],
+        ans: 2,
+        exp: "Thứ tự hội thoại: (b) Tom hỏi ở Việt Nam có chào nhau bằng cách bắt tay không → (a) Mai giải thích ở Việt Nam thường cúi đầu, còn phương Tây bắt tay → (c) Tom cảm ơn vì đã giải thích.",
+        colloc: "• Western countries: các nước phương Tây • greet each other: chào hỏi nhau"
+      },
+      {
+        q: "Question 22.\nDear Anna,\na. I am writing to tell you about the Kitchen Gods ceremony that my family celebrated last month.\nb. We prepared offerings of sticky rice, fruit and tea for the gods.\nc. Please write back soon and tell me about your family’s traditions.\nd. After the ceremony, we shared the food and talked happily together until late.\nWarm regards,\nMai",
+        options: ["A. a - d - b - c", "B. a - b - d - c", "C. b - a - d - c", "D. a - b - c - d"],
+        ans: 1,
+        exp: "Trình tự lá thư: (a) Giới thiệu lễ cúng Ông Công Ông Táo → (b) Kể việc chuẩn bị lễ vật xôi, hoa quả, trà → (d) Kể hoạt động ăn uống trò chuyện sau lễ cúng → (c) Lời chào kết thư.",
+        colloc: "• Kitchen Gods ceremony: lễ cúng Ông Công Ông Táo • sticky rice: xôi"
+      },
+      {
+        q: "Question 23.\na. Finally, I understood that the festival brings people together and strengthens community bonds.\nb. Last year, I took part in a lantern parade with my friends in the old town.\nc. Before the parade, we made paper lanterns in a craft workshop, which was very enjoyable.\nd. The festival is held on the fifteenth day of the eighth lunar month.\ne. Along the streets, children carried colourful lanterns while singing traditional songs.",
+        options: ["A. d - c - b - e - a", "B. d - b - c - e - a", "C. b - d - c - e - a", "D. d - b - e - c - a"],
+        ans: 1,
+        exp: "Trình tự đoạn văn: (d) Giới thiệu thời gian diễn ra lễ hội (rằm tháng Tám âm lịch) → (b) Năm ngoái tham gia rước đèn cùng bạn → (c) Trước buổi rước đèn thì làm đèn giấy ở workshop → (e) Trên đường phố trẻ em rước đèn và hát → (a) Cuối cùng (Finally) rút ra ý nghĩa gắn kết cộng đồng.",
+        colloc: "• take part in = participate in: tham gia • lunar month: tháng âm lịch • community bonds: sự gắn kết cộng đồng"
+      },
+      {
+        section: "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+        passage: "Along the rivers in the northern mountains, you can see waterwheels turning slowly day and night. These wooden machines are used to grind corn and rice into flour, and they have been part of village life for many generations.\nThe waterwheel is made from bamboo and wood, and its blades are pushed by the flowing water. Villagers gather near the wheel to chat and share news, so it has become a meeting place for the community.\nNowadays, electricity has replaced many waterwheels. However, some villages have decided to preserve them because they are part of the local heritage and attract visitors.",
+        q: "Question 24. What is the best title for the passage?",
+        options: [
+          "A. The Dangers of Mountain Rivers",
+          "B. The Waterwheel: A Traditional Machine and a Community Meeting Place",
+          "C. The Modern Electric Power Plants",
+          "D. Bamboo Furniture Making"
+        ],
+        ans: 1,
+        exp: "Đoạn 1 giới thiệu cọn nước như một cỗ máy bằng gỗ xay ngô gạo, đoạn 2 nói nó trở thành nơi gặp gỡ cộng đồng ('a meeting place for the community') → Tiêu đề chuẩn xác nhất là B.",
+        colloc: "• day and night: ngày đêm • for many generations: qua nhiều thế hệ"
+      },
+      {
+        q: "Question 25. According to the passage, which of the following is TRUE?",
+        options: [
+          "A. Waterwheels are made from metal.",
+          "B. Waterwheels are used to grind corn and rice.",
+          "C. Electricity is not used in any village.",
+          "D. Villagers never meet near the waterwheel."
+        ],
+        ans: 1,
+        exp: "Câu 2 đoạn 1: 'These wooden machines are used to grind corn and rice into flour' (Những cỗ máy bằng gỗ này được dùng để xay ngô và gạo thành bột).",
+        colloc: "• be used to V: được dùng để làm gì • grind ... into flour: xay ... thành bột"
+      },
+      {
+        q: "Question 26. The word “blades” in paragraph 2 is CLOSEST in meaning to ______.",
+        options: ["A. roots", "B. stones", "C. gates", "D. paddles"],
+        ans: 3,
+        exp: "Trong ngữ cảnh cọn nước, 'blades' (cánh quạt/guồng nước được dòng nước đẩy quay) đồng nghĩa gần nhất với 'paddles' (cánh guồng/mái chèo).",
+        colloc: "• be made from: được làm từ (chất liệu)"
+      },
+      {
+        q: "Question 27. The word “it” in paragraph 2 refers to ______.",
+        options: ["A. the village", "B. the river", "C. the waterwheel", "D. the flour"],
+        ans: 2,
+        exp: "Câu 2 đoạn 2: 'Villagers gather near the wheel to chat and share news, so it has become a meeting place...' → 'it' chỉ 'the waterwheel' (cọn nước).",
+        colloc: "• meeting place: nơi gặp gỡ, tụ họp"
+      },
+      {
+        q: "Question 28. Which of the following is NOT TRUE according to the passage?",
+        options: [
+          "A. Waterwheels can be seen along northern rivers.",
+          "B. Villagers sometimes gather near the wheel.",
+          "C. Electricity has never replaced waterwheels.",
+          "D. Some villages have chosen to keep their waterwheels."
+        ],
+        ans: 2,
+        exp: "Câu 1 đoạn 3 viết: 'Nowadays, electricity has replaced many waterwheels.' (Ngày nay điện đã thay thế nhiều cọn nước) → Câu C nói điện 'chưa bao giờ thay thế' (never replaced) là SAI.",
+        colloc: "• replace (v): thay thế • attract visitors: thu hút du khách"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the underlined part that needs correction in each of the following sentences.",
+        q: "Question 29. My cousin <u>cooks</u> <u>well</u> <u>than</u> <u>me</u>.",
+        options: ["A. cooks", "B. well", "C. than", "D. me"],
+        ans: 1,
+        exp: "Có từ 'than' nên phải dùng dạng so sánh hơn của trạng từ 'well' là 'better'. Sửa 'well' thành 'better'.",
+        colloc: "• well (adv) → better (so sánh hơn) → the best (so sánh nhất)"
+      },
+      {
+        q: "Question 30. <u>Why</u> <u>did</u> you <u>moved</u> <u>to</u> the village?",
+        options: ["A. Why", "B. did", "C. to", "D. moved"],
+        ans: 3,
+        exp: "Trong câu hỏi quá khứ đơn đã mượn trợ động từ 'did' thì động từ chính phải ở dạng nguyên thể. Sửa 'moved' thành 'move'.",
+        colloc: "• move to + địa điểm: chuyển đến nơi nào"
+      },
+      {
+        q: "Question 31. We <u>plan</u> <u>going</u> <u>camping</u> <u>in</u> the mountains.",
+        options: ["A. plan", "B. camping", "C. in", "D. going"],
+        ans: 3,
+        exp: "Cấu trúc 'plan + to-V' (dự định làm gì). Sửa 'going' thành 'to go'.",
+        colloc: "• plan + to-V: lên kế hoạch / dự định làm gì • in the mountains: trên núi"
+      },
+      {
+        q: "Question 32. We <u>visited</u> <u>an</u> <u>old temple</u> <u>in</u> <u>the Hue</u>.",
+        options: ["A. an", "B. old temple", "C. the Hue", "D. in"],
+        ans: 2,
+        exp: "Trước tên thành phố, tỉnh (Hue, Hanoi, London...) không dùng mạo từ 'the'. Sửa 'the Hue' thành 'Hue'.",
+        colloc: "• Không dùng 'the' trước tên thành phố, quốc gia đơn lẻ (trừ các nước hợp chủng/số nhiều như the USA, the UK)."
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the correct sentence made from the given words.",
+        q: "Question 33. the test was difficult / however / I / passed it",
+        options: [
+          "A. The test was difficult, however; I passed it.",
+          "B. The test was difficult however I passed it.",
+          "C. The test was difficult; however, I passed it.",
+          "D. The test; was difficult however, I passed it."
+        ],
+        ans: 2,
+        exp: "Trạng từ liên kết 'however' (tuy nhiên) nối hai mệnh đề độc lập được đặt giữa dấu chấm phẩy (;) và dấu phẩy (,) → 'The test was difficult; however, I passed it.'",
+        colloc: "• Mệnh đề 1; however, Mệnh đề 2 (hoặc Mệnh đề 1. However, Mệnh đề 2)"
+      },
+      {
+        q: "Question 34. you / do / like / living / in the countryside",
+        options: [
+          "A. Do you like to living in the countryside?",
+          "B. Do you likes living in the countryside?",
+          "C. Do you living like in the countryside?",
+          "D. Do you like living in the countryside?"
+        ],
+        ans: 3,
+        exp: "Câu hỏi Yes/No hiện tại đơn: Do + you + like + V-ing ('living') + in the countryside?",
+        colloc: "• like + V-ing / to-V: thích làm gì"
+      },
+      {
+        q: "Question 35. were playing / the children / outside / when / it / started / to rain",
+        options: [
+          "A. The children were playing outside when started it to rain.",
+          "B. The children were playing outside when it started to rain.",
+          "C. The children playing were outside when it started to rain.",
+          "D. The children were playing outside when it started raining to."
+        ],
+        ans: 1,
+        exp: "Hành động đang diễn ra ('The children were playing outside') thì hành động khác xen vào ('when it started to rain').",
+        colloc: "• start + to-V / V-ing: bắt đầu làm gì"
+      },
+      {
+        q: "Question 36. unless / it / stops / raining / we / will / not / go out",
+        options: [
+          "A. Unless it will stop raining, we will not go out.",
+          "B. If it stops raining unless, we will not go out.",
+          "C. Unless it stops raining, we will not go out.",
+          "D. Unless it stops raining, we don’t go out."
+        ],
+        ans: 2,
+        exp: "Câu điều kiện loại 1 với 'Unless': Unless + it stops raining (hiện tại đơn), we will not go out (tương lai đơn).",
+        colloc: "• stop + V-ing: ngừng hẳn việc đang làm (stop raining: tạnh mưa)"
+      },
+      {
+        section: "Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.",
+        q: "Question 37. If you don’t hurry, you will be late.",
+        options: [
+          "A. Unless you don’t hurry, you will be late.",
+          "B. Unless you hurry, you will be late.",
+          "C. Unless you hurry, you won’t be late.",
+          "D. If you hurry, you will be late."
+        ],
+        ans: 1,
+        exp: "'If you don't hurry' = 'Unless you hurry' (Trừ khi bạn nhanh lên / Nếu bạn không nhanh lên).",
+        colloc: "• hurry (up) (v): nhanh lên • be late (for school/work): bị muộn"
+      },
+      {
+        q: "Question 38. I’m sure it will be warm tomorrow.",
+        options: [
+          "A. It will probable be warm tomorrow.",
+          "B. It will be probably warmer tomorrow.",
+          "C. It will probably be warm tomorrow.",
+          "D. It probably be will warm tomorrow."
+        ],
+        ans: 2,
+        exp: "'I'm sure it will be warm' (Tôi chắc chắn trời sẽ ấm) diễn đạt lại bằng 'It will probably be warm tomorrow.' Trạng từ 'probably' đứng ngay sau 'will'.",
+        colloc: "• S + will probably + V(nguyên thể)"
+      },
+      {
+        q: "Question 39. Nam walks more slowly than Hung.",
+        options: [
+          "A. Hung doesn’t walk as slowly as Nam.",
+          "B. Hung walks as slowly as Nam.",
+          "C. Nam doesn’t walk as slowly as Hung.",
+          "D. Hung walks more slowly than Nam."
+        ],
+        ans: 0,
+        exp: "Nam đi bộ chậm hơn Hùng = Hùng không đi bộ chậm bằng Nam ('Hung doesn't walk as slowly as Nam').",
+        colloc: "• walk slowly: đi bộ chậm ↔ walk fast/quickly: đi bộ nhanh"
+      },
+      {
+        q: "Question 40. They don’t know where they should go for the picnic.",
+        options: [
+          "A. They don’t know where going for the picnic.",
+          "B. They don’t know where should go for the picnic.",
+          "C. They don’t know where to going for the picnic.",
+          "D. They don’t know where to go for the picnic."
+        ],
+        ans: 3,
+        exp: "Rút gọn 'where they should go' thành 'where to go' (đi đâu).",
+        colloc: "• go for a picnic / go on a picnic: đi dã ngoại"
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = "ta8_hk1_quiz_simple_v2";
+let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+  completedTests: {}
+};
+
+let currentTestId = null;
+let currentAnswers = {};
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+}
+
+function initHome() {
+  const listEl = document.getElementById("test-list");
+  listEl.innerHTML = "";
+
+  TESTS_DATA.forEach(test => {
+    const record = appState.completedTests[test.id];
+    const isDone = Boolean(record);
+
+    const card = document.createElement("div");
+    card.className = "test-card" + (isDone ? " completed" : "");
+
+    card.innerHTML = `
+      <div>
+        <span class="badge ${isDone ? 'badge-done' : 'badge-pending'}">
+          ${isDone ? `✅ Đã nộp • ${record.score} điểm (${record.correctCount}/40)` : '⏳ Chưa làm'}
+        </span>
+        <div class="test-title">${test.title}</div>
+        <div class="test-meta">${test.subtitle}</div>
+      </div>
+      <div>
+        ${isDone
+          ? `<button class="btn btn-outline" style="width:100%" onclick="openTest(${test.id})">Xem kết quả & Giải thích</button>`
+          : `<button class="btn btn-primary" style="width:100%" onclick="openTest(${test.id})">Làm bài ngay →</button>`
+        }
+      </div>
+    `;
+    listEl.appendChild(card);
+  });
+}
+
+function openTest(testId) {
+  currentTestId = testId;
+  const test = TESTS_DATA.find(t => t.id === testId);
+  const record = appState.completedTests[testId];
+  const isReview = Boolean(record);
+
+  currentAnswers = isReview ? { ...record.answers } : {};
+
+  document.getElementById("home-view").classList.add("hidden");
+  document.getElementById("quiz-view").classList.remove("hidden");
+  document.getElementById("quiz-header-title").textContent = test.title;
+
+  const btnSubmitTop = document.getElementById("btn-submit");
+  const btnSubmitBot = document.getElementById("btn-submit-bottom");
+  const resultArea = document.getElementById("result-area");
+
+  if (isReview) {
+    btnSubmitTop.classList.add("hidden");
+    btnSubmitBot.classList.add("hidden");
+    resultArea.classList.remove("hidden");
+    renderResultSummary(test, record);
+  } else {
+    btnSubmitTop.classList.remove("hidden");
+    btnSubmitBot.classList.remove("hidden");
+    resultArea.classList.add("hidden");
+  }
+
+  renderQuestions(test, isReview);
+  updateProgressText();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderQuestions(test, isReview) {
+  const container = document.getElementById("questions-container");
+  container.innerHTML = "";
+
+  test.questions.forEach((item, idx) => {
+    if (item.section) {
+      const sec = document.createElement("div");
+      sec.className = "section-header";
+      sec.textContent = item.section;
+      container.appendChild(sec);
+    }
+
+    if (item.passage) {
+      const pBox = document.createElement("div");
+      pBox.className = "passage-box";
+      pBox.innerHTML = (item.passageTitle ? `<div class="passage-title">${item.passageTitle}</div>` : "") +
+        item.passage.split("\n").map(p => `<p style="margin-bottom:8px;">${p}</p>`).join("");
+      container.appendChild(pBox);
+    }
+
+    const userAns = currentAnswers[idx];
+    const isCorrect = isReview && userAns === item.ans;
+
+    const qCard = document.createElement("div");
+    qCard.className = "q-card" + (isReview ? (isCorrect ? " correct-card" : " wrong-card") : "");
+
+    let signHtml = "";
+    if (item.sign && SIGNS[item.sign]) {
+      signHtml = `<div class="sign-box">${SIGNS[item.sign]}</div>`;
+    }
+
+    const optsHtml = item.options.map((optText, optIdx) => {
+      let optClass = "option-label" + (isReview ? " disabled-opt" : "");
+      if (isReview) {
+        if (optIdx === item.ans) optClass += " opt-correct";
+        else if (optIdx === userAns && userAns !== item.ans) optClass += " opt-wrong";
+      }
+
+      const checkedAttr = userAns === optIdx ? "checked" : "";
+      const disabledAttr = isReview ? "disabled" : "";
+
+      return `
+        <label class="${optClass}">
+          <input type="radio" name="q_${idx}" value="${optIdx}" ${checkedAttr} ${disabledAttr} onchange="selectAnswer(${idx}, ${optIdx})" />
+          <span>${optText}</span>
+        </label>
+      `;
+    }).join("");
+
+    let expHtml = "";
+    if (isReview) {
+      const letters = ["A", "B", "C", "D"];
+      const statusText = userAns === undefined
+        ? `<span style="color:var(--danger);">⚠️ Em chưa chọn đáp án câu này. Đáp án đúng là <strong>${letters[item.ans]}</strong>.</span>`
+        : (isCorrect
+            ? `<span style="color:var(--success);">✅ Chính xác!</span>`
+            : `<span style="color:var(--danger);">❌ Em chọn <strong>${letters[userAns]}</strong>. Đáp án đúng là <strong>${letters[item.ans]}</strong>.</span>`);
+
+      expHtml = `
+        <div class="exp-box">
+          <div class="exp-title">${statusText}</div>
+          <div><strong>Giải thích:</strong> ${item.exp}</div>
+          ${item.colloc ? `<div class="colloc-box"><strong>📚 Collocations & Từ vựng mở rộng:</strong><br/>${item.colloc}</div>` : ""}
+        </div>
+      `;
+    }
+
+    qCard.innerHTML = `
+      <div class="q-text">${item.q}</div>
+      ${signHtml}
+      <div class="options-grid">${optsHtml}</div>
+      ${expHtml}
+    `;
+
+    container.appendChild(qCard);
+  });
+}
+
+function selectAnswer(qIdx, optIdx) {
+  currentAnswers[qIdx] = optIdx;
+  updateProgressText();
+}
+
+function updateProgressText() {
+  const count = Object.keys(currentAnswers).length;
+  const record = appState.completedTests[currentTestId];
+  if (record) {
+    document.getElementById("quiz-progress-text").textContent = `Đã hoàn thành • Điểm: ${record.score}/10 (${record.correctCount}/40 câu đúng)`;
+  } else {
+    document.getElementById("quiz-progress-text").textContent = `Đã chọn: ${count}/40 câu`;
+  }
+}
+
+function submitQuiz() {
+  const test = TESTS_DATA.find(t => t.id === currentTestId);
+  const answeredCount = Object.keys(currentAnswers).length;
+
+  let confirmMsg = `Em có chắc chắn muốn nộp bài ${test.title} không?\nSau khi nộp bài, em sẽ KHÔNG thể làm lại đề này nữa.`;
+  if (answeredCount < 40) {
+    confirmMsg = `⚠️ Em mới làm ${answeredCount}/40 câu (còn ${40 - answeredCount} câu chưa chọn).\nEm vẫn muốn nộp bài chứ? Sau khi nộp sẽ KHÔNG thể làm lại đề này.`;
+  }
+
+  if (!confirm(confirmMsg)) return;
+
+  let correctCount = 0;
+  test.questions.forEach((q, idx) => {
+    if (currentAnswers[idx] === q.ans) correctCount++;
+  });
+
+  const score = (correctCount * 0.25).toFixed(2).replace(/\.00$/, ".0");
+  const now = new Date();
+  const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')} - ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
+
+  appState.completedTests[currentTestId] = {
+    answers: { ...currentAnswers },
+    score: score,
+    correctCount: correctCount,
+    submittedAt: timeStr
+  };
+  saveState();
+
+  openTest(currentTestId);
+}
+
+function renderResultSummary(test, record) {
+  document.getElementById("ss-score").textContent = `${record.score} / 10 điểm`;
+  document.getElementById("ss-correct-count").textContent = `Đúng ${record.correctCount} / 40 câu`;
+  document.getElementById("ss-test-name").textContent = test.title;
+  document.getElementById("ss-time").textContent = record.submittedAt;
+
+  const okListEl = document.getElementById("ss-ok-list");
+  const errListEl = document.getElementById("ss-err-list");
+  okListEl.innerHTML = "";
+  errListEl.innerHTML = "";
+
+  let okCount = 0;
+  let errCount = 0;
+  const letters = ["A", "B", "C", "D"];
+
+  test.questions.forEach((q, idx) => {
+    const qNum = idx + 1;
+    const uAns = record.answers[idx];
+    if (uAns === q.ans) {
+      okCount++;
+      const chip = document.createElement("span");
+      chip.className = "chip-ok";
+      chip.textContent = `Câu ${qNum} (${letters[q.ans]})`;
+      okListEl.appendChild(chip);
+    } else {
+      errCount++;
+      const chip = document.createElement("span");
+      chip.className = "chip-err";
+      const chosenTxt = uAns !== undefined ? letters[uAns] : "Trống";
+      chip.textContent = `Câu ${qNum}: chọn ${chosenTxt} → đúng ${letters[q.ans]}`;
+      errListEl.appendChild(chip);
+    }
+  });
+
+  document.getElementById("ss-ok-total").textContent = okCount;
+  document.getElementById("ss-err-total").textContent = errCount;
+
+  if (okCount === 0) okListEl.innerHTML = `<span style="font-size:0.88rem; color:#64748b;">Không có câu nào</span>`;
+  if (errCount === 0) errListEl.innerHTML = `<span style="font-size:0.88rem; color:#16a34a; font-weight:600;">Xuất sắc! Không sai câu nào!</span>`;
+}
+
+function goHome() {
+  currentTestId = null;
+  document.getElementById("quiz-view").classList.add("hidden");
+  document.getElementById("home-view").classList.remove("hidden");
+  initHome();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetAllProgress() {
+  if (confirm("Xóa toàn bộ lịch sử đã làm bài trên trình duyệt này?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    appState = { completedTests: {} };
+    initHome();
+  }
+}
+
+initHome();
+</script>
+</body>
+</html>
